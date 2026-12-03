@@ -542,7 +542,6 @@
 
     #personSheet { z-index: 60; }
     #settingsSheet { z-index: 65; }
-    #billSheet { z-index: 70; }
     #entrySheet { z-index: 75; }
     #calcSheet { z-index: 80; }
 
@@ -694,7 +693,7 @@
 
     .action-row-3 {
       display: grid;
-      grid-template-columns: 1.15fr 1fr 1fr;
+      grid-template-columns: 1.25fr 1fr 1fr;
       gap: 8px;
       margin-bottom: 14px;
     }
@@ -710,43 +709,7 @@
       word-break: break-word;
     }
 
-    /* Bill Maker */
-    .bill-item-row {
-      display: grid;
-      grid-template-columns: 1.8fr 0.7fr 1fr 34px;
-      gap: 6px;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .bill-item-row .app-input {
-      padding: 10px 10px;
-      font-size: 13.5px;
-      border-radius: 12px;
-    }
-
-    .bill-del-btn {
-      width: 34px;
-      height: 38px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--took-soft);
-      color: var(--took);
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .bill-total-bar {
-      background: var(--surface-elevated);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 12px 0;
-    }
-
-    /* Toggle Switch (High Contrast in both Light & Dark modes) */
+    /* Toggle Switch */
     .setting-row {
       display: flex;
       align-items: center;
@@ -934,36 +897,31 @@
       gap: 8px;
     }
 
-    #billPrintArea {
+    /* Hidden Clean PDF Print Sheet for Individual Person History */
+    #personPdfPrintArea {
       display: none;
     }
 
     @media print {
-      .bottom-dock-wrap, .quick-icon-row, .search-card, .sheet-backdrop, .pin-overlay, .toast, .period-tabs, .sort-pill {
+      .app-shell, .bottom-dock-wrap, .sheet-backdrop, .pin-overlay, .toast {
         display: none !important;
       }
       body {
         background: #FFFFFF !important;
-        color: #000000 !important;
+        color: #111111 !important;
       }
-      body.printing-bill .app-shell {
-        display: none !important;
-      }
-      body.printing-bill #billPrintArea {
+      #personPdfPrintArea {
         display: block !important;
-        padding: 20px;
-        color: #000000;
+        padding: 12px;
         font-family: var(--font);
-      }
-      .summary-card, .list-group {
-        border: 1px solid #CCCCCC !important;
+        color: #111111;
       }
     }
   </style>
 </head>
 <body>
   <div class="toast" id="toast"></div>
-  <div id="billPrintArea"></div>
+  <div id="personPdfPrintArea"></div>
 
   <!-- PIN Lock Screen -->
   <div class="pin-overlay" id="pinOverlay">
@@ -990,7 +948,7 @@
             <span>☁️</span>
             <span class="sync-dot" id="syncDot"></span>
           </button>
-          <button class="icon-btn" onclick="openBillSheet()" title="Bill Maker">🧾</button>
+          <button class="icon-btn" id="langBtn" onclick="toggleLang()" title="Language">अ/A</button>
           <button class="icon-btn" id="blurBtn" onclick="toggleBlur()" title="Hide/Show Amounts">👁️</button>
           <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Theme">☀️</button>
         </div>
@@ -1027,7 +985,7 @@
     <section class="search-card">
       <div class="search-row">
         <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="Search person or note..." oninput="render()" />
+        <input type="text" id="searchInput" placeholder="Search name or note..." oninput="render()" />
       </div>
       <div class="chip-scroll">
         <button class="chip active" data-filter="all" onclick="setFilter('all', this)" data-i18n="all">All</button>
@@ -1075,62 +1033,26 @@
     </nav>
   </div>
 
-  <!-- Person Detail Bottom Sheet -->
+  <!-- Person Detail Bottom Sheet (Add + PDF + Settle + Running Balance) -->
   <div class="sheet-backdrop" id="personSheet" onclick="closeOnBackdrop(event, 'personSheet')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div>
-          <h3 class="sheet-title" id="personDetailName">Person</h3>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <h3 class="sheet-title" id="personDetailName">Person</h3>
+            <button class="icon-btn" style="width:30px; height:30px; font-size:13px;" onclick="renameActivePerson()" title="Rename">✏️</button>
+          </div>
           <div style="font-size: 13px; font-weight: 700; margin-top: 2px;" id="personDetailSub"></div>
         </div>
         <button class="icon-btn" onclick="closeSheet('personSheet')">✕</button>
       </div>
       <div class="action-row-3">
         <button class="primary-btn" style="margin-top:0; padding:11px 10px; font-size:13px;" id="quickAddForPersonBtn">＋ Add</button>
-        <button class="secondary-btn" style="padding:11px 8px; font-size:13px;" onclick="sharePersonStatement()">📤 Share</button>
+        <button class="secondary-btn" style="padding:11px 8px; font-size:13px;" onclick="printPersonHistoryPdf()">📄 PDF</button>
         <button class="secondary-btn" style="padding:11px 8px; font-size:13px; color: var(--gave);" id="settlePersonBtn" onclick="settlePersonBalance()">✓ Settle</button>
       </div>
       <div class="list-group" id="personEntriesList"></div>
-    </div>
-  </div>
-
-  <!-- Simple Bill Maker Bottom Sheet -->
-  <div class="sheet-backdrop" id="billSheet" onclick="closeOnBackdrop(event, 'billSheet')">
-    <div class="bottom-sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h3 class="sheet-title" data-i18n="billMaker">Bill Maker</h3>
-        <button class="icon-btn" onclick="closeSheet('billSheet')">✕</button>
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-bottom: 10px;">
-        <div>
-          <label class="field-label" data-i18n="customerName">Customer / Party</label>
-          <input type="text" class="app-input" id="billParty" list="peopleDatalist" placeholder="Name (Optional)" style="padding:11px 12px;" />
-        </div>
-        <div>
-          <label class="field-label" data-i18n="date">Date</label>
-          <input type="date" class="app-input" id="billDate" style="padding:11px 12px;" />
-        </div>
-      </div>
-
-      <div style="display:grid; grid-template-columns: 1.8fr 0.7fr 1fr 34px; gap:6px; padding:0 4px 6px; font-size:11.5px; font-weight:700; color:var(--text-secondary);">
-        <span>Item</span><span>Qty</span><span>Rate</span><span></span>
-      </div>
-      <div id="billItemsBox"></div>
-      <button class="secondary-btn" style="margin-top:4px; padding:10px;" onclick="addBillItemRow()">＋ Add Item</button>
-
-      <div class="bill-total-bar">
-        <span style="font-weight:700; color:var(--text-secondary);" data-i18n="grandTotal">Grand Total</span>
-        <span style="font-size:24px; font-weight:800; color:var(--accent);" id="billGrandTotal">0</span>
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-        <button class="secondary-btn" onclick="shareBillText()">📤 Share WhatsApp</button>
-        <button class="secondary-btn" onclick="printBillReceipt()">🖨️ Save PDF</button>
-      </div>
-      <button class="primary-btn" onclick="saveBillToLedger()">➕ Add Total to Ledger</button>
     </div>
   </div>
 
@@ -1149,7 +1071,7 @@
       </div>
 
       <div class="field-group">
-        <label class="field-label" data-i18n="personName">Person Name</label>
+        <label class="field-label" data-i18n="personName">Name</label>
         <input type="text" class="app-input" id="entryPerson" list="peopleDatalist" placeholder="Enter name" />
         <datalist id="peopleDatalist"></datalist>
       </div>
@@ -1279,13 +1201,6 @@
           </div>
           <button class="chip active" onclick="toggleLang()" id="langChip">English</button>
         </div>
-        <div class="setting-row">
-          <div>
-            <div style="font-weight: 700; font-size: 14px;">Print Full Statement</div>
-            <div style="font-size: 12px; color: var(--text-secondary);">Save entire ledger as PDF</div>
-          </div>
-          <button class="chip" onclick="printFullStatement()">🖨️ PDF</button>
-        </div>
       </div>
 
       <!-- JSON & Recovery -->
@@ -1346,7 +1261,7 @@
         settings: 'Settings',
         newEntry: 'New Entry',
         editEntry: 'Edit Entry',
-        personName: 'Person Name',
+        personName: 'Name',
         amount: 'Amount',
         mode: 'Mode',
         date: 'Date',
@@ -1355,10 +1270,7 @@
         delete: 'Delete Entry',
         useInEntry: 'Use Amount in Entry',
         enterPin: 'Enter 4-Digit PIN',
-        forgotPin: 'Forgot PIN?',
-        billMaker: 'Bill Maker',
-        customerName: 'Customer / Party',
-        grandTotal: 'Grand Total'
+        forgotPin: 'Forgot PIN?'
       },
       hi: {
         headerTitle: 'खाता और हिसाब',
@@ -1376,7 +1288,7 @@
         settings: 'सेटिंग्स',
         newEntry: 'नई एंट्री',
         editEntry: 'एंट्री बदलें',
-        personName: 'व्यक्ति का नाम',
+        personName: 'नाम',
         amount: 'रकम',
         mode: 'माध्यम',
         date: 'तारीख',
@@ -1385,10 +1297,7 @@
         delete: 'हटाएं',
         useInEntry: 'एंट्री में रकम डालें',
         enterPin: '4-अंकों का पिन डालें',
-        forgotPin: 'पिन भूल गए?',
-        billMaker: 'बिल मेकर',
-        customerName: 'ग्राहक / पार्टी',
-        grandTotal: 'कुल रकम'
+        forgotPin: 'पिन भूल गए?'
       }
     };
 
@@ -1413,7 +1322,6 @@
       return new Date().toISOString().slice(0, 10);
     }
 
-    // Universal normalizer with personId resolution
     function normalizeEntry(raw, fallbackPerson = '', idMap = {}) {
       if (!raw || typeof raw !== 'object') return null;
       const amt = parseFloat(raw.amount ?? raw.amt ?? raw.value ?? raw.money ?? raw.total ?? NaN);
@@ -1660,7 +1568,23 @@
         showToast('Enter GitHub token to enable Cloud Sync');
         return;
       }
+      if (navigator.onLine === false) {
+        showToast('No internet connection — saved locally ✓');
+        return;
+      }
       backupToGist();
+    }
+
+    // Optional background auto-sync 2.5s after a new entry when online & token is set
+    let __autoSyncTimer = null;
+    function scheduleAutoCloudSync() {
+      if (!prefs.ghToken || navigator.onLine === false) return;
+      clearTimeout(__autoSyncTimer);
+      __autoSyncTimer = setTimeout(() => {
+        if (prefs.unsynced && prefs.ghToken && navigator.onLine !== false) {
+          backupToGist();
+        }
+      }, 2500);
     }
 
     function toggleTheme() {
@@ -1888,9 +1812,7 @@
       `;
     }
 
-    function openPersonDetail(name) {
-      activePersonName = name;
-      // Sort chronologically ascending first to compute accurate running balance after each entry
+    function getPersonChronologicalData(name) {
       const asc = entries.filter(e => (e.person || 'Unknown').trim() === name)
         .sort((a, b) => (a.date || '').localeCompare(b.date || '') || String(a.id).localeCompare(String(b.id)));
 
@@ -1908,9 +1830,13 @@
         }
         return { entry: e, balAfter: running };
       });
+      return { withBal, gave, took, bal: gave - took };
+    }
 
+    function openPersonDetail(name) {
+      activePersonName = name;
+      const { withBal, bal } = getPersonChronologicalData(name);
       const listDesc = withBal.slice().reverse();
-      const bal = gave - took;
       const balColor = bal > 0 ? 'var(--gave)' : bal < 0 ? 'var(--took)' : 'var(--text-secondary)';
       const balLabel = bal > 0
         ? (prefs.lang === 'hi' ? 'लेना है (To Get)' : 'To Get')
@@ -1933,29 +1859,105 @@
       openSheet('personSheet');
     }
 
-    function sharePersonStatement() {
+    // Export / Save Individual Person's History as Clean PDF
+    function printPersonHistoryPdf() {
       if (!activePersonName) return;
-      const list = entries.filter(e => (e.person || 'Unknown').trim() === activePersonName)
-        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      let gave = 0, took = 0;
-      list.forEach(e => e.type === 'gave' ? gave += Number(e.amount) : took += Number(e.amount));
-      const bal = gave - took;
-      const status = bal > 0 ? `To Get: ${fmt(bal)}` : bal < 0 ? `To Give: ${fmt(Math.abs(bal))}` : 'Settled (0)';
+      const { withBal, gave, took, bal } = getPersonChronologicalData(activePersonName);
+      if (!withBal.length) return showToast('No entries to save as PDF');
 
-      let lines = [
-        `*PayNote Statement — ${activePersonName}*`,
-        `Date: ${todayStr()}`,
-        `I Gave: ${fmt(gave)} | Took: ${fmt(took)}`,
-        `*Net Balance: ${status}*`,
-        `--------------------`
-      ];
-      list.slice(0, 15).forEach(e => {
-        const tag = e.type === 'gave' ? 'Gave' : 'Took';
-        lines.push(`${e.date || ''} • ${tag} ${fmt(e.amount)} (${e.mode || 'Cash'})${e.note ? ' - ' + e.note : ''}`);
+      const statusText = bal > 0
+        ? `To Get: ${fmt(bal)}`
+        : bal < 0
+          ? `To Give: ${fmt(Math.abs(bal))}`
+          : 'Settled (0)';
+      const statusColor = bal > 0 ? '#059669' : bal < 0 ? '#E11D48' : '#444444';
+
+      const rowsHtml = withBal.slice().reverse().map((x, idx) => {
+        const e = x.entry;
+        const isGave = e.type === 'gave';
+        const balStr = `${fmt(Math.abs(x.balAfter))} ${x.balAfter > 0 ? 'Get' : x.balAfter < 0 ? 'Give' : ''}`;
+        return `
+          <tr style="border-bottom: 1px solid #e5e7eb;">
+            <td style="padding: 9px 6px; font-size: 12.5px;">${idx + 1}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px; white-space: nowrap;">${escapeHtml(e.date || '')}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px;">${escapeHtml(e.mode || 'Cash')}${e.note ? ' • ' + escapeHtml(e.note) : ''}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px; text-align: right; color: #059669; font-weight: 700;">${isGave ? fmt(e.amount) : '-'}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px; text-align: right; color: #E11D48; font-weight: 700;">${!isGave ? fmt(e.amount) : '-'}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px; text-align: right; font-weight: 700;">${balStr}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const area = document.getElementById('personPdfPrintArea');
+      area.innerHTML = `
+        <div style="max-width: 680px; margin: 0 auto;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111; padding-bottom: 12px; margin-bottom: 14px;">
+            <div>
+              <div style="font-size: 12px; font-weight: 800; color: #0381FE; letter-spacing: 0.4px;">PAYNOTE • PERSONAL HISTORY</div>
+              <h2 style="margin: 4px 0 2px; font-size: 22px;">${escapeHtml(activePersonName)}</h2>
+              <div style="font-size: 12px; color: #555;">Generated on ${todayStr()} • Total Entries: ${withBal.length}</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 11px; color: #666; font-weight: 700;">NET BALANCE</div>
+              <div style="font-size: 20px; font-weight: 800; color: ${statusColor};">${statusText}</div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+            <div style="border: 1px solid #ddd; border-radius: 10px; padding: 10px 12px;">
+              <div style="font-size: 11px; color: #666; font-weight: 700;">I GAVE</div>
+              <div style="font-size: 16px; font-weight: 800; color: #059669; margin-top: 2px;">${fmt(gave)}</div>
+            </div>
+            <div style="border: 1px solid #ddd; border-radius: 10px; padding: 10px 12px;">
+              <div style="font-size: 11px; color: #666; font-weight: 700;">TOOK FROM ME</div>
+              <div style="font-size: 16px; font-weight: 800; color: #E11D48; margin-top: 2px;">${fmt(took)}</div>
+            </div>
+            <div style="border: 1px solid #ddd; border-radius: 10px; padding: 10px 12px;">
+              <div style="font-size: 11px; color: #666; font-weight: 700;">CLOSING BALANCE</div>
+              <div style="font-size: 16px; font-weight: 800; color: ${statusColor}; margin-top: 2px;">${statusText}</div>
+            </div>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="background: #f3f4f6; border-bottom: 2px solid #111; text-align: left; font-size: 12px;">
+                <th style="padding: 8px 6px;">#</th>
+                <th style="padding: 8px 6px;">Date</th>
+                <th style="padding: 8px 6px;">Mode / Note</th>
+                <th style="padding: 8px 6px; text-align: right;">I Gave</th>
+                <th style="padding: 8px 6px; text-align: right;">Took</th>
+                <th style="padding: 8px 6px; text-align: right;">Balance</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+
+      const prevTitle = document.title;
+      document.title = `PayNote_${activePersonName.replace(/\s+/g, '_')}_${todayStr()}`;
+      window.print();
+      setTimeout(() => { document.title = prevTitle; }, 600);
+    }
+
+    function renameActivePerson() {
+      if (!activePersonName) return;
+      const next = prompt(prefs.lang === 'hi' ? 'नया नाम लिखें:' : 'Enter new name:', activePersonName);
+      if (next === null) return;
+      const cleanName = next.trim();
+      if (!cleanName || cleanName === activePersonName) return;
+
+      let updated = 0;
+      entries.forEach(e => {
+        if ((e.person || 'Unknown').trim() === activePersonName) {
+          e.person = cleanName;
+          updated++;
+        }
       });
-      if (list.length > 15) lines.push(`...and ${list.length - 15} more entries`);
-
-      shareViaWhatsAppOrSystem(lines.join('\n'));
+      if (!updated) return;
+      activePersonName = cleanName;
+      persistEntries(true);
+      showToast(prefs.lang === 'hi' ? `नाम बदल दिया गया (${updated} एंट्री) ✓` : `Renamed to ${cleanName} (${updated} entries) ✓`);
     }
 
     function settlePersonBalance() {
@@ -1982,139 +1984,6 @@
       });
       persistEntries(true);
       showToast(`${activePersonName} settled ✓`);
-    }
-
-    function shareViaWhatsAppOrSystem(text) {
-      if (navigator.share) {
-        navigator.share({ text }).catch(() => {
-          window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-        });
-      } else {
-        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-      }
-    }
-
-    // Simple Bill Maker
-    function openBillSheet() {
-      document.getElementById('billDate').value = todayStr();
-      const box = document.getElementById('billItemsBox');
-      if (!box.children.length) {
-        addBillItemRow();
-        addBillItemRow();
-      }
-      calcBillTotal();
-      openSheet('billSheet');
-    }
-
-    function addBillItemRow(name = '', qty = '1', rate = '') {
-      const box = document.getElementById('billItemsBox');
-      const row = document.createElement('div');
-      row.className = 'bill-item-row';
-      row.innerHTML = `
-        <input type="text" class="app-input bill-name" placeholder="Item name" value="${escapeHtml(name)}" />
-        <input type="number" inputmode="decimal" class="app-input bill-qty" placeholder="1" value="${escapeHtml(qty)}" oninput="calcBillTotal()" />
-        <input type="number" inputmode="decimal" class="app-input bill-rate" placeholder="Rate" value="${escapeHtml(rate)}" oninput="calcBillTotal()" />
-        <button type="button" class="bill-del-btn" onclick="this.parentElement.remove(); calcBillTotal();">✕</button>
-      `;
-      box.appendChild(row);
-    }
-
-    function getBillData() {
-      const party = (document.getElementById('billParty').value || '').trim();
-      const date = document.getElementById('billDate').value || todayStr();
-      const rows = [...document.querySelectorAll('#billItemsBox .bill-item-row')];
-      const items = [];
-      let total = 0;
-      rows.forEach(r => {
-        const name = (r.querySelector('.bill-name').value || '').trim();
-        const qty = parseFloat(r.querySelector('.bill-qty').value) || 0;
-        const rate = parseFloat(r.querySelector('.bill-rate').value) || 0;
-        const lineTotal = qty * rate;
-        if (name || lineTotal > 0) {
-          items.push({ name: name || 'Item', qty, rate, lineTotal });
-          total += lineTotal;
-        }
-      });
-      return { party, date, items, total: Math.round(total * 100) / 100 };
-    }
-
-    function calcBillTotal() {
-      const { total } = getBillData();
-      document.getElementById('billGrandTotal').textContent = fmt(total);
-    }
-
-    function shareBillText() {
-      const b = getBillData();
-      if (!b.items.length || b.total <= 0) return showToast('Add at least one item with rate');
-      const lines = [
-        `*PayNote Bill*`,
-        b.party ? `Party: ${b.party}` : '',
-        `Date: ${b.date}`,
-        `--------------------`,
-        ...b.items.map((it, i) => `${i + 1}. ${it.name} (${it.qty} × ${fmt(it.rate)}) = ${fmt(it.lineTotal)}`),
-        `--------------------`,
-        `*Grand Total: ${fmt(b.total)}*`
-      ].filter(Boolean);
-      shareViaWhatsAppOrSystem(lines.join('\n'));
-    }
-
-    function printBillReceipt() {
-      const b = getBillData();
-      if (!b.items.length || b.total <= 0) return showToast('Add at least one item with rate');
-      const area = document.getElementById('billPrintArea');
-      area.innerHTML = `
-        <div style="max-width:520px; margin:0 auto; border:1px solid #ddd; border-radius:16px; padding:20px;">
-          <h2 style="margin:0 0 4px;">PayNote Bill</h2>
-          <div style="font-size:13px; color:#555; margin-bottom:14px;">
-            ${b.party ? 'Party: <b>' + escapeHtml(b.party) + '</b> &nbsp;|&nbsp; ' : ''}Date: ${escapeHtml(b.date)}
-          </div>
-          <table style="width:100%; border-collapse:collapse; font-size:14px;">
-            <thead>
-              <tr style="border-bottom:2px solid #222; text-align:left;">
-                <th style="padding:8px 4px;">Item</th>
-                <th style="padding:8px 4px; text-align:right;">Qty</th>
-                <th style="padding:8px 4px; text-align:right;">Rate</th>
-                <th style="padding:8px 4px; text-align:right;">Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${b.items.map(it => `
-                <tr style="border-bottom:1px solid #eee;">
-                  <td style="padding:8px 4px;">${escapeHtml(it.name)}</td>
-                  <td style="padding:8px 4px; text-align:right;">${it.qty}</td>
-                  <td style="padding:8px 4px; text-align:right;">${fmt(it.rate)}</td>
-                  <td style="padding:8px 4px; text-align:right; font-weight:700;">${fmt(it.lineTotal)}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-          <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:800; margin-top:16px; padding-top:10px; border-top:2px solid #222;">
-            <span>Grand Total</span>
-            <span>${fmt(b.total)}</span>
-          </div>
-        </div>
-      `;
-      document.body.classList.add('printing-bill');
-      window.print();
-      setTimeout(() => document.body.classList.remove('printing-bill'), 500);
-    }
-
-    function saveBillToLedger() {
-      const b = getBillData();
-      if (b.total <= 0) return showToast('Enter item rate to calculate total');
-      const noteText = 'Bill: ' + b.items.map(it => `${it.name} (${it.qty}x${it.rate})`).join(', ');
-      closeSheet('billSheet');
-      openEntrySheet(null, b.party);
-      document.getElementById('entryAmount').value = b.total;
-      document.getElementById('entryDate').value = b.date;
-      document.getElementById('entryNote').value = noteText.slice(0, 140);
-      showToast('Bill loaded into entry — tap Save Entry');
-    }
-
-    function printFullStatement() {
-      closeSheet('settingsSheet');
-      document.body.classList.remove('printing-bill');
-      setTimeout(() => window.print(), 200);
     }
 
     function openEntrySheet(id = null, prefillPerson = '') {
@@ -2162,7 +2031,7 @@
       const date = document.getElementById('entryDate').value || todayStr();
       const note = document.getElementById('entryNote').value.trim();
 
-      if (!person) return showToast('Enter person name');
+      if (!person) return showToast('Enter name');
       if (isNaN(amount) || amount <= 0) return showToast('Enter valid amount');
 
       if (editingId !== null && editingId !== undefined && editingId !== '') {
@@ -2174,6 +2043,7 @@
       persistEntries(true);
       closeSheet('entrySheet');
       showToast('Saved ✓');
+      scheduleAutoCloudSync();
     }
 
     function deleteCurrentEntry() {
@@ -2545,4 +2415,4 @@
   </script>
 </body>
 
-</html>
+          </html>
