@@ -16,7 +16,8 @@
       --surface: #17171A;
       --surface-elevated: #232328;
       --surface-press: #2E2E35;
-      --border: rgba(255, 255, 255, 0.08);
+      --switch-off: #3A3A42;
+      --border: rgba(255, 255, 255, 0.09);
       --text: #FAFAFA;
       --text-secondary: #9E9EA8;
       --text-muted: #6E6E78;
@@ -39,11 +40,12 @@
     body.light {
       --bg: #F2F2F7;
       --surface: #FFFFFF;
-      --surface-elevated: #F5F5F9;
-      --surface-press: #E8E8F0;
-      --border: rgba(0, 0, 0, 0.07);
+      --surface-elevated: #F4F4F8;
+      --surface-press: #E5E5EE;
+      --switch-off: #D1D1D9;
+      --border: rgba(0, 0, 0, 0.08);
       --text: #111114;
-      --text-secondary: #63636E;
+      --text-secondary: #5E5E69;
       --text-muted: #8E8E98;
       --accent: #0381FE;
       --accent-soft: rgba(3, 129, 254, 0.12);
@@ -81,46 +83,55 @@
     .app-shell {
       max-width: 520px;
       margin: 0 auto;
-      padding: 0 16px 128px;
+      padding: 0 16px 132px;
     }
 
-    /* One UI Viewing Area Header */
-    .oneui-hero {
-      padding: 26px 6px 18px;
+    /* Viewing Area Header */
+    .hero-header {
+      padding: 22px 4px 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .oneui-top-bar {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      gap: 8px;
+      margin-bottom: 4px;
     }
 
     .brand-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 6px 13px;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 13px 5px 6px;
       border-radius: var(--radius-pill);
+    }
+
+    .brand-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: block;
+      object-fit: cover;
     }
 
     .quick-icon-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border);
       background: var(--surface);
@@ -128,8 +139,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
+      position: relative;
       transition: transform 0.12s ease, background 0.2s ease;
     }
 
@@ -138,21 +150,33 @@
       background: var(--surface-press);
     }
 
-    .oneui-title {
-      font-size: 32px;
+    .sync-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warn);
+      display: none;
+    }
+
+    .sync-dot.visible {
+      display: block;
+    }
+
+    .hero-title {
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: -0.6px;
-      margin: 4px 0 0;
+      margin: 2px 0 0;
       line-height: 1.15;
     }
 
-    .oneui-subtitle {
-      font-size: 13.5px;
+    .hero-subtitle {
+      font-size: 13px;
       color: var(--text-secondary);
       margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
       cursor: pointer;
     }
 
@@ -160,9 +184,31 @@
     .summary-card {
       background: var(--surface);
       border-radius: var(--radius-xl);
-      padding: 20px;
+      padding: 18px 20px;
       border: 1px solid var(--border);
       margin-bottom: 14px;
+    }
+
+    .period-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .period-btn {
+      border: none;
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .period-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .net-label {
@@ -180,7 +226,7 @@
       font-size: 34px;
       font-weight: 800;
       letter-spacing: -0.8px;
-      margin: 6px 0 16px;
+      margin: 6px 0 14px;
       transition: filter 0.2s ease;
     }
 
@@ -197,7 +243,7 @@
     .split-box {
       background: var(--surface-elevated);
       border-radius: var(--radius-lg);
-      padding: 13px 14px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -294,8 +340,19 @@
       letter-spacing: 0.3px;
     }
 
-    /* One UI Grouped List Card */
-    .oneui-list-group {
+    .sort-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Grouped List Card */
+    .list-group {
       background: var(--surface);
       border-radius: var(--radius-xl);
       border: 1px solid var(--border);
@@ -387,6 +444,13 @@
       color: var(--text-secondary);
     }
 
+    .running-bal {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     .empty-state {
       padding: 36px 20px;
       text-align: center;
@@ -395,7 +459,7 @@
       line-height: 1.55;
     }
 
-    /* One UI Floating Bottom Dock */
+    /* Floating Bottom Dock */
     .bottom-dock-wrap {
       position: fixed;
       left: 0;
@@ -464,7 +528,7 @@
       transform: scale(0.94);
     }
 
-    /* One UI Bottom Sheet Modals (Proper Z-Index Stacking) */
+    /* Bottom Sheet Modals (Proper Z-Index Stacking) */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -478,6 +542,7 @@
 
     #personSheet { z-index: 60; }
     #settingsSheet { z-index: 65; }
+    #billSheet { z-index: 70; }
     #entrySheet { z-index: 75; }
     #calcSheet { z-index: 80; }
 
@@ -493,7 +558,7 @@
       background: var(--surface);
       border-top-left-radius: 30px;
       border-top-right-radius: 30px;
-      padding: 12px 20px calc(24px + env(safe-area-inset-bottom));
+      padding: 12px 20px calc(28px + env(safe-area-inset-bottom));
       border-top: 1px solid var(--border);
       animation: slideUp 0.2s ease-out;
     }
@@ -516,7 +581,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .sheet-title {
@@ -569,7 +634,7 @@
       padding-left: 4px;
     }
 
-    .oneui-input {
+    .app-input {
       width: 100%;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
@@ -580,7 +645,7 @@
       outline: none;
     }
 
-    .oneui-input:focus {
+    .app-input:focus {
       border-color: var(--accent);
     }
 
@@ -608,8 +673,8 @@
       background: var(--accent);
       color: var(--accent-text);
       border-radius: var(--radius-pill);
-      padding: 14px;
-      font-size: 15px;
+      padding: 13px 16px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       margin-top: 8px;
@@ -627,6 +692,13 @@
       cursor: pointer;
     }
 
+    .action-row-3 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
     .status-box {
       margin-top: 10px;
       padding: 10px 12px;
@@ -638,7 +710,43 @@
       word-break: break-word;
     }
 
-    /* One UI Switch */
+    /* Bill Maker */
+    .bill-item-row {
+      display: grid;
+      grid-template-columns: 1.8fr 0.7fr 1fr 34px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .bill-item-row .app-input {
+      padding: 10px 10px;
+      font-size: 13.5px;
+      border-radius: 12px;
+    }
+
+    .bill-del-btn {
+      width: 34px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--took-soft);
+      color: var(--took);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bill-total-bar {
+      background: var(--surface-elevated);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0;
+    }
+
+    /* Toggle Switch (High Contrast in both Light & Dark modes) */
     .setting-row {
       display: flex;
       align-items: center;
@@ -652,11 +760,11 @@
       border-bottom: none;
     }
 
-    .oneui-switch {
-      width: 48px;
+    .app-switch {
+      width: 50px;
       height: 28px;
       border-radius: 99px;
-      background: var(--surface-press);
+      background: var(--switch-off);
       position: relative;
       border: none;
       cursor: pointer;
@@ -664,7 +772,7 @@
       transition: background 0.2s ease;
     }
 
-    .oneui-switch::after {
+    .app-switch::after {
       content: "";
       position: absolute;
       top: 3px;
@@ -673,15 +781,16 @@
       height: 22px;
       border-radius: 50%;
       background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
       transition: transform 0.2s ease;
     }
 
-    .oneui-switch.on {
+    .app-switch.on {
       background: var(--accent);
     }
 
-    .oneui-switch.on::after {
-      transform: translateX(20px);
+    .app-switch.on::after {
+      transform: translateX(22px);
     }
 
     /* Calculator Grid */
@@ -825,15 +934,28 @@
       gap: 8px;
     }
 
+    #billPrintArea {
+      display: none;
+    }
+
     @media print {
-      .bottom-dock-wrap, .quick-icon-row, .search-card, .sheet-backdrop, .pin-overlay {
+      .bottom-dock-wrap, .quick-icon-row, .search-card, .sheet-backdrop, .pin-overlay, .toast, .period-tabs, .sort-pill {
         display: none !important;
       }
       body {
         background: #FFFFFF !important;
         color: #000000 !important;
       }
-      .summary-card, .oneui-list-group {
+      body.printing-bill .app-shell {
+        display: none !important;
+      }
+      body.printing-bill #billPrintArea {
+        display: block !important;
+        padding: 20px;
+        color: #000000;
+        font-family: var(--font);
+      }
+      .summary-card, .list-group {
         border: 1px solid #CCCCCC !important;
       }
     }
@@ -841,9 +963,11 @@
 </head>
 <body>
   <div class="toast" id="toast"></div>
+  <div id="billPrintArea"></div>
 
   <!-- PIN Lock Screen -->
   <div class="pin-overlay" id="pinOverlay">
+    <img src="./icon.svg" alt="PayNote" style="width: 56px; height: 56px; border-radius: 16px; margin-bottom: 10px;" />
     <div style="font-size: 14px; font-weight: 800; color: var(--accent);">PayNote Security</div>
     <h2 style="margin: 8px 0 4px; font-size: 24px;" data-i18n="enterPin">Enter 4-Digit PIN</h2>
     <div class="pin-dots" id="pinDots">
@@ -855,22 +979,33 @@
 
   <div class="app-shell" id="appShell">
     <!-- Viewing Area Header -->
-    <header class="oneui-hero">
-      <div class="oneui-top-bar">
-        <span class="brand-pill">● PayNote</span>
+    <header class="hero-header">
+      <div class="top-bar">
+        <span class="brand-pill">
+          <img src="./icon.svg" alt="PayNote" class="brand-logo" />
+          <span>PayNote</span>
+        </span>
         <div class="quick-icon-row">
+          <button class="icon-btn" id="quickSyncBtn" onclick="quickCloudSync()" title="1-Tap Cloud Backup">
+            <span>☁️</span>
+            <span class="sync-dot" id="syncDot"></span>
+          </button>
+          <button class="icon-btn" onclick="openBillSheet()" title="Bill Maker">🧾</button>
           <button class="icon-btn" id="blurBtn" onclick="toggleBlur()" title="Hide/Show Amounts">👁️</button>
-          <button class="icon-btn" id="langBtn" onclick="toggleLang()" title="Language">अ/A</button>
           <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Theme">☀️</button>
-          <button class="icon-btn" onclick="window.print()" title="Print Statement">🖨️</button>
         </div>
       </div>
-      <h1 class="oneui-title" data-i18n="headerTitle">Ledger &amp; Hisaab</h1>
-      <p class="oneui-subtitle" id="backupStatusText" onclick="openSettingsSheet()">Local auto-save active</p>
+      <h1 class="hero-title" data-i18n="headerTitle">Ledger &amp; Hisaab</h1>
+      <p class="hero-subtitle" id="backupStatusText" onclick="openSettingsSheet()">Local auto-save active</p>
     </header>
 
-    <!-- One UI Net Summary Squircle Card -->
+    <!-- Net Summary Squircle Card with Period Filter -->
     <section class="summary-card">
+      <div class="period-tabs">
+        <button class="period-btn active" data-period="all" onclick="setPeriod('all', this)" data-i18n="allTime">All Time</button>
+        <button class="period-btn" data-period="month" onclick="setPeriod('month', this)" data-i18n="thisMonth">This Month</button>
+        <button class="period-btn" data-period="today" onclick="setPeriod('today', this)" data-i18n="today">Today</button>
+      </div>
       <div class="net-label">
         <span data-i18n="netBalance">Net Balance</span>
         <span id="netStatusBadge" style="color: var(--accent);">Settled</span>
@@ -905,13 +1040,16 @@
 
     <!-- Main View Container -->
     <div class="section-header">
-      <span id="listTitle">Accounts</span>
-      <span id="listCount">0</span>
+      <div>
+        <span id="listTitle">Accounts</span>
+        <span id="listCount" style="margin-left:6px; opacity:0.8;">(0)</span>
+      </div>
+      <button class="sort-pill" id="sortBtn" onclick="cycleSort()">Sort: Recent</button>
     </div>
-    <div class="oneui-list-group" id="mainList"></div>
+    <div class="list-group" id="mainList"></div>
   </div>
 
-  <!-- One UI Floating Bottom Dock -->
+  <!-- Floating Bottom Dock -->
   <div class="bottom-dock-wrap">
     <nav class="bottom-dock">
       <button class="dock-tab active" id="tabPeople" onclick="switchTab('people')">
@@ -944,16 +1082,59 @@
       <div class="sheet-header">
         <div>
           <h3 class="sheet-title" id="personDetailName">Person</h3>
-          <div style="font-size: 13px; color: var(--text-secondary);" id="personDetailSub"></div>
+          <div style="font-size: 13px; font-weight: 700; margin-top: 2px;" id="personDetailSub"></div>
         </div>
         <button class="icon-btn" onclick="closeSheet('personSheet')">✕</button>
       </div>
-      <button class="primary-btn" style="margin-bottom: 14px;" id="quickAddForPersonBtn">+ Add Entry</button>
-      <div class="oneui-list-group" id="personEntriesList"></div>
+      <div class="action-row-3">
+        <button class="primary-btn" style="margin-top:0; padding:11px 10px; font-size:13px;" id="quickAddForPersonBtn">＋ Add</button>
+        <button class="secondary-btn" style="padding:11px 8px; font-size:13px;" onclick="sharePersonStatement()">📤 Share</button>
+        <button class="secondary-btn" style="padding:11px 8px; font-size:13px; color: var(--gave);" id="settlePersonBtn" onclick="settlePersonBalance()">✓ Settle</button>
+      </div>
+      <div class="list-group" id="personEntriesList"></div>
     </div>
   </div>
 
-  <!-- Add / Edit Entry Bottom Sheet (Higher Z-Index so it opens ABOVE Person Detail) -->
+  <!-- Simple Bill Maker Bottom Sheet -->
+  <div class="sheet-backdrop" id="billSheet" onclick="closeOnBackdrop(event, 'billSheet')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" data-i18n="billMaker">Bill Maker</h3>
+        <button class="icon-btn" onclick="closeSheet('billSheet')">✕</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-bottom: 10px;">
+        <div>
+          <label class="field-label" data-i18n="customerName">Customer / Party</label>
+          <input type="text" class="app-input" id="billParty" list="peopleDatalist" placeholder="Name (Optional)" style="padding:11px 12px;" />
+        </div>
+        <div>
+          <label class="field-label" data-i18n="date">Date</label>
+          <input type="date" class="app-input" id="billDate" style="padding:11px 12px;" />
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1.8fr 0.7fr 1fr 34px; gap:6px; padding:0 4px 6px; font-size:11.5px; font-weight:700; color:var(--text-secondary);">
+        <span>Item</span><span>Qty</span><span>Rate</span><span></span>
+      </div>
+      <div id="billItemsBox"></div>
+      <button class="secondary-btn" style="margin-top:4px; padding:10px;" onclick="addBillItemRow()">＋ Add Item</button>
+
+      <div class="bill-total-bar">
+        <span style="font-weight:700; color:var(--text-secondary);" data-i18n="grandTotal">Grand Total</span>
+        <span style="font-size:24px; font-weight:800; color:var(--accent);" id="billGrandTotal">0</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <button class="secondary-btn" onclick="shareBillText()">📤 Share WhatsApp</button>
+        <button class="secondary-btn" onclick="printBillReceipt()">🖨️ Save PDF</button>
+      </div>
+      <button class="primary-btn" onclick="saveBillToLedger()">➕ Add Total to Ledger</button>
+    </div>
+  </div>
+
+  <!-- Add / Edit Entry Bottom Sheet -->
   <div class="sheet-backdrop" id="entrySheet" onclick="closeOnBackdrop(event, 'entrySheet')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
@@ -969,13 +1150,13 @@
 
       <div class="field-group">
         <label class="field-label" data-i18n="personName">Person Name</label>
-        <input type="text" class="oneui-input" id="entryPerson" list="peopleDatalist" placeholder="Enter name" />
+        <input type="text" class="app-input" id="entryPerson" list="peopleDatalist" placeholder="Enter name" />
         <datalist id="peopleDatalist"></datalist>
       </div>
 
       <div class="field-group">
         <label class="field-label" data-i18n="amount">Amount</label>
-        <input type="number" inputmode="decimal" class="oneui-input" id="entryAmount" placeholder="0" />
+        <input type="number" inputmode="decimal" class="app-input" id="entryAmount" placeholder="0" />
         <div class="preset-row">
           <button type="button" class="preset-btn" onclick="addPreset(100)">+100</button>
           <button type="button" class="preset-btn" onclick="addPreset(500)">+500</button>
@@ -987,20 +1168,20 @@
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
         <div class="field-group">
           <label class="field-label" data-i18n="mode">Mode</label>
-          <select class="oneui-input" id="entryMode">
+          <select class="app-input" id="entryMode">
             <option value="Cash">Cash</option>
             <option value="Online">Online</option>
           </select>
         </div>
         <div class="field-group">
           <label class="field-label" data-i18n="date">Date</label>
-          <input type="date" class="oneui-input" id="entryDate" />
+          <input type="date" class="app-input" id="entryDate" />
         </div>
       </div>
 
       <div class="field-group">
         <label class="field-label" data-i18n="note">Note (Optional)</label>
-        <input type="text" class="oneui-input" id="entryNote" placeholder="Details..." />
+        <input type="text" class="app-input" id="entryNote" placeholder="Details..." />
       </div>
 
       <button class="primary-btn" onclick="saveEntry()" data-i18n="saveEntry">Save Entry</button>
@@ -1062,7 +1243,7 @@
           Purana data wapas lane ke liye pehle <b>Restore</b> dabayein, naya save karne ke liye <b>Backup</b>.
         </div>
         <div style="display:flex; gap:6px; margin-bottom: 8px;">
-          <input type="password" class="oneui-input" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx" style="margin:0;" />
+          <input type="password" class="app-input" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx" style="margin:0;" />
           <button class="icon-btn" style="flex-shrink:0;" onclick="toggleTokenVis()" id="tokenVisBtn" title="Show/Hide Token">👁️</button>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
@@ -1082,14 +1263,14 @@
             <div style="font-weight: 700; font-size: 14px;">4-Digit PIN Lock</div>
             <div style="font-size: 12px; color: var(--text-secondary);">Protect app on open</div>
           </div>
-          <button class="oneui-switch" id="pinToggle" onclick="togglePinSetting()"></button>
+          <button class="app-switch" id="pinToggle" onclick="togglePinSetting()"></button>
         </div>
         <div class="setting-row">
           <div>
             <div style="font-weight: 700; font-size: 14px;">Dark Mode (AMOLED)</div>
             <div style="font-size: 12px; color: var(--text-secondary);">Pure AMOLED black</div>
           </div>
-          <button class="oneui-switch on" id="darkToggle" onclick="toggleTheme()"></button>
+          <button class="app-switch on" id="darkToggle" onclick="toggleTheme()"></button>
         </div>
         <div class="setting-row">
           <div>
@@ -1097,6 +1278,13 @@
             <div style="font-size: 12px; color: var(--text-secondary);">English / हिंदी</div>
           </div>
           <button class="chip active" onclick="toggleLang()" id="langChip">English</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">Print Full Statement</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Save entire ledger as PDF</div>
+          </div>
+          <button class="chip" onclick="printFullStatement()">🖨️ PDF</button>
         </div>
       </div>
 
@@ -1133,6 +1321,8 @@
 
     let currentTab = 'people';
     let currentFilter = 'all';
+    let currentPeriod = 'all';
+    let sortMode = 'recent'; // recent | highest | az
     let editingId = null;
     let activePersonName = '';
     let entryType = 'gave';
@@ -1146,6 +1336,9 @@
         iGave: 'I Gave',
         tookFromMe: 'Took From Me',
         all: 'All',
+        allTime: 'All Time',
+        thisMonth: 'This Month',
+        today: 'Today',
         accounts: 'Accounts',
         entries: 'History',
         add: 'Add',
@@ -1162,7 +1355,10 @@
         delete: 'Delete Entry',
         useInEntry: 'Use Amount in Entry',
         enterPin: 'Enter 4-Digit PIN',
-        forgotPin: 'Forgot PIN?'
+        forgotPin: 'Forgot PIN?',
+        billMaker: 'Bill Maker',
+        customerName: 'Customer / Party',
+        grandTotal: 'Grand Total'
       },
       hi: {
         headerTitle: 'खाता और हिसाब',
@@ -1170,6 +1366,9 @@
         iGave: 'मैंने दिए',
         tookFromMe: 'मुझसे लिए',
         all: 'सभी',
+        allTime: 'कुल हिसाब',
+        thisMonth: 'इस महीने',
+        today: 'आज',
         accounts: 'खाते',
         entries: 'हिस्ट्री',
         add: 'जोड़ें',
@@ -1186,7 +1385,10 @@
         delete: 'हटाएं',
         useInEntry: 'एंट्री में रकम डालें',
         enterPin: '4-अंकों का पिन डालें',
-        forgotPin: 'पिन भूल गए?'
+        forgotPin: 'पिन भूल गए?',
+        billMaker: 'बिल मेकर',
+        customerName: 'ग्राहक / पार्टी',
+        grandTotal: 'कुल रकम'
       }
     };
 
@@ -1211,7 +1413,7 @@
       return new Date().toISOString().slice(0, 10);
     }
 
-    // Universal normalizer with personId resolution so names ALWAYS show properly
+    // Universal normalizer with personId resolution
     function normalizeEntry(raw, fallbackPerson = '', idMap = {}) {
       if (!raw || typeof raw !== 'object') return null;
       const amt = parseFloat(raw.amount ?? raw.amt ?? raw.value ?? raw.money ?? raw.total ?? NaN);
@@ -1254,7 +1456,6 @@
       const collected = [];
       const idMap = {};
 
-      // First pass: build personId -> name map if people/customers/accounts array exists
       if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
         const peopleSources = [payload.people, payload.accounts, payload.parties, payload.customers, payload.contacts];
         peopleSources.forEach(arr => {
@@ -1434,13 +1635,16 @@
       document.getElementById('langChip').textContent = prefs.lang === 'hi' ? 'हिंदी' : 'English';
       document.getElementById('ghTokenInput').value = prefs.ghToken || '';
 
+      const syncDot = document.getElementById('syncDot');
+      if (syncDot) syncDot.classList.toggle('visible', !!(prefs.unsynced && prefs.ghToken));
+
       const statusEl = document.getElementById('backupStatusText');
       if (prefs.unsynced && prefs.ghToken) {
-        statusEl.innerHTML = '<span style="color: var(--warn);">● Unsynced changes — tap to Backup</span>';
+        statusEl.innerHTML = '<span style="color: var(--warn);">● Unsynced changes — tap ☁️ to Backup</span>';
       } else if (prefs.lastCloudSync) {
         statusEl.textContent = '☁️ Last backup: ' + prefs.lastCloudSync;
       } else {
-        statusEl.textContent = 'Local auto-save active • Tap for Cloud Backup';
+        statusEl.textContent = 'Local auto-save active • Tap ☁️ for Cloud Backup';
       }
 
       const dict = I18N[prefs.lang] || I18N.en;
@@ -1448,6 +1652,15 @@
         const k = el.getAttribute('data-i18n');
         if (dict[k]) el.textContent = dict[k];
       });
+    }
+
+    function quickCloudSync() {
+      if (!prefs.ghToken) {
+        openSettingsSheet();
+        showToast('Enter GitHub token to enable Cloud Sync');
+        return;
+      }
+      backupToGist();
     }
 
     function toggleTheme() {
@@ -1471,10 +1684,29 @@
       inp.type = inp.type === 'password' ? 'text' : 'password';
     }
 
+    function setPeriod(p, btn) {
+      currentPeriod = p;
+      document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
     function setFilter(f, btn) {
       currentFilter = f;
       document.querySelectorAll('.chip-scroll .chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
+      render();
+    }
+
+    function cycleSort() {
+      const order = ['recent', 'highest', 'az'];
+      sortMode = order[(order.indexOf(sortMode) + 1) % order.length];
+      const labels = {
+        recent: prefs.lang === 'hi' ? 'Sort: नया' : 'Sort: Recent',
+        highest: prefs.lang === 'hi' ? 'Sort: ज़्यादा रकम' : 'Sort: Highest',
+        az: 'Sort: A–Z'
+      };
+      document.getElementById('sortBtn').textContent = labels[sortMode];
       render();
     }
 
@@ -1485,7 +1717,16 @@
       render();
     }
 
-    // Event Delegation: Tapping ANY account or history entry ALWAYS works reliably
+    function matchesPeriod(e) {
+      if (currentPeriod === 'all') return true;
+      const d = (e.date || '').slice(0, 10);
+      const t = todayStr();
+      if (currentPeriod === 'today') return d === t;
+      if (currentPeriod === 'month') return d.slice(0, 7) === t.slice(0, 7);
+      return true;
+    }
+
+    // Event Delegation for Accounts & History
     document.getElementById('mainList').addEventListener('click', function (ev) {
       const row = ev.target.closest('.list-item');
       if (!row) return;
@@ -1508,10 +1749,11 @@
 
     function render() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const periodEntries = entries.filter(matchesPeriod);
+
       let totalGave = 0;
       let totalTook = 0;
-
-      entries.forEach(e => {
+      periodEntries.forEach(e => {
         const amt = Number(e.amount) || 0;
         if (e.type === 'gave') totalGave += amt;
         else totalTook += amt;
@@ -1541,7 +1783,7 @@
       const names = [...new Set(entries.map(e => e.person).filter(Boolean))];
       document.getElementById('peopleDatalist').innerHTML = names.map(n => `<option value="${escapeHtml(n)}">`).join('');
 
-      const filtered = entries.filter(e => {
+      const filtered = periodEntries.filter(e => {
         if (currentFilter === 'gave' && e.type !== 'gave') return false;
         if (currentFilter === 'took' && e.type !== 'took') return false;
         if ((currentFilter === 'Cash' || currentFilter === 'Online') && e.mode !== currentFilter) return false;
@@ -1566,9 +1808,14 @@
           if ((e.date || '') > map[key].lastDate) map[key].lastDate = e.date;
         });
 
-        const people = Object.values(map).sort((a, b) => (b.lastDate || '').localeCompare(a.lastDate || ''));
+        const people = Object.values(map).sort((a, b) => {
+          if (sortMode === 'highest') return Math.abs(b.gave - b.took) - Math.abs(a.gave - a.took);
+          if (sortMode === 'az') return a.name.localeCompare(b.name);
+          return (b.lastDate || '').localeCompare(a.lastDate || '');
+        });
+
         document.getElementById('listTitle').textContent = prefs.lang === 'hi' ? 'खाते' : 'Accounts';
-        document.getElementById('listCount').textContent = people.length;
+        document.getElementById('listCount').textContent = `(${people.length})`;
 
         if (!people.length) {
           listEl.innerHTML = `<div class="empty-state">${prefs.lang === 'hi' ? 'कोई रिकॉर्ड नहीं मिला। पुराना डेटा लाने के लिए ⚙️ Settings → Restore दबाएं या "+ जोड़ें" से नई एंट्री करें।' : 'No records yet. Tap ⚙️ Settings → Restore for old cloud data, or tap "+ Add" to create an entry.'}</div>`;
@@ -1596,23 +1843,31 @@
           `;
         }).join('');
       } else {
-        const sorted = [...filtered].sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id)));
+        const sorted = [...filtered].sort((a, b) => {
+          if (sortMode === 'highest') return (Number(b.amount) || 0) - (Number(a.amount) || 0);
+          if (sortMode === 'az') return (a.person || '').localeCompare(b.person || '');
+          return (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id));
+        });
+
         document.getElementById('listTitle').textContent = prefs.lang === 'hi' ? 'हिस्ट्री' : 'History';
-        document.getElementById('listCount').textContent = sorted.length;
+        document.getElementById('listCount').textContent = `(${sorted.length})`;
 
         if (!sorted.length) {
           listEl.innerHTML = `<div class="empty-state">${prefs.lang === 'hi' ? 'कोई एंट्री नहीं मिली।' : 'No matching entries found.'}</div>`;
           return;
         }
 
-        listEl.innerHTML = sorted.map(e => renderEntryRow(e)).join('');
+        listEl.innerHTML = sorted.map(e => renderEntryRow(e, null)).join('');
       }
     }
 
-    function renderEntryRow(e) {
+    function renderEntryRow(e, runningBal) {
       const isGave = e.type === 'gave';
       const color = isGave ? 'var(--gave)' : 'var(--took)';
       const label = isGave ? (prefs.lang === 'hi' ? 'मैंने दिए' : 'I Gave') : (prefs.lang === 'hi' ? 'मुझसे लिए' : 'Took');
+      const balLine = (runningBal !== null && runningBal !== undefined)
+        ? `<div class="running-bal sensitive-num">Bal: ${fmt(Math.abs(runningBal))} ${runningBal > 0 ? 'Get' : runningBal < 0 ? 'Give' : ''}</div>`
+        : '';
       return `
         <div class="list-item" data-action="entry" data-id="${escapeHtml(String(e.id))}">
           <div class="item-left">
@@ -1627,6 +1882,7 @@
           <div class="item-right">
             <div class="item-amt sensitive-num" style="color:${color};">${fmt(e.amount)}</div>
             <div class="item-badge">${label}</div>
+            ${balLine}
           </div>
         </div>
       `;
@@ -1634,21 +1890,231 @@
 
     function openPersonDetail(name) {
       activePersonName = name;
-      const list = entries.filter(e => (e.person || 'Unknown').trim() === name)
-        .sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id)));
+      // Sort chronologically ascending first to compute accurate running balance after each entry
+      const asc = entries.filter(e => (e.person || 'Unknown').trim() === name)
+        .sort((a, b) => (a.date || '').localeCompare(b.date || '') || String(a.id).localeCompare(String(b.id)));
+
+      let running = 0;
+      let gave = 0;
+      let took = 0;
+      const withBal = asc.map(e => {
+        const amt = Number(e.amount) || 0;
+        if (e.type === 'gave') {
+          gave += amt;
+          running += amt;
+        } else {
+          took += amt;
+          running -= amt;
+        }
+        return { entry: e, balAfter: running };
+      });
+
+      const listDesc = withBal.slice().reverse();
+      const bal = gave - took;
+      const balColor = bal > 0 ? 'var(--gave)' : bal < 0 ? 'var(--took)' : 'var(--text-secondary)';
+      const balLabel = bal > 0
+        ? (prefs.lang === 'hi' ? 'लेना है (To Get)' : 'To Get')
+        : bal < 0
+          ? (prefs.lang === 'hi' ? 'देना है (To Give)' : 'To Give')
+          : 'Settled';
+
+      document.getElementById('personDetailName').textContent = name;
+      const subEl = document.getElementById('personDetailSub');
+      subEl.style.color = balColor;
+      subEl.textContent = `Balance: ${fmt(Math.abs(bal))} (${balLabel})`;
+
+      document.getElementById('settlePersonBtn').style.opacity = bal === 0 ? '0.45' : '1';
+      document.getElementById('quickAddForPersonBtn').onclick = () => {
+        openEntrySheet(null, name);
+      };
+      document.getElementById('personEntriesList').innerHTML = listDesc.length
+        ? listDesc.map(x => renderEntryRow(x.entry, x.balAfter)).join('')
+        : '<div class="empty-state">No entries</div>';
+      openSheet('personSheet');
+    }
+
+    function sharePersonStatement() {
+      if (!activePersonName) return;
+      const list = entries.filter(e => (e.person || 'Unknown').trim() === activePersonName)
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       let gave = 0, took = 0;
       list.forEach(e => e.type === 'gave' ? gave += Number(e.amount) : took += Number(e.amount));
       const bal = gave - took;
-      document.getElementById('personDetailName').textContent = name;
-      document.getElementById('personDetailSub').textContent = `Balance: ${fmt(Math.abs(bal))} (${bal >= 0 ? 'To Get' : 'To Give'})`;
-      document.getElementById('quickAddForPersonBtn').onclick = () => {
-        closeSheet('personSheet');
-        openEntrySheet(null, name);
-      };
-      document.getElementById('personEntriesList').innerHTML = list.length
-        ? list.map(e => renderEntryRow(e)).join('')
-        : '<div class="empty-state">No entries</div>';
-      openSheet('personSheet');
+      const status = bal > 0 ? `To Get: ${fmt(bal)}` : bal < 0 ? `To Give: ${fmt(Math.abs(bal))}` : 'Settled (0)';
+
+      let lines = [
+        `*PayNote Statement — ${activePersonName}*`,
+        `Date: ${todayStr()}`,
+        `I Gave: ${fmt(gave)} | Took: ${fmt(took)}`,
+        `*Net Balance: ${status}*`,
+        `--------------------`
+      ];
+      list.slice(0, 15).forEach(e => {
+        const tag = e.type === 'gave' ? 'Gave' : 'Took';
+        lines.push(`${e.date || ''} • ${tag} ${fmt(e.amount)} (${e.mode || 'Cash'})${e.note ? ' - ' + e.note : ''}`);
+      });
+      if (list.length > 15) lines.push(`...and ${list.length - 15} more entries`);
+
+      shareViaWhatsAppOrSystem(lines.join('\n'));
+    }
+
+    function settlePersonBalance() {
+      if (!activePersonName) return;
+      const list = entries.filter(e => (e.person || 'Unknown').trim() === activePersonName);
+      let gave = 0, took = 0;
+      list.forEach(e => e.type === 'gave' ? gave += Number(e.amount) : took += Number(e.amount));
+      const bal = gave - took;
+      if (bal === 0) return showToast('Balance is already settled ✓');
+
+      const settleAmt = Math.abs(bal);
+      const settleType = bal > 0 ? 'took' : 'gave';
+      const ok = confirm(`Settle ${activePersonName}?\n\nThis will add a "${settleType === 'took' ? 'Took From Me' : 'I Gave'}" entry of ${fmt(settleAmt)} to make balance 0.`);
+      if (!ok) return;
+
+      entries.push({
+        id: String(Date.now()),
+        type: settleType,
+        person: activePersonName,
+        amount: settleAmt,
+        mode: 'Cash',
+        date: todayStr(),
+        note: 'Balance Settled'
+      });
+      persistEntries(true);
+      showToast(`${activePersonName} settled ✓`);
+    }
+
+    function shareViaWhatsAppOrSystem(text) {
+      if (navigator.share) {
+        navigator.share({ text }).catch(() => {
+          window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+        });
+      } else {
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+      }
+    }
+
+    // Simple Bill Maker
+    function openBillSheet() {
+      document.getElementById('billDate').value = todayStr();
+      const box = document.getElementById('billItemsBox');
+      if (!box.children.length) {
+        addBillItemRow();
+        addBillItemRow();
+      }
+      calcBillTotal();
+      openSheet('billSheet');
+    }
+
+    function addBillItemRow(name = '', qty = '1', rate = '') {
+      const box = document.getElementById('billItemsBox');
+      const row = document.createElement('div');
+      row.className = 'bill-item-row';
+      row.innerHTML = `
+        <input type="text" class="app-input bill-name" placeholder="Item name" value="${escapeHtml(name)}" />
+        <input type="number" inputmode="decimal" class="app-input bill-qty" placeholder="1" value="${escapeHtml(qty)}" oninput="calcBillTotal()" />
+        <input type="number" inputmode="decimal" class="app-input bill-rate" placeholder="Rate" value="${escapeHtml(rate)}" oninput="calcBillTotal()" />
+        <button type="button" class="bill-del-btn" onclick="this.parentElement.remove(); calcBillTotal();">✕</button>
+      `;
+      box.appendChild(row);
+    }
+
+    function getBillData() {
+      const party = (document.getElementById('billParty').value || '').trim();
+      const date = document.getElementById('billDate').value || todayStr();
+      const rows = [...document.querySelectorAll('#billItemsBox .bill-item-row')];
+      const items = [];
+      let total = 0;
+      rows.forEach(r => {
+        const name = (r.querySelector('.bill-name').value || '').trim();
+        const qty = parseFloat(r.querySelector('.bill-qty').value) || 0;
+        const rate = parseFloat(r.querySelector('.bill-rate').value) || 0;
+        const lineTotal = qty * rate;
+        if (name || lineTotal > 0) {
+          items.push({ name: name || 'Item', qty, rate, lineTotal });
+          total += lineTotal;
+        }
+      });
+      return { party, date, items, total: Math.round(total * 100) / 100 };
+    }
+
+    function calcBillTotal() {
+      const { total } = getBillData();
+      document.getElementById('billGrandTotal').textContent = fmt(total);
+    }
+
+    function shareBillText() {
+      const b = getBillData();
+      if (!b.items.length || b.total <= 0) return showToast('Add at least one item with rate');
+      const lines = [
+        `*PayNote Bill*`,
+        b.party ? `Party: ${b.party}` : '',
+        `Date: ${b.date}`,
+        `--------------------`,
+        ...b.items.map((it, i) => `${i + 1}. ${it.name} (${it.qty} × ${fmt(it.rate)}) = ${fmt(it.lineTotal)}`),
+        `--------------------`,
+        `*Grand Total: ${fmt(b.total)}*`
+      ].filter(Boolean);
+      shareViaWhatsAppOrSystem(lines.join('\n'));
+    }
+
+    function printBillReceipt() {
+      const b = getBillData();
+      if (!b.items.length || b.total <= 0) return showToast('Add at least one item with rate');
+      const area = document.getElementById('billPrintArea');
+      area.innerHTML = `
+        <div style="max-width:520px; margin:0 auto; border:1px solid #ddd; border-radius:16px; padding:20px;">
+          <h2 style="margin:0 0 4px;">PayNote Bill</h2>
+          <div style="font-size:13px; color:#555; margin-bottom:14px;">
+            ${b.party ? 'Party: <b>' + escapeHtml(b.party) + '</b> &nbsp;|&nbsp; ' : ''}Date: ${escapeHtml(b.date)}
+          </div>
+          <table style="width:100%; border-collapse:collapse; font-size:14px;">
+            <thead>
+              <tr style="border-bottom:2px solid #222; text-align:left;">
+                <th style="padding:8px 4px;">Item</th>
+                <th style="padding:8px 4px; text-align:right;">Qty</th>
+                <th style="padding:8px 4px; text-align:right;">Rate</th>
+                <th style="padding:8px 4px; text-align:right;">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${b.items.map(it => `
+                <tr style="border-bottom:1px solid #eee;">
+                  <td style="padding:8px 4px;">${escapeHtml(it.name)}</td>
+                  <td style="padding:8px 4px; text-align:right;">${it.qty}</td>
+                  <td style="padding:8px 4px; text-align:right;">${fmt(it.rate)}</td>
+                  <td style="padding:8px 4px; text-align:right; font-weight:700;">${fmt(it.lineTotal)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:800; margin-top:16px; padding-top:10px; border-top:2px solid #222;">
+            <span>Grand Total</span>
+            <span>${fmt(b.total)}</span>
+          </div>
+        </div>
+      `;
+      document.body.classList.add('printing-bill');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-bill'), 500);
+    }
+
+    function saveBillToLedger() {
+      const b = getBillData();
+      if (b.total <= 0) return showToast('Enter item rate to calculate total');
+      const noteText = 'Bill: ' + b.items.map(it => `${it.name} (${it.qty}x${it.rate})`).join(', ');
+      closeSheet('billSheet');
+      openEntrySheet(null, b.party);
+      document.getElementById('entryAmount').value = b.total;
+      document.getElementById('entryDate').value = b.date;
+      document.getElementById('entryNote').value = noteText.slice(0, 140);
+      showToast('Bill loaded into entry — tap Save Entry');
+    }
+
+    function printFullStatement() {
+      closeSheet('settingsSheet');
+      document.body.classList.remove('printing-bill');
+      setTimeout(() => window.print(), 200);
     }
 
     function openEntrySheet(id = null, prefillPerson = '') {
@@ -2078,4 +2544,5 @@
     render();
   </script>
 </body>
+
 </html>
