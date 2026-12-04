@@ -756,57 +756,148 @@
       transform: translateX(22px);
     }
 
-    /* Calculator Grid */
+    /* Calculator (One UI Style: Circular Keys, Live Result, History) */
     .calc-display {
-      background: var(--surface-elevated);
-      border-radius: var(--radius-lg);
-      padding: 16px;
+      background: transparent;
+      padding: 6px 6px 12px;
       text-align: right;
-      margin-bottom: 12px;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
     }
 
     .calc-expr {
-      font-size: 13px;
-      color: var(--text-secondary);
-      min-height: 18px;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      min-height: 28px;
+      word-break: break-all;
+      line-height: 1.25;
+    }
+
+    .calc-expr .op-hl {
+      color: #34D399;
+      font-weight: 700;
     }
 
     .calc-val {
-      font-size: 30px;
-      font-weight: 800;
-      margin-top: 4px;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      min-height: 32px;
       word-break: break-all;
+    }
+
+    .calc-val.final {
+      font-size: 34px;
+      font-weight: 800;
+      color: #34D399;
+    }
+
+    .calc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .calc-tool-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .calc-tool-btn:active {
+      background: var(--surface-elevated);
+    }
+
+    .calc-tool-btn.back {
+      color: #34D399;
+      font-size: 20px;
+    }
+
+    .calc-history-box {
+      display: none;
+      max-height: 270px;
+      overflow-y: auto;
+      background: var(--surface-elevated);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .calc-history-box.open {
+      display: block;
+    }
+
+    .calc-hist-item {
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .calc-hist-item:last-child {
+      border-bottom: none;
     }
 
     .calc-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 10px;
+      justify-items: center;
     }
 
     .calc-key {
+      width: 66px;
+      height: 66px;
       border: none;
       background: var(--surface-elevated);
       color: var(--text);
-      border-radius: var(--radius-lg);
-      padding: 15px 0;
-      font-size: 19px;
-      font-weight: 700;
+      border-radius: 50%;
+      font-size: 23px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: transform 0.08s ease, background 0.14s ease;
     }
 
     .calc-key:active {
+      transform: scale(0.92);
       background: var(--surface-press);
     }
 
+    .calc-key.clr {
+      color: #FB7185;
+      font-weight: 700;
+      font-size: 21px;
+    }
+
     .calc-key.op {
-      color: var(--accent);
-      background: var(--accent-soft);
+      color: #34D399;
+      font-size: 24px;
+      font-weight: 600;
     }
 
     .calc-key.eq {
-      background: var(--accent);
+      background: #10B981;
       color: #FFFFFF;
+      font-size: 26px;
+      font-weight: 700;
     }
 
     /* PIN Lock Overlay */
@@ -923,7 +1014,7 @@
   <div class="toast" id="toast"></div>
   <div id="personPdfPrintArea"></div>
 
-  <!-- PIN Lock Screen -->
+  <!-- PIN & Passkey Lock Screen -->
   <div class="pin-overlay" id="pinOverlay">
     <img src="./icon.svg" alt="PayNote" style="width: 56px; height: 56px; border-radius: 16px; margin-bottom: 10px;" />
     <div style="font-size: 14px; font-weight: 800; color: var(--accent);">PayNote Security</div>
@@ -932,7 +1023,10 @@
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
     </div>
     <div class="pin-pad" id="pinPad"></div>
-    <button class="chip" style="margin-top: 22px;" onclick="forgotPinPrompt()" data-i18n="forgotPin">Forgot PIN?</button>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top: 20px;">
+      <button class="chip active" id="bioUnlockBtn" style="display:none; padding: 9px 16px;" onclick="unlockWithPasskey()">👆 Fingerprint / Face</button>
+      <button class="chip" onclick="forgotPinPrompt()" data-i18n="forgotPin">Forgot PIN?</button>
+    </div>
   </div>
 
   <div class="app-shell" id="appShell">
@@ -1115,17 +1209,29 @@
   <div class="sheet-backdrop" id="calcSheet" onclick="closeOnBackdrop(event, 'calcSheet')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
-      <div class="sheet-header">
+      <div class="sheet-header" style="margin-bottom: 6px;">
         <h3 class="sheet-title" data-i18n="calc">Calculator</h3>
         <button class="icon-btn" onclick="closeSheet('calcSheet')">✕</button>
       </div>
+
       <div class="calc-display">
         <div class="calc-expr" id="calcExpr"></div>
         <div class="calc-val" id="calcVal">0</div>
       </div>
-      <div class="calc-grid">
-        <button class="calc-key op" onclick="calcInput('C')">C</button>
-        <button class="calc-key op" onclick="calcInput('⌫')">⌫</button>
+
+      <div class="calc-toolbar">
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="calc-tool-btn" onclick="toggleCalcHistory()" title="Calculation History">🕒</button>
+          <button class="chip" style="padding:5px 11px; font-size:12px;" onclick="useCalcInEntry()" data-i18n="useInEntry">Use in Entry ↗</button>
+        </div>
+        <button class="calc-tool-btn back" onclick="calcInput('⌫')" title="Backspace">⌫</button>
+      </div>
+
+      <div class="calc-history-box" id="calcHistoryBox"></div>
+
+      <div class="calc-grid" id="calcKeypad">
+        <button class="calc-key clr" onclick="calcInput('C')">C</button>
+        <button class="calc-key op" onclick="calcInput('()')">( )</button>
         <button class="calc-key op" onclick="calcInput('%')">%</button>
         <button class="calc-key op" onclick="calcInput('/')">÷</button>
         <button class="calc-key" onclick="calcInput('7')">7</button>
@@ -1140,12 +1246,11 @@
         <button class="calc-key" onclick="calcInput('2')">2</button>
         <button class="calc-key" onclick="calcInput('3')">3</button>
         <button class="calc-key op" onclick="calcInput('+')">+</button>
-        <button class="calc-key" onclick="calcInput('00')">00</button>
+        <button class="calc-key" onclick="calcInput('+/-')" style="font-size:18px;">+/−</button>
         <button class="calc-key" onclick="calcInput('0')">0</button>
         <button class="calc-key" onclick="calcInput('.')">.</button>
         <button class="calc-key eq" onclick="calcInput('=')">=</button>
       </div>
-      <button class="primary-btn" style="margin-top: 12px;" onclick="useCalcInEntry()" data-i18n="useInEntry">Use Amount in Entry</button>
     </div>
   </div>
 
@@ -1189,6 +1294,13 @@
         </div>
         <div class="setting-row">
           <div>
+            <div style="font-weight: 700; font-size: 14px;">Fingerprint / Face (Passkey)</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Biometric unlock with PIN backup</div>
+          </div>
+          <button class="app-switch" id="passkeyToggle" onclick="togglePasskeySetting()"></button>
+        </div>
+        <div class="setting-row">
+          <div>
             <div style="font-weight: 700; font-size: 14px;">Dark Mode (AMOLED)</div>
             <div style="font-size: 12px; color: var(--text-secondary);">Pure AMOLED black</div>
           </div>
@@ -1228,6 +1340,7 @@
       blurred: false,
       pin: '',
       recovery: '',
+      passkeyId: '',
       ghToken: '',
       gistId: '',
       lastCloudSync: '',
@@ -1540,6 +1653,7 @@
       document.getElementById('darkToggle').classList.toggle('on', prefs.theme !== 'light');
       document.getElementById('blurBtn').textContent = prefs.blurred ? '🙈' : '👁️';
       document.getElementById('pinToggle').classList.toggle('on', !!prefs.pin);
+      document.getElementById('passkeyToggle').classList.toggle('on', !!prefs.passkeyId);
       document.getElementById('langChip').textContent = prefs.lang === 'hi' ? 'हिंदी' : 'English';
       document.getElementById('ghTokenInput').value = prefs.ghToken || '';
 
@@ -2054,46 +2168,183 @@
       showToast('Deleted');
     }
 
-    // Calculator
+    // Calculator (Live Preview, Smart Brackets, +/-, Calculation History)
+    let calcJustEvaluated = false;
+    let calcHistory = [];
+
     function openCalcSheet() {
       openSheet('calcSheet');
+      renderCalcDisplay();
+    }
+
+    function evalCalcSafe(expr) {
+      if (!expr) return null;
+      let s = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+      // Auto-close open parentheses for live preview
+      const openCount = (s.match(/\(/g) || []).length;
+      const closeCount = (s.match(/\)/g) || []).length;
+      if (openCount > closeCount) s += ')'.repeat(openCount - closeCount);
+      // Strip trailing operators for live preview
+      s = s.replace(/[+\-*/.(]+$/, '');
+      if (!s || !/^[0-9+\-*/.%() ]+$/.test(s)) return null;
+      // Implicit multiplication e.g. 2(3) or (2)(3) or 50%(2)
+      s = s.replace(/(\d|\))\(/g, '$1*(').replace(/\)(\d)/g, ')*$1');
+      s = s.replace(/%/g, '/100');
+      const res = Function('"use strict";return (' + s + ')')();
+      if (typeof res !== 'number' || !isFinite(res)) return null;
+      return Math.round(res * 1000000) / 1000000;
+    }
+
+    function formatCalcExprHtml(expr) {
+      return escapeHtml(expr)
+        .replace(/\*/g, '×')
+        .replace(/\//g, '÷')
+        .replace(/-/g, '−')
+        .replace(/([+−×÷%()])/g, '<span class="op-hl">$1</span>');
+    }
+
+    function renderCalcDisplay() {
+      const exprEl = document.getElementById('calcExpr');
+      const valEl = document.getElementById('calcVal');
+
+      if (!calcBuffer) {
+        exprEl.innerHTML = '';
+        valEl.textContent = '0';
+        valEl.classList.remove('final');
+        return;
+      }
+
+      if (calcJustEvaluated) {
+        exprEl.innerHTML = '';
+        valEl.textContent = fmt(Number(calcBuffer));
+        valEl.classList.add('final');
+        return;
+      }
+
+      exprEl.innerHTML = formatCalcExprHtml(calcBuffer);
+      valEl.classList.remove('final');
+      const live = evalCalcSafe(calcBuffer);
+      const hasOperator = /[+\-*/%()]/.test(calcBuffer.slice(1));
+      valEl.textContent = (live !== null && hasOperator) ? fmt(live) : '';
+    }
+
+    function toggleCalcHistory() {
+      const box = document.getElementById('calcHistoryBox');
+      const pad = document.getElementById('calcKeypad');
+      const isOpen = box.classList.toggle('open');
+      pad.style.display = isOpen ? 'none' : 'grid';
+      if (isOpen) {
+        if (!calcHistory.length) {
+          box.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-secondary); font-size:13px;">No calculation history yet</div>';
+        } else {
+          box.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:2px 4px 8px; border-bottom:1px solid var(--border); margin-bottom:4px;">
+              <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">History</span>
+              <button class="chip" style="padding:4px 10px; font-size:11px; color:var(--took);" onclick="clearCalcHistory()">Clear</button>
+            </div>
+          ` + calcHistory.map(h => `
+            <div class="calc-hist-item" onclick="pickCalcHistory('${escapeAttr(h.res)}')">
+              <div style="font-size:13px; color:var(--text-secondary);">${formatCalcExprHtml(h.expr)}</div>
+              <div style="font-size:18px; font-weight:800; color:#34D399;">= ${fmt(Number(h.res))}</div>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function clearCalcHistory() {
+      calcHistory = [];
+      toggleCalcHistory();
+      toggleCalcHistory();
+    }
+
+    function pickCalcHistory(val) {
+      calcBuffer = String(val);
+      calcJustEvaluated = false;
+      document.getElementById('calcHistoryBox').classList.remove('open');
+      document.getElementById('calcKeypad').style.display = 'grid';
+      renderCalcDisplay();
     }
 
     function calcInput(k) {
-      const exprEl = document.getElementById('calcExpr');
-      const valEl = document.getElementById('calcVal');
       if (k === 'C') {
         calcBuffer = '';
-        exprEl.textContent = '';
-        valEl.textContent = '0';
+        calcJustEvaluated = false;
+        renderCalcDisplay();
         return;
       }
       if (k === '⌫') {
+        if (calcJustEvaluated) {
+          calcJustEvaluated = false;
+        }
         calcBuffer = calcBuffer.slice(0, -1);
-        valEl.textContent = calcBuffer || '0';
+        renderCalcDisplay();
+        return;
+      }
+      if (k === '()') {
+        if (calcJustEvaluated) {
+          calcBuffer = '(';
+          calcJustEvaluated = false;
+          renderCalcDisplay();
+          return;
+        }
+        const openCount = (calcBuffer.match(/\(/g) || []).length;
+        const closeCount = (calcBuffer.match(/\)/g) || []).length;
+        const lastChar = calcBuffer.slice(-1);
+        if (openCount > closeCount && /[0-9)%]/.test(lastChar)) {
+          calcBuffer += ')';
+        } else {
+          calcBuffer += '(';
+        }
+        renderCalcDisplay();
+        return;
+      }
+      if (k === '+/-') {
+        if (!calcBuffer) {
+          calcBuffer = '(-';
+        } else if (calcBuffer.startsWith('(-') && calcBuffer.endsWith(')')) {
+          calcBuffer = calcBuffer.slice(2, -1);
+        } else {
+          calcBuffer = `(-${calcBuffer})`;
+        }
+        calcJustEvaluated = false;
+        renderCalcDisplay();
         return;
       }
       if (k === '=') {
-        try {
-          if (!/^[0-9+\-*/.%() ]+$/.test(calcBuffer)) throw new Error();
-          const sanitized = calcBuffer.replace(/%/g, '/100');
-          const res = Function('"use strict";return (' + sanitized + ')')();
-          if (!isFinite(res)) throw new Error();
-          exprEl.textContent = calcBuffer;
-          calcBuffer = String(Math.round(res * 100) / 100);
-          valEl.textContent = calcBuffer;
-        } catch (_) {
-          valEl.textContent = 'Error';
-          calcBuffer = '';
+        const res = evalCalcSafe(calcBuffer);
+        if (res === null) {
+          showToast('Invalid expression');
+          return;
         }
+        if (/[+\-*/%()]/.test(calcBuffer)) {
+          calcHistory.unshift({ expr: calcBuffer, res: String(res) });
+          calcHistory = calcHistory.slice(0, 20);
+        }
+        calcBuffer = String(res);
+        calcJustEvaluated = true;
+        renderCalcDisplay();
         return;
       }
-      calcBuffer += k;
-      valEl.textContent = calcBuffer;
+
+      const isOp = ['+', '-', '*', '/', '%'].includes(k);
+      if (calcJustEvaluated) {
+        calcJustEvaluated = false;
+        if (!isOp) calcBuffer = '';
+      }
+
+      // Prevent double operators
+      if (isOp && /[+\-*/]$/.test(calcBuffer)) {
+        calcBuffer = calcBuffer.slice(0, -1) + k;
+      } else {
+        calcBuffer += k;
+      }
+      renderCalcDisplay();
     }
 
     function useCalcInEntry() {
-      const val = parseFloat(document.getElementById('calcVal').textContent);
+      const evaluated = evalCalcSafe(calcBuffer);
+      const val = evaluated !== null ? Math.abs(evaluated) : Math.abs(parseFloat(calcBuffer));
       closeSheet('calcSheet');
       openEntrySheet();
       if (!isNaN(val) && val > 0) document.getElementById('entryAmount').value = val;
@@ -2341,12 +2592,29 @@
       } catch (_) {}
     }
 
+    function bufToB64Url(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function b64UrlToBuf(b64url) {
+      const b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+      const bin = atob(b64 + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
     function togglePinSetting() {
       if (prefs.pin) {
         prefs.pin = '';
         prefs.recovery = '';
+        prefs.passkeyId = '';
         savePrefs();
-        showToast('PIN disabled');
+        showToast('PIN & Passkey disabled');
       } else {
         const newPin = prompt('Set a 4-digit PIN:');
         if (!newPin || !/^\d{4}$/.test(newPin)) return showToast('Enter exact 4 digits');
@@ -2358,12 +2626,108 @@
       }
     }
 
+    async function togglePasskeySetting() {
+      if (prefs.passkeyId) {
+        prefs.passkeyId = '';
+        savePrefs();
+        showToast('Fingerprint / Face disabled');
+        return;
+      }
+
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        return showToast('Passkey is not supported on this browser');
+      }
+
+      if (!prefs.pin) {
+        const newPin = prompt('First set a 4-digit backup PIN:');
+        if (!newPin || !/^\d{4}$/.test(newPin)) return showToast('Enter exact 4 digits');
+        const rec = prompt('Enter a recovery word (for forgot PIN):') || 'paynote';
+        prefs.pin = newPin;
+        prefs.recovery = rec.trim().toLowerCase();
+        savePrefs();
+      }
+
+      try {
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+        const userId = new Uint8Array(16);
+        crypto.getRandomValues(userId);
+
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: 'PayNote' },
+            user: {
+              id: userId,
+              name: 'paynote-owner',
+              displayName: 'PayNote Owner'
+            },
+            pubKeyCredParams: [
+              { type: 'public-key', alg: -7 },
+              { type: 'public-key', alg: -257 }
+            ],
+            authenticatorSelection: {
+              authenticatorAttachment: 'platform',
+              userVerification: 'required',
+              residentKey: 'preferred'
+            },
+            timeout: 60000
+          }
+        });
+
+        if (cred && cred.rawId) {
+          prefs.passkeyId = bufToB64Url(cred.rawId);
+          savePrefs();
+          showToast('Fingerprint / Face enabled ✓');
+        }
+      } catch (err) {
+        showToast('Passkey setup cancelled or unavailable');
+      }
+    }
+
+    async function unlockWithPasskey() {
+      if (!prefs.passkeyId || !window.PublicKeyCredential || !navigator.credentials) return;
+      try {
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{
+              type: 'public-key',
+              id: b64UrlToBuf(prefs.passkeyId),
+              transports: ['internal']
+            }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+
+        if (assertion) {
+          document.getElementById('pinOverlay').classList.remove('open');
+          pinInputBuffer = '';
+          showToast('Unlocked ✓');
+        }
+      } catch (_) {
+        showToast('Use 4-digit PIN or tap Fingerprint / Face');
+      }
+    }
+
     function initPinLock() {
       if (!prefs.pin) return;
       document.getElementById('pinOverlay').classList.add('open');
       const pad = document.getElementById('pinPad');
       const keys = ['1','2','3','4','5','6','7','8','9','C','0','⌫'];
       pad.innerHTML = keys.map(k => `<button class="pin-key" onclick="pressPin('${k}')">${k}</button>`).join('');
+
+      const bioBtn = document.getElementById('bioUnlockBtn');
+      if (prefs.passkeyId && window.PublicKeyCredential) {
+        bioBtn.style.display = 'inline-flex';
+        setTimeout(() => unlockWithPasskey(), 350);
+      } else {
+        bioBtn.style.display = 'none';
+      }
     }
 
     function pressPin(k) {
@@ -2390,9 +2754,10 @@
       const ans = prompt('Enter your recovery word:');
       if (ans && ans.trim().toLowerCase() === (prefs.recovery || 'paynote')) {
         prefs.pin = '';
+        prefs.passkeyId = '';
         savePrefs();
         document.getElementById('pinOverlay').classList.remove('open');
-        showToast('PIN removed');
+        showToast('PIN & Passkey removed');
       } else {
         showToast('Incorrect recovery word');
       }
@@ -2415,4 +2780,4 @@
   </script>
 </body>
 
-          </html>
+            </html>
