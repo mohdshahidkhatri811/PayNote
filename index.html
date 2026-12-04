@@ -34,6 +34,8 @@
       --radius-md: 16px;
       --radius-pill: 999px;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -77,7 +79,39 @@
       font-family: var(--font);
       min-height: 100dvh;
       overflow-x: hidden;
-      transition: background 0.22s ease, color 0.22s ease;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      transition: background 0.28s var(--ease-spring), color 0.28s var(--ease-spring);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
     }
 
     .app-shell {
@@ -187,6 +221,8 @@
       padding: 18px 20px;
       border: 1px solid var(--border);
       margin-bottom: 14px;
+      animation: fadeSlideUp 0.34s var(--ease-spring) both;
+      transition: background 0.28s var(--ease-spring), border-color 0.28s var(--ease-spring), transform 0.22s var(--ease-spring);
     }
 
     .period-tabs {
@@ -278,6 +314,8 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      animation: fadeSlideUp 0.4s var(--ease-spring) both;
+      transition: background 0.28s var(--ease-spring), border-color 0.28s var(--ease-spring);
     }
 
     .search-row {
@@ -320,7 +358,11 @@
       color: var(--text-secondary);
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: background 0.2s var(--ease-spring), color 0.2s var(--ease-spring), transform 0.12s var(--ease-spring);
+    }
+
+    .chip:active, .period-btn:active, .sort-pill:active, .preset-btn:active {
+      transform: scale(0.93);
     }
 
     .chip.active {
@@ -367,11 +409,13 @@
       gap: 12px;
       cursor: pointer;
       position: relative;
-      transition: background 0.15s ease;
+      animation: fadeSlideUp 0.28s var(--ease-spring) both;
+      transition: background 0.18s ease, transform 0.16s var(--ease-spring);
     }
 
     .list-item:active {
       background: var(--surface-press);
+      transform: scale(0.985);
     }
 
     .list-item + .list-item::before {
@@ -500,6 +544,11 @@
       align-items: center;
       gap: 2px;
       cursor: pointer;
+      transition: background 0.22s var(--ease-spring), color 0.22s var(--ease-spring), transform 0.14s var(--ease-spring);
+    }
+
+    .dock-tab:active {
+      transform: scale(0.92);
     }
 
     .dock-tab.active {
@@ -528,16 +577,20 @@
       transform: scale(0.94);
     }
 
-    /* Bottom Sheet Modals (Proper Z-Index Stacking) */
+    /* Bottom Sheet Modals (Smooth Spring Open & Close) */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
+      background: rgba(0, 0, 0, 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      display: flex;
       align-items: flex-end;
       justify-content: center;
       z-index: 60;
+      visibility: hidden;
+      pointer-events: none;
+      transition: background 0.28s var(--ease-spring), backdrop-filter 0.28s var(--ease-spring), visibility 0.28s;
     }
 
     #personSheet { z-index: 60; }
@@ -546,7 +599,11 @@
     #calcSheet { z-index: 80; }
 
     .sheet-backdrop.open {
-      display: flex;
+      visibility: visible;
+      pointer-events: auto;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     .bottom-sheet {
@@ -554,17 +611,21 @@
       max-width: 520px;
       max-height: 91dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
       background: var(--surface);
       border-top-left-radius: 30px;
       border-top-right-radius: 30px;
       padding: 12px 20px calc(28px + env(safe-area-inset-bottom));
       border-top: 1px solid var(--border);
-      animation: slideUp 0.2s ease-out;
+      transform: translateY(104%);
+      opacity: 0.6;
+      will-change: transform, opacity;
+      transition: transform 0.34s var(--ease-spring), opacity 0.26s ease;
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(32px); opacity: 0.75; }
-      to { transform: translateY(0); opacity: 1; }
+    .sheet-backdrop.open .bottom-sheet {
+      transform: translateY(0);
+      opacity: 1;
     }
 
     .sheet-handle {
@@ -592,22 +653,24 @@
     /* Form Controls */
     .seg-control {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       background: var(--surface-elevated);
       padding: 4px;
       border-radius: var(--radius-pill);
       margin-bottom: 14px;
+      gap: 2px;
     }
 
     .seg-btn {
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      padding: 11px;
+      padding: 10px 6px;
       border-radius: var(--radius-pill);
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .seg-btn.active.gave {
@@ -618,6 +681,11 @@
     .seg-btn.active.took {
       background: var(--took);
       color: #FFFFFF;
+    }
+
+    .seg-btn.active.expense {
+      background: var(--warn);
+      color: #1A1400;
     }
 
     .field-group {
@@ -677,6 +745,11 @@
       font-weight: 800;
       cursor: pointer;
       margin-top: 8px;
+      transition: transform 0.14s var(--ease-spring), filter 0.18s ease;
+    }
+
+    .primary-btn:active, .secondary-btn:active {
+      transform: scale(0.96);
     }
 
     .secondary-btn {
@@ -689,6 +762,7 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.14s var(--ease-spring), background 0.18s ease;
     }
 
     .action-row-3 {
@@ -906,15 +980,21 @@
       inset: 0;
       background: var(--bg);
       z-index: 100;
-      display: none;
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.03);
+      transition: opacity 0.26s var(--ease-spring), transform 0.26s var(--ease-spring), visibility 0.26s;
     }
 
     .pin-overlay.open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
     }
 
     .pin-dots {
@@ -923,15 +1003,21 @@
       margin: 20px 0 28px;
     }
 
+    .pin-dots.shake {
+      animation: shakeX 0.36s ease;
+    }
+
     .pin-dot {
       width: 14px;
       height: 14px;
       border-radius: 50%;
       border: 2px solid var(--accent);
+      transition: background 0.16s ease, transform 0.2s var(--ease-bounce);
     }
 
     .pin-dot.filled {
       background: var(--accent);
+      transform: scale(1.22);
     }
 
     .pin-pad {
@@ -950,13 +1036,20 @@
       font-size: 24px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.1s var(--ease-spring), background 0.15s ease;
+    }
+
+    .pin-key:active {
+      transform: scale(0.9);
+      background: var(--surface-press);
     }
 
     .toast {
       position: fixed;
       top: 18px;
       left: 50%;
-      transform: translateX(-50%) translateY(-90px);
+      transform: translateX(-50%) translateY(-96px) scale(0.94);
+      opacity: 0;
       background: var(--surface-elevated);
       color: var(--text);
       border: 1px solid var(--border);
@@ -968,11 +1061,12 @@
       z-index: 120;
       max-width: 92vw;
       text-align: center;
-      transition: transform 0.25s ease;
+      transition: transform 0.32s var(--ease-bounce), opacity 0.22s ease;
     }
 
     .toast.show {
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
+      opacity: 1;
     }
 
     .gist-pick-item {
@@ -1073,6 +1167,10 @@
           <span class="split-val sensitive-num" id="totalTook">0</span>
         </div>
       </div>
+      <div style="margin-top: 10px; background: var(--surface-elevated); border-radius: var(--radius-lg); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;">
+        <span class="split-tag" style="color: var(--warn);"><span class="dot" style="background: var(--warn);"></span><span data-i18n="myExpense">My Expense</span></span>
+        <span class="sensitive-num" style="font-size: 16px; font-weight: 800; color: var(--warn);" id="totalExpense">0</span>
+      </div>
     </section>
 
     <!-- Search & Filter Card -->
@@ -1085,6 +1183,7 @@
         <button class="chip active" data-filter="all" onclick="setFilter('all', this)" data-i18n="all">All</button>
         <button class="chip" data-filter="gave" onclick="setFilter('gave', this)" data-i18n="iGave">I Gave</button>
         <button class="chip" data-filter="took" onclick="setFilter('took', this)" data-i18n="tookFromMe">Took From Me</button>
+        <button class="chip" data-filter="expense" onclick="setFilter('expense', this)" data-i18n="myExpense">My Expense</button>
         <button class="chip" data-filter="Cash" onclick="setFilter('Cash', this)">Cash</button>
         <button class="chip" data-filter="Online" onclick="setFilter('Online', this)">Online</button>
       </div>
@@ -1162,12 +1261,16 @@
       <div class="seg-control">
         <button type="button" class="seg-btn active gave" id="btnTypeGave" onclick="setEntryType('gave')" data-i18n="iGave">I Gave</button>
         <button type="button" class="seg-btn took" id="btnTypeTook" onclick="setEntryType('took')" data-i18n="tookFromMe">Took From Me</button>
+        <button type="button" class="seg-btn expense" id="btnTypeExpense" onclick="setEntryType('expense')" data-i18n="myExpense">My Expense</button>
       </div>
 
       <div class="field-group">
-        <label class="field-label" data-i18n="personName">Name</label>
-        <input type="text" class="app-input" id="entryPerson" list="peopleDatalist" placeholder="Enter name" />
+        <label class="field-label" id="entryNameLabel" data-i18n="personName">Name</label>
+        <input type="text" class="app-input" id="entryPerson" list="peopleDatalist" placeholder="Enter name or expense title" oninput="updateRepeatLastHint()" />
         <datalist id="peopleDatalist"></datalist>
+        <div id="repeatLastBox" style="display:none; margin-top:6px;">
+          <button type="button" class="preset-btn" id="repeatLastBtn" onclick="applyRepeatLastEntry()"></button>
+        </div>
       </div>
 
       <div class="field-group">
@@ -1301,6 +1404,13 @@
         </div>
         <div class="setting-row">
           <div>
+            <div style="font-weight: 700; font-size: 14px;">Auto-Lock (1 Min / Background)</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Lock automatically when idle or away</div>
+          </div>
+          <button class="app-switch" id="autoLockToggle" onclick="toggleAutoLockSetting()"></button>
+        </div>
+        <div class="setting-row">
+          <div>
             <div style="font-weight: 700; font-size: 14px;">Dark Mode (AMOLED)</div>
             <div style="font-size: 12px; color: var(--text-secondary);">Pure AMOLED black</div>
           </div>
@@ -1341,6 +1451,7 @@
       pin: '',
       recovery: '',
       passkeyId: '',
+      autoLock: true,
       ghToken: '',
       gistId: '',
       lastCloudSync: '',
@@ -1363,6 +1474,7 @@
         netBalance: 'Net Balance',
         iGave: 'I Gave',
         tookFromMe: 'Took From Me',
+        myExpense: 'My Expense',
         all: 'All',
         allTime: 'All Time',
         thisMonth: 'This Month',
@@ -1390,6 +1502,7 @@
         netBalance: 'कुल बैलेंस',
         iGave: 'मैंने दिए',
         tookFromMe: 'मुझसे लिए',
+        myExpense: 'मेरा खर्च',
         all: 'सभी',
         allTime: 'कुल हिसाब',
         thisMonth: 'इस महीने',
@@ -1450,8 +1563,13 @@
       ).trim();
 
       const rawType = String(raw.type || raw.kind || raw.dir || raw.direction || raw.txType || raw.flow || 'gave').toLowerCase();
+      const expenseWords = ['expense', 'exp', 'spend', 'spent', 'kharch'];
       const tookWords = ['took', 'take', 'taken', 'got', 'receive', 'received', 'credit', 'in', 'cr', 'liya', 'liye', 'aaya'];
-      const type = tookWords.some(w => rawType.includes(w)) ? 'took' : 'gave';
+      const type = expenseWords.some(w => rawType.includes(w))
+        ? 'expense'
+        : tookWords.some(w => rawType.includes(w))
+          ? 'took'
+          : 'gave';
 
       let date = raw.date || '';
       if (!date && raw.createdAt) date = String(raw.createdAt).slice(0, 10);
@@ -1654,6 +1772,7 @@
       document.getElementById('blurBtn').textContent = prefs.blurred ? '🙈' : '👁️';
       document.getElementById('pinToggle').classList.toggle('on', !!prefs.pin);
       document.getElementById('passkeyToggle').classList.toggle('on', !!prefs.passkeyId);
+      document.getElementById('autoLockToggle').classList.toggle('on', !!prefs.autoLock);
       document.getElementById('langChip').textContent = prefs.lang === 'hi' ? 'हिंदी' : 'English';
       document.getElementById('ghTokenInput').value = prefs.ghToken || '';
 
@@ -1791,10 +1910,12 @@
 
       let totalGave = 0;
       let totalTook = 0;
+      let totalExpense = 0;
       periodEntries.forEach(e => {
         const amt = Number(e.amount) || 0;
         if (e.type === 'gave') totalGave += amt;
-        else totalTook += amt;
+        else if (e.type === 'took') totalTook += amt;
+        else if (e.type === 'expense') totalExpense += amt;
       });
 
       const net = totalGave - totalTook;
@@ -1803,6 +1924,7 @@
       netEl.textContent = fmt(Math.abs(net));
       document.getElementById('totalGave').textContent = fmt(totalGave);
       document.getElementById('totalTook').textContent = fmt(totalTook);
+      document.getElementById('totalExpense').textContent = fmt(totalExpense);
 
       if (net > 0) {
         netEl.style.color = 'var(--gave)';
@@ -1824,6 +1946,7 @@
       const filtered = periodEntries.filter(e => {
         if (currentFilter === 'gave' && e.type !== 'gave') return false;
         if (currentFilter === 'took' && e.type !== 'took') return false;
+        if (currentFilter === 'expense' && e.type !== 'expense') return false;
         if ((currentFilter === 'Cash' || currentFilter === 'Online') && e.mode !== currentFilter) return false;
         if (q) {
           const hay = `${e.person || ''} ${e.note || ''} ${e.amount || ''}`.toLowerCase();
@@ -1860,12 +1983,12 @@
           return;
         }
 
-        listEl.innerHTML = people.map(p => {
+        listEl.innerHTML = people.map((p, idx) => {
           const bal = p.gave - p.took;
           const color = bal > 0 ? 'var(--gave)' : bal < 0 ? 'var(--took)' : 'var(--text-secondary)';
           const tag = bal > 0 ? (prefs.lang === 'hi' ? 'लेना है' : 'To Get') : bal < 0 ? (prefs.lang === 'hi' ? 'देना है' : 'To Give') : 'Settled';
           return `
-            <div class="list-item" data-action="person" data-person="${encodeURIComponent(p.name)}">
+            <div class="list-item" style="animation-delay:${Math.min(idx * 25, 220)}ms;" data-action="person" data-person="${encodeURIComponent(p.name)}">
               <div class="item-left">
                 <div class="avatar">${escapeHtml(p.name.charAt(0).toUpperCase())}</div>
                 <div class="item-info">
@@ -1900,17 +2023,24 @@
     }
 
     function renderEntryRow(e, runningBal) {
+      const isExpense = e.type === 'expense';
       const isGave = e.type === 'gave';
-      const color = isGave ? 'var(--gave)' : 'var(--took)';
-      const label = isGave ? (prefs.lang === 'hi' ? 'मैंने दिए' : 'I Gave') : (prefs.lang === 'hi' ? 'मुझसे लिए' : 'Took');
+      const color = isExpense ? 'var(--warn)' : isGave ? 'var(--gave)' : 'var(--took)';
+      const softBg = isExpense ? 'rgba(251, 191, 36, 0.15)' : isGave ? 'var(--gave-soft)' : 'var(--took-soft)';
+      const iconSym = isExpense ? '🧾' : isGave ? '↗' : '↙';
+      const label = isExpense
+        ? (prefs.lang === 'hi' ? 'मेरा खर्च' : 'Expense')
+        : isGave
+          ? (prefs.lang === 'hi' ? 'मैंने दिए' : 'I Gave')
+          : (prefs.lang === 'hi' ? 'मुझसे लिए' : 'Took');
       const balLine = (runningBal !== null && runningBal !== undefined)
         ? `<div class="running-bal sensitive-num">Bal: ${fmt(Math.abs(runningBal))} ${runningBal > 0 ? 'Get' : runningBal < 0 ? 'Give' : ''}</div>`
         : '';
       return `
         <div class="list-item" data-action="entry" data-id="${escapeHtml(String(e.id))}">
           <div class="item-left">
-            <div class="avatar" style="background:${isGave ? 'var(--gave-soft)' : 'var(--took-soft)'}; color:${color};">
-              ${isGave ? '↗' : '↙'}
+            <div class="avatar" style="background:${softBg}; color:${color};">
+              ${iconSym}
             </div>
             <div class="item-info">
               <div class="item-name">${escapeHtml(e.person || 'Unknown')}</div>
@@ -2124,6 +2254,7 @@
         document.getElementById('entryNote').value = '';
         delBtn.style.display = 'none';
       }
+      updateRepeatLastHint();
       openSheet('entrySheet');
     }
 
@@ -2131,6 +2262,47 @@
       entryType = t;
       document.getElementById('btnTypeGave').classList.toggle('active', t === 'gave');
       document.getElementById('btnTypeTook').classList.toggle('active', t === 'took');
+      document.getElementById('btnTypeExpense').classList.toggle('active', t === 'expense');
+      const lbl = document.getElementById('entryNameLabel');
+      if (lbl) {
+        lbl.textContent = t === 'expense'
+          ? (prefs.lang === 'hi' ? 'खर्च का नाम (जैसे किराया / राशन)' : 'Expense Title (e.g. Rent / Ration)')
+          : I18N[prefs.lang].personName;
+      }
+      updateRepeatLastHint();
+    }
+
+    let __matchedLastEntry = null;
+    function updateRepeatLastHint() {
+      const box = document.getElementById('repeatLastBox');
+      const btn = document.getElementById('repeatLastBtn');
+      if (!box || !btn || editingId) {
+        if (box) box.style.display = 'none';
+        return;
+      }
+      const typed = (document.getElementById('entryPerson').value || '').trim().toLowerCase();
+      if (!typed) {
+        box.style.display = 'none';
+        return;
+      }
+      const match = [...entries].reverse().find(e => (e.person || '').toLowerCase() === typed);
+      if (match) {
+        __matchedLastEntry = match;
+        btn.textContent = `↻ Repeat Last: ${fmt(match.amount)} (${match.mode || 'Cash'})`;
+        box.style.display = 'block';
+      } else {
+        __matchedLastEntry = null;
+        box.style.display = 'none';
+      }
+    }
+
+    function applyRepeatLastEntry() {
+      if (!__matchedLastEntry) return;
+      setEntryType(__matchedLastEntry.type);
+      document.getElementById('entryAmount').value = __matchedLastEntry.amount;
+      document.getElementById('entryMode').value = __matchedLastEntry.mode || 'Cash';
+      if (__matchedLastEntry.note) document.getElementById('entryNote').value = __matchedLastEntry.note;
+      showToast('Last entry filled ✓');
     }
 
     function addPreset(val) {
@@ -2743,6 +2915,11 @@
           document.getElementById('pinOverlay').classList.remove('open');
           pinInputBuffer = '';
         } else {
+          const dotsWrap = document.getElementById('pinDots');
+          dotsWrap.classList.remove('shake');
+          void dotsWrap.offsetWidth;
+          dotsWrap.classList.add('shake');
+          if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
           showToast('Wrong PIN');
           pinInputBuffer = '';
           dots.forEach(d => d.classList.remove('filled'));
@@ -2763,8 +2940,52 @@
       }
     }
 
-    function openSheet(id) { document.getElementById(id).classList.add('open'); }
-    function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+    function openSheet(id) {
+      const el = document.getElementById(id);
+      const sheet = el.querySelector('.bottom-sheet');
+      if (sheet) sheet.style.transform = '';
+      el.classList.add('open');
+    }
+    function closeSheet(id) {
+      const el = document.getElementById(id);
+      const sheet = el.querySelector('.bottom-sheet');
+      if (sheet) sheet.style.transform = '';
+      el.classList.remove('open');
+    }
+
+    // Smooth swipe-down to dismiss bottom sheets
+    document.querySelectorAll('.bottom-sheet').forEach(sheet => {
+      let startY = 0;
+      let deltaY = 0;
+      let dragging = false;
+      sheet.addEventListener('touchstart', e => {
+        if (sheet.scrollTop <= 0 && e.touches.length === 1) {
+          startY = e.touches[0].clientY;
+          deltaY = 0;
+          dragging = true;
+          sheet.style.transition = 'none';
+        }
+      }, { passive: true });
+      sheet.addEventListener('touchmove', e => {
+        if (!dragging) return;
+        deltaY = e.touches[0].clientY - startY;
+        if (deltaY > 0) {
+          sheet.style.transform = `translateY(${deltaY}px)`;
+        }
+      }, { passive: true });
+      sheet.addEventListener('touchend', () => {
+        if (!dragging) return;
+        dragging = false;
+        sheet.style.transition = '';
+        if (deltaY > 110) {
+          const backdrop = sheet.closest('.sheet-backdrop');
+          if (backdrop) closeSheet(backdrop.id);
+        } else {
+          sheet.style.transform = '';
+        }
+        deltaY = 0;
+      }, { passive: true });
+    });
     function closeOnBackdrop(e, id) { if (e.target.id === id) closeSheet(id); }
     function openSettingsSheet() {
       document.getElementById('ghTokenInput').value = prefs.ghToken || '';
@@ -2773,11 +2994,41 @@
     function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     function escapeAttr(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
 
+    function toggleAutoLockSetting() {
+      prefs.autoLock = !prefs.autoLock;
+      savePrefs();
+      showToast(prefs.autoLock ? 'Auto-Lock enabled ✓' : 'Auto-Lock off');
+    }
+
+    let __idleLockTimer = null;
+    function resetIdleLockTimer() {
+      clearTimeout(__idleLockTimer);
+      if (!prefs.pin || !prefs.autoLock) return;
+      __idleLockTimer = setTimeout(() => {
+        if (prefs.pin && prefs.autoLock) {
+          initPinLock();
+        }
+      }, 60000);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && prefs.pin && prefs.autoLock) {
+        initPinLock();
+      } else if (!document.hidden) {
+        resetIdleLockTimer();
+      }
+    });
+
+    ['pointerdown', 'keydown'].forEach(evName => {
+      document.addEventListener(evName, resetIdleLockTimer, { passive: true });
+    });
+
     loadData();
     applyPrefsUI();
     initPinLock();
+    resetIdleLockTimer();
     render();
   </script>
 </body>
 
-            </html>
+  </html>
