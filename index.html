@@ -762,10 +762,10 @@
       transition: transform 0.14s var(--ease-spring), background 0.18s ease;
     }
 
-    .action-row-3 {
+    .action-row-4 {
       display: grid;
-      grid-template-columns: 1.25fr 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1.15fr 1fr 0.9fr 1fr;
+      gap: 7px;
       margin-bottom: 14px;
     }
 
@@ -1237,10 +1237,11 @@
         </div>
         <button class="icon-btn" onclick="closeSheet('personSheet')">✕</button>
       </div>
-      <div class="action-row-3">
-        <button class="primary-btn" style="margin-top:0; padding:11px 10px; font-size:13px;" id="quickAddForPersonBtn">＋ Add</button>
-        <button class="secondary-btn" style="padding:11px 8px; font-size:13px;" onclick="printPersonHistoryPdf()">📄 PDF</button>
-        <button class="secondary-btn" style="padding:11px 8px; font-size:13px; color: var(--gave);" id="settlePersonBtn" onclick="settlePersonBalance()">✓ Settle</button>
+      <div class="action-row-4">
+        <button class="primary-btn" style="margin-top:0; padding:11px 8px; font-size:12.5px;" id="quickAddForPersonBtn">＋ Add</button>
+        <button class="secondary-btn" style="padding:11px 6px; font-size:12.5px; color: var(--accent);" onclick="sharePersonSummary()">📤 Share</button>
+        <button class="secondary-btn" style="padding:11px 6px; font-size:12.5px;" onclick="printPersonHistoryPdf()">📄 PDF</button>
+        <button class="secondary-btn" style="padding:11px 6px; font-size:12.5px; color: var(--gave);" id="settlePersonBtn" onclick="settlePersonBalance()">✓ Settle</button>
       </div>
       <div class="list-group" id="personEntriesList"></div>
     </div>
@@ -2103,6 +2104,51 @@
         ? listDesc.map(x => renderEntryRow(x.entry, x.balAfter)).join('')
         : '<div class="empty-state">No entries</div>';
       openSheet('personSheet');
+    }
+
+    // Share Individual Person's Summary via Web Share API / WhatsApp / Clipboard
+    async function sharePersonSummary() {
+      if (!activePersonName) return;
+      const { withBal, gave, took, bal } = getPersonChronologicalData(activePersonName);
+      if (!withBal.length) return showToast('No entries to share');
+
+      const statusLine = bal > 0
+        ? (prefs.lang === 'hi' ? `लेना है (To Get): ${fmt(bal)}` : `Net Balance (To Get): ${fmt(bal)}`)
+        : bal < 0
+          ? (prefs.lang === 'hi' ? `देना है (To Give): ${fmt(Math.abs(bal))}` : `Net Balance (To Give): ${fmt(Math.abs(bal))}`)
+          : (prefs.lang === 'hi' ? 'हिसाब बराबर (Settled): 0' : 'Net Balance: Settled (0)');
+
+      const recentLines = withBal.slice(-5).reverse().map(x => {
+        const e = x.entry;
+        const tag = e.type === 'gave' ? 'Gave' : e.type === 'took' ? 'Took' : 'Expense';
+        return `• ${e.date}: ${tag} ${fmt(e.amount)} (${e.mode || 'Cash'}${e.note ? ' - ' + e.note : ''})`;
+      }).join('\n');
+
+      const msg = [
+        `PayNote Hisaab — ${activePersonName}`,
+        statusLine,
+        `Total Gave: ${fmt(gave)} | Total Took: ${fmt(took)}`,
+        '',
+        'Recent Entries:',
+        recentLines
+      ].join('\n');
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `PayNote - ${activePersonName}`, text: msg });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(msg);
+        showToast(prefs.lang === 'hi' ? 'हिसाब कॉपी हो गया — WhatsApp पर पेस्ट करें ✓' : 'Summary copied — paste on WhatsApp ✓');
+      } catch (_) {
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        window.open(waUrl, '_blank', 'noopener');
+      }
     }
 
     // Export / Save Individual Person's History as Clean PDF
