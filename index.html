@@ -13,11 +13,12 @@
   <style>
     :root {
       --bg: #000000;
-      --surface: #17171B;
-      --surface-elevated: #222228;
-      --surface-press: #2D2D35;
-      --switch-off: #3A3A43;
+      --surface: #16161A;
+      --surface-elevated: #212127;
+      --surface-press: #2C2C34;
+      --switch-off: #3A3A44;
       --border: rgba(255, 255, 255, 0.08);
+      --glass: rgba(24, 24, 29, 0.78);
       --text: #FAFAFC;
       --text-secondary: #9E9EA9;
       --text-muted: #6E6E79;
@@ -40,12 +41,13 @@
     }
 
     body.light {
-      --bg: #F3F4F6;
+      --bg: #F2F3F7;
       --surface: #FFFFFF;
       --surface-elevated: #F1F3F6;
       --surface-press: #E4E7EC;
       --switch-off: #CFD4DC;
       --border: rgba(0, 0, 0, 0.06);
+      --glass: rgba(255, 255, 255, 0.82);
       --text: #111115;
       --text-secondary: #5C5E68;
       --text-muted: #8C8F9A;
@@ -106,15 +108,15 @@
     .app-shell {
       max-width: 520px;
       margin: 0 auto;
-      padding: 0 16px 132px;
+      padding: 0 16px 136px;
     }
 
     /* Viewing Area Header */
     .hero-header {
-      padding: 22px 4px 14px;
+      padding: 20px 4px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .top-bar {
@@ -122,7 +124,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 4px;
     }
 
     .brand-pill {
@@ -196,16 +197,34 @@
       line-height: 1.15;
     }
 
-    .hero-subtitle {
-      font-size: 13px;
+    /* One UI 9.5 Translucent Now Bar Status Pill */
+    .now-bar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-secondary);
-      margin: 0;
       cursor: pointer;
+      transition: transform 0.14s var(--ease-spring);
     }
 
-    /* Summary Focus Block Card */
+    .now-bar-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* Summary Focus Block Card with Live Blur Support */
     .summary-card {
-      background: var(--surface);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-radius: var(--radius-xl);
       padding: 18px 20px;
       border: 1px solid var(--border);
@@ -491,7 +510,7 @@
     }
 
     /* ============================================================
-       SAMSUNG ONE UI 7 / 8 SETTINGS VIEW
+       SAMSUNG ONE UI 9.5 SETTINGS VIEW
        ============================================================ */
     .oneui-settings-view {
       display: none;
@@ -509,9 +528,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 2px 10px;
-      background: var(--bg);
-      transition: background 0.18s ease;
+      padding: 12px 4px 10px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, background 0.18s ease;
+    }
+
+    .oneui-sticky-bar.scrolled {
+      border-bottom-color: var(--border);
     }
 
     .oneui-sticky-left {
@@ -534,7 +560,7 @@
     }
 
     .oneui-viewing-area {
-      padding: 28px 8px 24px;
+      padding: 26px 8px 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -560,7 +586,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--surface);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
       padding: 11px 16px;
@@ -576,7 +604,6 @@
       outline: none;
     }
 
-    /* One UI 7/8 Vibrant Squircle Icons */
     .oneui-squircle {
       width: 40px;
       height: 40px;
@@ -599,7 +626,9 @@
     .grad-teal   { background: linear-gradient(135deg, #0D9488, #2DD4BF); }
 
     .oneui-card {
-      background: var(--surface);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-radius: var(--radius-xl);
       border: 1px solid var(--border);
       overflow: hidden;
@@ -707,7 +736,6 @@
       flex-shrink: 0;
     }
 
-    /* One UI Switch (with vertical divider before switch on tap rows) */
     .oneui-switch-wrap {
       display: flex;
       align-items: center;
@@ -754,14 +782,14 @@
       transform: translateX(22px);
     }
 
-    /* Floating Bottom Dock (One UI 7/8 Pill Dock) */
+    /* Translucent Floating Bottom Dock */
     .bottom-dock-wrap {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
-      background: linear-gradient(to top, var(--bg) 74%, transparent);
+      background: linear-gradient(to top, var(--bg) 68%, transparent);
       pointer-events: none;
       z-index: 30;
     }
@@ -769,7 +797,9 @@
     .bottom-dock {
       max-width: 488px;
       margin: 0 auto;
-      background: var(--surface);
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
       padding: 6px;
@@ -860,7 +890,9 @@
       max-height: 91dvh;
       overflow-y: auto;
       overscroll-behavior: contain;
-      background: var(--surface);
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border-top-left-radius: 30px;
       border-top-right-radius: 30px;
       padding: 12px 20px calc(28px + env(safe-area-inset-bottom));
@@ -898,7 +930,6 @@
       margin: 0;
     }
 
-    /* Form Controls */
     .seg-control {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -925,9 +956,7 @@
     .seg-btn.active.took { background: var(--took); color: #FFFFFF; }
     .seg-btn.active.expense { background: var(--warn); color: #1A1400; }
 
-    .field-group {
-      margin-bottom: 12px;
-    }
+    .field-group { margin-bottom: 12px; }
 
     .field-label {
       display: block;
@@ -949,13 +978,8 @@
       outline: none;
     }
 
-    .bottom-sheet .app-input {
-      background: var(--surface-elevated);
-    }
-
-    .app-input:focus {
-      border-color: var(--accent);
-    }
+    .bottom-sheet .app-input { background: var(--surface-elevated); }
+    .app-input:focus { border-color: var(--accent); }
 
     .preset-row {
       display: flex;
@@ -989,9 +1013,7 @@
       transition: transform 0.14s var(--ease-spring), filter 0.18s ease;
     }
 
-    .primary-btn:active, .secondary-btn:active {
-      transform: scale(0.96);
-    }
+    .primary-btn:active, .secondary-btn:active { transform: scale(0.96); }
 
     .secondary-btn {
       width: 100%;
@@ -1214,7 +1236,9 @@
       left: 50%;
       transform: translateX(-50%) translateY(-96px) scale(0.94);
       opacity: 0;
-      background: var(--surface-elevated);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 10px 18px;
@@ -1301,7 +1325,10 @@
           </div>
         </div>
         <h1 class="hero-title" data-i18n="headerTitle">Ledger &amp; Hisaab</h1>
-        <p class="hero-subtitle" id="backupStatusText" onclick="switchTab('settings')">Local auto-save active</p>
+        <div class="now-bar-pill" id="backupStatusText" onclick="switchTab('settings')">
+          <span>●</span>
+          <span>Local auto-save active</span>
+        </div>
       </header>
 
       <!-- Net Summary Squircle Card -->
@@ -1360,7 +1387,7 @@
     </div>
 
     <!-- ============================================================
-         SAMSUNG ONE UI 7 / 8 SETTINGS VIEW
+         SAMSUNG ONE UI 9.5 SETTINGS VIEW
          ============================================================ -->
     <div class="oneui-settings-view" id="settingsView">
       <div class="oneui-sticky-bar" id="oneuiStickyBar">
@@ -1371,13 +1398,13 @@
         <span class="oneui-pill-badge" id="oneuiEntriesPill">0 entries</span>
       </div>
 
-      <!-- One UI Expanded Viewing Area -->
+      <!-- One UI 9.5 Expanded Viewing Area -->
       <div class="oneui-viewing-area">
         <h1 class="oneui-viewing-title" data-i18n="settings">Settings</h1>
-        <p class="oneui-viewing-sub" id="oneuiHeaderSub">PayNote • Local &amp; Cloud Ledger</p>
+        <p class="oneui-viewing-sub" id="oneuiHeaderSub">One UI 9.5 style • Cloud, Security &amp; Ledger</p>
       </div>
 
-      <!-- One UI 7/8 Settings Search Bar -->
+      <!-- Settings Search Bar -->
       <div class="oneui-search-pill">
         <span>🔍</span>
         <input type="text" id="settingsSearchInput" placeholder="Search settings..." oninput="filterSettingsRows()" />
@@ -1418,7 +1445,7 @@
         </div>
       </div>
 
-      <!-- Focus Block 2: Security & Privacy -->
+      <!-- Focus Block 2: Security & Biometrics (One UI 9.5 Unified Style) -->
       <div class="oneui-card" data-settings-group>
         <div class="oneui-row" data-keywords="pin lock password security code" onclick="togglePinSetting()">
           <div class="oneui-row-left">
@@ -1434,12 +1461,12 @@
           </div>
         </div>
 
-        <div class="oneui-row" data-keywords="fingerprint face biometric passkey unlock" onclick="togglePasskeySetting()">
+        <div class="oneui-row" data-keywords="fingerprint face biometric passkey unified unlock" onclick="togglePasskeySetting()">
           <div class="oneui-row-left">
             <div class="oneui-squircle grad-indigo">👆</div>
             <div class="oneui-row-text">
-              <div class="oneui-row-title">Fingerprint / Face Unlock</div>
-              <div class="oneui-row-sub" id="passkeyStatusSub">Off • Biometric passkey unlock</div>
+              <div class="oneui-row-title">Fingerprint &amp; Face Unlock</div>
+              <div class="oneui-row-sub" id="passkeyStatusSub">Off • Unified biometric passkey</div>
             </div>
           </div>
           <div class="oneui-switch-wrap">
@@ -1581,7 +1608,7 @@
     </nav>
   </div>
 
-  <!-- One UI Native PIN Setup Bottom Sheet (Replaces ugly browser prompt) -->
+  <!-- Native One UI PIN Setup Bottom Sheet -->
   <div class="sheet-backdrop" id="pinSetupSheet" onclick="closeOnBackdrop(event, 'pinSetupSheet')">
     <div class="bottom-sheet" style="text-align:center;">
       <div class="sheet-handle"></div>
@@ -2064,7 +2091,7 @@
     function applyPrefsUI() {
       document.body.classList.toggle('light', prefs.theme === 'light');
       document.body.classList.toggle('blurred', !!prefs.blurred);
-      document.getElementById('metaThemeColor').setAttribute('content', prefs.theme === 'light' ? '#F3F4F6' : '#000000');
+      document.getElementById('metaThemeColor').setAttribute('content', prefs.theme === 'light' ? '#F2F3F7' : '#000000');
       document.getElementById('themeBtn').textContent = prefs.theme === 'light' ? '🌙' : '☀️';
       document.getElementById('darkToggle').classList.toggle('on', prefs.theme !== 'light');
       document.getElementById('blurBtn').textContent = prefs.blurred ? '🙈' : '👁️';
@@ -2084,7 +2111,7 @@
       if (pinSub) pinSub.textContent = prefs.pin ? 'Active • 4-digit PIN enabled' : 'Off • Protect app on open';
 
       const passSub = document.getElementById('passkeyStatusSub');
-      if (passSub) passSub.textContent = prefs.passkeyId ? 'Active • Biometric unlock ready' : 'Off • Fingerprint or Face unlock';
+      if (passSub) passSub.textContent = prefs.passkeyId ? 'Active • Unified biometric passkey' : 'Off • Fingerprint & Face unlock';
 
       const themeSub = document.getElementById('themeStatusSub');
       if (themeSub) themeSub.textContent = prefs.theme === 'light' ? 'Light mode active' : 'Pure black AMOLED theme';
@@ -2110,12 +2137,14 @@
       if (syncDot) syncDot.classList.toggle('visible', !!(prefs.unsynced && prefs.ghToken));
 
       const statusEl = document.getElementById('backupStatusText');
-      if (prefs.unsynced && prefs.ghToken) {
-        statusEl.innerHTML = '<span style="color: var(--warn);">● Unsynced changes — tap ☁️ to Backup</span>';
-      } else if (prefs.lastCloudSync) {
-        statusEl.textContent = '☁️ Last backup: ' + prefs.lastCloudSync;
-      } else {
-        statusEl.textContent = 'Local auto-save active • Tap ☁️ for Cloud Backup';
+      if (statusEl) {
+        if (prefs.unsynced && prefs.ghToken) {
+          statusEl.innerHTML = '<span style="color: var(--warn);">●</span><span>Unsynced • Tap for Backup</span>';
+        } else if (prefs.lastCloudSync) {
+          statusEl.innerHTML = `<span style="color: var(--gave);">☁️</span><span>Synced ${escapeHtml(prefs.lastCloudSync)}</span>`;
+        } else {
+          statusEl.innerHTML = '<span style="color: var(--accent);">●</span><span>Local auto-save active</span>';
+        }
       }
 
       const dict = I18N[prefs.lang] || I18N.en;
@@ -3213,7 +3242,6 @@
       return bytes.buffer;
     }
 
-    /* Native One UI PIN Setup Sheet */
     function openPinSetupSheet(chainPasskey = false) {
       setupPinBuffer = '';
       pendingPasskeyAfterPin = chainPasskey;
@@ -3291,7 +3319,7 @@
         if (cred && cred.rawId) {
           prefs.passkeyId = bufToB64Url(cred.rawId);
           savePrefs();
-          showToast('Fingerprint / Face enabled ✓');
+          showToast('Fingerprint & Face enabled ✓');
         }
       } catch (err) {
         showToast('Passkey setup cancelled or unavailable');
@@ -3302,7 +3330,7 @@
       if (prefs.passkeyId) {
         prefs.passkeyId = '';
         savePrefs();
-        showToast('Fingerprint / Face disabled');
+        showToast('Fingerprint & Face disabled');
         return;
       }
 
