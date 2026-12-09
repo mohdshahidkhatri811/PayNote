@@ -18,7 +18,7 @@
       --surface-press: #2D2D35;
       --switch-off: #3A3A44;
       --border: rgba(255, 255, 255, 0.08);
-      --glass: rgba(24, 24, 29, 0.84);
+      --glass: rgba(24, 24, 29, 0.86);
       --text: #FAFAFC;
       --text-secondary: #9E9EA9;
       --text-muted: #6E6E79;
@@ -47,7 +47,7 @@
       --surface-press: #E4E7EC;
       --switch-off: #CFD4DC;
       --border: rgba(0, 0, 0, 0.06);
-      --glass: rgba(255, 255, 255, 0.88);
+      --glass: rgba(255, 255, 255, 0.9);
       --text: #111115;
       --text-secondary: #5C5E68;
       --text-muted: #8C8F9A;
@@ -225,7 +225,6 @@
       border: 1px solid var(--border);
       margin-bottom: 14px;
       animation: fadeSlideUp 0.34s var(--ease-spring) both;
-      transition: background 0.28s var(--ease-spring), border-color 0.28s var(--ease-spring), transform 0.22s var(--ease-spring);
     }
 
     .period-tabs {
@@ -554,7 +553,7 @@
     }
 
     .settings-viewing-area {
-      padding: 24px 8px 20px;
+      padding: 22px 8px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1368,20 +1367,19 @@
     <div class="settings-view" id="settingsView">
       <div class="settings-sticky-bar" id="settingsStickyBar">
         <div class="settings-sticky-left">
-          <button class="icon-btn" onclick="handleSettingsBack()" title="Back">←</button>
+          <button type="button" class="icon-btn" onclick="handleSettingsBack()" title="Back">←</button>
           <span class="settings-compact-title" id="settingsCompactTitle" data-i18n="settings">Settings</span>
         </div>
         <span class="st-pill-badge" id="entriesCountPill">0 entries</span>
       </div>
 
-      <!-- MAIN SETTINGS LIST (Samsung Settings Style Feature Lines) -->
+      <!-- MAIN SETTINGS LIST -->
       <div id="settingsMainList">
         <div class="settings-viewing-area">
           <h1 class="settings-viewing-title" data-i18n="settings">Settings</h1>
           <p class="settings-viewing-sub">PayNote • Accounts, Cloud &amp; Security</p>
         </div>
 
-        <!-- Settings Search -->
         <div class="settings-search-pill">
           <span>🔍</span>
           <input type="text" id="settingsSearchInput" placeholder="Search settings..." oninput="filterSettingsRows()" />
@@ -1424,12 +1422,12 @@
             </div>
             <div class="st-switch-wrap">
               <span class="st-divider-v"></span>
-              <button class="app-switch" id="blurToggle" onclick="event.stopPropagation(); toggleBlur()"></button>
+              <button type="button" class="app-switch" id="blurToggle" onclick="event.stopPropagation(); toggleBlur()"></button>
             </div>
           </div>
         </div>
 
-        <!-- Group 3: Display & Language (Like Samsung Display / General) -->
+        <!-- Group 3: Display & Language -->
         <div class="st-card" data-settings-group>
           <div class="st-row" data-keywords="display dark mode light theme amoled" onclick="toggleTheme()">
             <div class="st-row-left">
@@ -1441,7 +1439,7 @@
             </div>
             <div class="st-switch-wrap">
               <span class="st-divider-v"></span>
-              <button class="app-switch on" id="darkToggle" onclick="event.stopPropagation(); toggleTheme()"></button>
+              <button type="button" class="app-switch on" id="darkToggle" onclick="event.stopPropagation(); toggleTheme()"></button>
             </div>
           </div>
 
@@ -1457,7 +1455,7 @@
           </div>
         </div>
 
-        <!-- Group 4: Storage & Data (Like Samsung Device Care / Storage) -->
+        <!-- Group 4: Storage & Data -->
         <div class="st-card" data-settings-group>
           <div class="st-row" data-keywords="storage data export import json snapshot recover old" onclick="openSettingsSubpage('storage')">
             <div class="st-row-left">
@@ -1481,19 +1479,19 @@
 
         <div class="st-card" style="padding: 18px;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
-            <button class="primary-btn" style="margin-top:0;" onclick="backupToGist()">↑ Backup Now</button>
-            <button class="secondary-btn" onclick="restoreFromGist()">↓ Restore</button>
+            <button type="button" class="primary-btn" style="margin-top:0;" onclick="backupToGist()">↑ Backup Now</button>
+            <button type="button" class="secondary-btn" onclick="restoreFromGist()">↓ Restore</button>
           </div>
 
           <label class="field-label">GitHub Personal Access Token</label>
           <div style="display:flex; gap:6px; margin-bottom: 10px;">
             <input type="password" class="app-input" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx" style="margin:0; padding:12px 14px; font-size:14px;" />
-            <button class="icon-btn" style="flex-shrink:0;" onclick="toggleTokenVis()" title="Show/Hide Token">👁️</button>
+            <button type="button" class="icon-btn" style="flex-shrink:0;" onclick="toggleTokenVis()" title="Show/Hide Token">👁️</button>
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px;">
-            <button class="secondary-btn" style="padding:10px; font-size:13px;" onclick="saveGhToken()">Save Token</button>
-            <button class="secondary-btn" style="padding:10px; font-size:13px;" onclick="listAllGists()">📋 Choose Gist File</button>
+            <button type="button" class="secondary-btn" style="padding:10px; font-size:13px;" onclick="saveGhToken()">Save Token</button>
+            <button type="button" class="secondary-btn" style="padding:10px; font-size:13px;" onclick="listAllGists()">📋 Choose Gist File</button>
           </div>
 
           <div id="gistPickerBox"></div>
@@ -1519,7 +1517,7 @@
             </div>
             <div class="st-switch-wrap">
               <span class="st-divider-v"></span>
-              <button class="app-switch" id="pinToggle" onclick="event.stopPropagation(); togglePinSetting()"></button>
+              <button type="button" class="app-switch" id="pinToggle" onclick="event.stopPropagation(); togglePinSetting()"></button>
             </div>
           </div>
 
@@ -1533,7 +1531,7 @@
             </div>
             <div class="st-switch-wrap">
               <span class="st-divider-v"></span>
-              <button class="app-switch" id="passkeyToggle" onclick="event.stopPropagation(); togglePasskeySetting()"></button>
+              <button type="button" class="app-switch" id="passkeyToggle" onclick="event.stopPropagation(); togglePasskeySetting()"></button>
             </div>
           </div>
 
@@ -1547,7 +1545,7 @@
             </div>
             <div class="st-switch-wrap">
               <span class="st-divider-v"></span>
-              <button class="app-switch" id="autoLockToggle" onclick="event.stopPropagation(); toggleAutoLockSetting()"></button>
+              <button type="button" class="app-switch" id="autoLockToggle" onclick="event.stopPropagation(); toggleAutoLockSetting()"></button>
             </div>
           </div>
         </div>
@@ -1613,23 +1611,23 @@
   <!-- Floating Bottom Dock -->
   <div class="bottom-dock-wrap">
     <nav class="bottom-dock">
-      <button class="dock-tab active" id="tabPeople" onclick="switchTab('people')">
+      <button type="button" class="dock-tab active" id="tabPeople" onclick="switchTab('people')">
         <span>👥</span>
         <span data-i18n="accounts">Accounts</span>
       </button>
-      <button class="dock-tab" id="tabHistory" onclick="switchTab('history')">
+      <button type="button" class="dock-tab" id="tabHistory" onclick="switchTab('history')">
         <span>📄</span>
         <span data-i18n="entries">History</span>
       </button>
-      <button class="dock-fab" onclick="openEntrySheet()">
+      <button type="button" class="dock-fab" onclick="openEntrySheet()">
         <span>＋</span>
         <span data-i18n="add">Add</span>
       </button>
-      <button class="dock-tab" onclick="openCalcSheet()">
+      <button type="button" class="dock-tab" onclick="openCalcSheet()">
         <span>🧮</span>
         <span data-i18n="calc">Calc</span>
       </button>
-      <button class="dock-tab" id="tabSettings" onclick="switchTab('settings')">
+      <button type="button" class="dock-tab" id="tabSettings" onclick="switchTab('settings')">
         <span>⚙️</span>
         <span data-i18n="settings">Settings</span>
       </button>
@@ -1642,7 +1640,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <h3 class="sheet-title">Set 4-Digit PIN</h3>
-        <button class="icon-btn" onclick="closeSheet('pinSetupSheet')">✕</button>
+        <button type="button" class="icon-btn" onclick="closeSheet('pinSetupSheet')">✕</button>
       </div>
       <div style="font-size:13px; color:var(--text-secondary);">Create a 4-digit PIN to lock PayNote</div>
       <div class="pin-dots" id="setupPinDots" style="justify-content:center; margin:16px 0 18px;">
@@ -1653,7 +1651,7 @@
         <label class="field-label">Recovery Word (if you forget PIN)</label>
         <input type="text" class="app-input" id="setupRecoveryInput" placeholder="e.g. myshop or city name" />
       </div>
-      <button class="primary-btn" onclick="confirmPinSetup()">Save PIN Lock</button>
+      <button type="button" class="primary-btn" onclick="confirmPinSetup()">Save PIN Lock</button>
     </div>
   </div>
 
@@ -1665,17 +1663,17 @@
         <div>
           <div style="display:flex; align-items:center; gap:8px;">
             <h3 class="sheet-title" id="personDetailName">Person</h3>
-            <button class="icon-btn" style="width:30px; height:30px; font-size:13px;" onclick="renameActivePerson()" title="Rename">✏️</button>
+            <button type="button" class="icon-btn" style="width:30px; height:30px; font-size:13px;" onclick="renameActivePerson()" title="Rename">✏️</button>
           </div>
           <div style="font-size: 13px; font-weight: 700; margin-top: 2px;" id="personDetailSub"></div>
         </div>
-        <button class="icon-btn" onclick="closeSheet('personSheet')">✕</button>
+        <button type="button" class="icon-btn" onclick="closeSheet('personSheet')">✕</button>
       </div>
       <div class="action-row-4">
-        <button class="primary-btn" style="margin-top:0; padding:11px 8px; font-size:12.5px;" id="quickAddForPersonBtn">＋ Add</button>
-        <button class="secondary-btn" style="padding:11px 6px; font-size:12.5px; color: var(--accent);" onclick="sharePersonSummary()">📤 Share</button>
-        <button class="secondary-btn" style="padding:11px 6px; font-size:12.5px;" onclick="printPersonHistoryPdf()">📄 PDF</button>
-        <button class="secondary-btn" style="padding:11px 6px; font-size:12.5px; color: var(--gave);" id="settlePersonBtn" onclick="settlePersonBalance()">✓ Settle</button>
+        <button type="button" class="primary-btn" style="margin-top:0; padding:11px 8px; font-size:12.5px;" id="quickAddForPersonBtn">＋ Add</button>
+        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:12.5px; color: var(--accent);" onclick="sharePersonSummary()">📤 Share</button>
+        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:12.5px;" onclick="printPersonHistoryPdf()">📄 PDF</button>
+        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:12.5px; color: var(--gave);" id="settlePersonBtn" onclick="settlePersonBalance()">✓ Settle</button>
       </div>
       <div class="list-group" id="personEntriesList"></div>
     </div>
@@ -1687,7 +1685,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <h3 class="sheet-title" id="entrySheetTitle" data-i18n="newEntry">New Entry</h3>
-        <button class="icon-btn" onclick="closeSheet('entrySheet')">✕</button>
+        <button type="button" class="icon-btn" onclick="closeSheet('entrySheet')">✕</button>
       </div>
 
       <div class="seg-control">
@@ -1735,8 +1733,8 @@
         <input type="text" class="app-input" id="entryNote" placeholder="Details..." />
       </div>
 
-      <button class="primary-btn" onclick="saveEntry()" data-i18n="saveEntry">Save Entry</button>
-      <button class="secondary-btn" id="deleteEntryBtn" style="display:none; margin-top:8px; color: var(--took);" onclick="deleteCurrentEntry()" data-i18n="delete">Delete Entry</button>
+      <button type="button" class="primary-btn" onclick="saveEntry()" data-i18n="saveEntry">Save Entry</button>
+      <button type="button" class="secondary-btn" id="deleteEntryBtn" style="display:none; margin-top:8px; color: var(--took);" onclick="deleteCurrentEntry()" data-i18n="delete">Delete Entry</button>
     </div>
   </div>
 
@@ -1746,7 +1744,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-header" style="margin-bottom: 6px;">
         <h3 class="sheet-title" data-i18n="calc">Calculator</h3>
-        <button class="icon-btn" onclick="closeSheet('calcSheet')">✕</button>
+        <button type="button" class="icon-btn" onclick="closeSheet('calcSheet')">✕</button>
       </div>
 
       <div class="calc-display">
@@ -1756,35 +1754,35 @@
 
       <div class="calc-toolbar">
         <div style="display:flex; gap:6px; align-items:center;">
-          <button class="calc-tool-btn" onclick="toggleCalcHistory()" title="Calculation History">🕒</button>
-          <button class="chip" style="padding:5px 11px; font-size:12px;" onclick="useCalcInEntry()" data-i18n="useInEntry">Use in Entry ↗</button>
+          <button type="button" class="calc-tool-btn" onclick="toggleCalcHistory()" title="Calculation History">🕒</button>
+          <button type="button" class="chip" style="padding:5px 11px; font-size:12px;" onclick="useCalcInEntry()" data-i18n="useInEntry">Use in Entry ↗</button>
         </div>
-        <button class="calc-tool-btn back" onclick="calcInput('⌫')" title="Backspace">⌫</button>
+        <button type="button" class="calc-tool-btn back" onclick="calcInput('⌫')" title="Backspace">⌫</button>
       </div>
 
       <div class="calc-history-box" id="calcHistoryBox"></div>
 
       <div class="calc-grid" id="calcKeypad">
-        <button class="calc-key clr" onclick="calcInput('C')">C</button>
-        <button class="calc-key op" onclick="calcInput('()')">( )</button>
-        <button class="calc-key op" onclick="calcInput('%')">%</button>
-        <button class="calc-key op" onclick="calcInput('/')">÷</button>
-        <button class="calc-key" onclick="calcInput('7')">7</button>
-        <button class="calc-key" onclick="calcInput('8')">8</button>
-        <button class="calc-key" onclick="calcInput('9')">9</button>
-        <button class="calc-key op" onclick="calcInput('*')">×</button>
-        <button class="calc-key" onclick="calcInput('4')">4</button>
-        <button class="calc-key" onclick="calcInput('5')">5</button>
-        <button class="calc-key" onclick="calcInput('6')">6</button>
-        <button class="calc-key op" onclick="calcInput('-')">−</button>
-        <button class="calc-key" onclick="calcInput('1')">1</button>
-        <button class="calc-key" onclick="calcInput('2')">2</button>
-        <button class="calc-key" onclick="calcInput('3')">3</button>
-        <button class="calc-key op" onclick="calcInput('+')">+</button>
-        <button class="calc-key" onclick="calcInput('+/-')" style="font-size:18px;">+/−</button>
-        <button class="calc-key" onclick="calcInput('0')">0</button>
-        <button class="calc-key" onclick="calcInput('.')">.</button>
-        <button class="calc-key eq" onclick="calcInput('=')">=</button>
+        <button type="button" class="calc-key clr" onclick="calcInput('C')">C</button>
+        <button type="button" class="calc-key op" onclick="calcInput('()')">( )</button>
+        <button type="button" class="calc-key op" onclick="calcInput('%')">%</button>
+        <button type="button" class="calc-key op" onclick="calcInput('/')">÷</button>
+        <button type="button" class="calc-key" onclick="calcInput('7')">7</button>
+        <button type="button" class="calc-key" onclick="calcInput('8')">8</button>
+        <button type="button" class="calc-key" onclick="calcInput('9')">9</button>
+        <button type="button" class="calc-key op" onclick="calcInput('*')">×</button>
+        <button type="button" class="calc-key" onclick="calcInput('4')">4</button>
+        <button type="button" class="calc-key" onclick="calcInput('5')">5</button>
+        <button type="button" class="calc-key" onclick="calcInput('6')">6</button>
+        <button type="button" class="calc-key op" onclick="calcInput('-')">−</button>
+        <button type="button" class="calc-key" onclick="calcInput('1')">1</button>
+        <button type="button" class="calc-key" onclick="calcInput('2')">2</button>
+        <button type="button" class="calc-key" onclick="calcInput('3')">3</button>
+        <button type="button" class="calc-key op" onclick="calcInput('+')">+</button>
+        <button type="button" class="calc-key" onclick="calcInput('+/-')" style="font-size:18px;">+/−</button>
+        <button type="button" class="calc-key" onclick="calcInput('0')">0</button>
+        <button type="button" class="calc-key" onclick="calcInput('.')">.</button>
+        <button type="button" class="calc-key eq" onclick="calcInput('=')">=</button>
       </div>
     </div>
   </div>
@@ -1928,4 +1926,1666 @@
       let date = raw.date || '';
       if (!date && raw.createdAt) date = String(raw.createdAt).slice(0, 10);
       if (!date && raw.timestamp) {
-        const
+        const d = new Date(raw.timestamp);
+        if (!isNaN(d.getTime())) date = d.toISOString().slice(0, 10);
+      }
+      if (!date) date = todayStr();
+
+      return {
+        id: String(raw.id || (Date.now() + '_' + Math.floor(Math.random() * 100000))),
+        type,
+        person: person || 'Unknown',
+        amount: amt,
+        mode: raw.mode || raw.method || raw.paymentMode || raw.via || 'Cash',
+        date: String(date).slice(0, 10),
+        note: String(raw.note || raw.desc || raw.description || raw.remark || raw.memo || '').trim()
+      };
+    }
+
+    function extractEntriesFromAnyPayload(payload) {
+      if (!payload) return [];
+      const collected = [];
+      const idMap = {};
+
+      if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+        const peopleSources = [payload.people, payload.accounts, payload.parties, payload.customers, payload.contacts];
+        peopleSources.forEach(arr => {
+          if (Array.isArray(arr)) {
+            arr.forEach(p => {
+              if (p && typeof p === 'object' && p.id !== undefined && (p.name || p.person || p.title)) {
+                idMap[String(p.id)] = String(p.name || p.person || p.title).trim();
+              }
+            });
+          }
+        });
+      }
+
+      function pushList(arr, fallbackPerson = '') {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(item => {
+          if (item && typeof item === 'object') {
+            const nested = item.entries || item.transactions || item.txns || item.records || item.items || item.history;
+            if (Array.isArray(nested) && (item.name || item.person || item.title)) {
+              pushList(nested, item.name || item.person || item.title);
+            } else {
+              const norm = normalizeEntry(item, fallbackPerson, idMap);
+              if (norm) collected.push(norm);
+            }
+          }
+        });
+      }
+
+      if (Array.isArray(payload)) {
+        pushList(payload);
+      } else if (typeof payload === 'object') {
+        const directArrays = [
+          payload.entries, payload.transactions, payload.txns, payload.records,
+          payload.ledger, payload.history, payload.items, payload.list,
+          payload.people, payload.accounts, payload.parties, payload.customers
+        ];
+        directArrays.forEach(a => pushList(a));
+        if (!collected.length && payload.data) {
+          return extractEntriesFromAnyPayload(payload.data);
+        }
+      }
+      return collected;
+    }
+
+    function scanOldLocalData(manual = false) {
+      let recoveredEntries = [];
+      let recoveredToken = '';
+
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || k === SNAPSHOT_KEY) continue;
+          const val = localStorage.getItem(k);
+          if (!val) continue;
+
+          if (!prefs.ghToken && !recoveredToken) {
+            const match = val.match(/(ghp_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})/);
+            if (match) recoveredToken = match[1];
+          }
+
+          if (k === STORAGE_KEY || k === PREFS_KEY) continue;
+          if (val.trim().startsWith('[') || val.trim().startsWith('{')) {
+            try {
+              const parsed = JSON.parse(val);
+              const found = extractEntriesFromAnyPayload(parsed);
+              if (found.length > recoveredEntries.length) {
+                recoveredEntries = found;
+              }
+            } catch (_) {}
+          }
+        }
+      } catch (_) {}
+
+      if (recoveredToken && !prefs.ghToken) {
+        prefs.ghToken = recoveredToken;
+        savePrefs();
+      }
+
+      if (recoveredEntries.length && (!entries.length || manual)) {
+        entries = recoveredEntries;
+        persistEntries(true);
+        if (manual) showToast(`Recovered ${entries.length} old entries ✓`);
+        return true;
+      }
+
+      if (manual) showToast('No older local entries found — try GitHub Restore');
+      return false;
+    }
+
+    function saveToIndexedDB(data) {
+      try {
+        const req = indexedDB.open('PayNoteDB', 1);
+        req.onupgradeneeded = e => {
+          if (!e.target.result.objectStoreNames.contains('store')) {
+            e.target.result.createObjectStore('store');
+          }
+        };
+        req.onsuccess = e => {
+          const tx = e.target.result.transaction('store', 'readwrite');
+          tx.objectStore('store').put(data, 'entries');
+        };
+      } catch (_) {}
+    }
+
+    function loadData() {
+      try {
+        const savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+        prefs = { ...prefs, ...savedPrefs };
+      } catch (_) {}
+
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        entries = extractEntriesFromAnyPayload(raw);
+      } catch (_) {
+        entries = [];
+      }
+
+      if (!entries.length || !prefs.ghToken) {
+        scanOldLocalData(false);
+      }
+
+      if (!entries.length) {
+        try {
+          const req = indexedDB.open('PayNoteDB', 1);
+          req.onupgradeneeded = e => {
+            if (!e.target.result.objectStoreNames.contains('store')) {
+              e.target.result.createObjectStore('store');
+            }
+          };
+          req.onsuccess = e => {
+            const tx = e.target.result.transaction('store', 'readonly');
+            const getReq = tx.objectStore('store').get('entries');
+            getReq.onsuccess = () => {
+              const found = extractEntriesFromAnyPayload(getReq.result);
+              if (found.length) {
+                entries = found;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+                render();
+              }
+            };
+          };
+        } catch (_) {}
+      }
+    }
+
+    function persistEntries(createSnapshot = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      saveToIndexedDB(entries);
+      if (createSnapshot) {
+        try {
+          const snaps = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || '[]');
+          snaps.unshift({ ts: new Date().toISOString(), data: entries });
+          localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snaps.slice(0, 10)));
+        } catch (_) {}
+      }
+      prefs.unsynced = true;
+      savePrefs();
+      render();
+      if (activePersonName && document.getElementById('personSheet').classList.contains('open')) {
+        openPersonDetail(activePersonName);
+      }
+    }
+
+    function savePrefs() {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      applyPrefsUI();
+    }
+
+    function applyPrefsUI() {
+      document.body.classList.toggle('light', prefs.theme === 'light');
+      document.body.classList.toggle('blurred', !!prefs.blurred);
+      document.getElementById('metaThemeColor').setAttribute('content', prefs.theme === 'light' ? '#F2F3F7' : '#000000');
+      document.getElementById('themeBtn').textContent = prefs.theme === 'light' ? '🌙' : '☀️';
+      document.getElementById('darkToggle').classList.toggle('on', prefs.theme !== 'light');
+      document.getElementById('blurBtn').textContent = prefs.blurred ? '🙈' : '👁️';
+      const blurToggle = document.getElementById('blurToggle');
+      if (blurToggle) blurToggle.classList.toggle('on', !!prefs.blurred);
+
+      document.getElementById('pinToggle').classList.toggle('on', !!prefs.pin);
+      document.getElementById('passkeyToggle').classList.toggle('on', !!prefs.passkeyId);
+      document.getElementById('autoLockToggle').classList.toggle('on', !!prefs.autoLock);
+      document.getElementById('langChip').textContent = prefs.lang === 'hi' ? 'हिंदी' : 'English';
+      document.getElementById('ghTokenInput').value = prefs.ghToken || '';
+
+      const entriesPill = document.getElementById('entriesCountPill');
+      if (entriesPill) entriesPill.textContent = `${entries.length} entries`;
+
+      const storageInfo = document.getElementById('storageSubpageInfo');
+      if (storageInfo) storageInfo.textContent = `${entries.length} entries stored locally`;
+
+      const pinSub = document.getElementById('pinStatusSub');
+      if (pinSub) pinSub.textContent = prefs.pin ? 'Active • 4-digit PIN enabled' : 'Off • Protect app on open';
+
+      const passSub = document.getElementById('passkeyStatusSub');
+      if (passSub) passSub.textContent = prefs.passkeyId ? 'Active • Biometric unlock enabled' : 'Off • Fingerprint & Face unlock';
+
+      const secRowSub = document.getElementById('securityRowSub');
+      if (secRowSub) {
+        if (prefs.pin && prefs.passkeyId) secRowSub.textContent = 'PIN & Biometric Lock Active ✓';
+        else if (prefs.pin) secRowSub.textContent = '4-Digit PIN Active ✓';
+        else secRowSub.textContent = 'PIN Lock • Fingerprint & Face • Auto-Lock';
+      }
+
+      const themeSub = document.getElementById('themeStatusSub');
+      if (themeSub) themeSub.textContent = prefs.theme === 'light' ? 'Light theme active' : 'Dark mode (AMOLED)';
+
+      const cloudRowSub = document.getElementById('cloudRowSub');
+      const cloudSubpageStatus = document.getElementById('cloudSubpageStatus');
+      if (cloudRowSub) {
+        if (!prefs.ghToken) {
+          cloudRowSub.className = 'st-row-sub accent';
+          cloudRowSub.textContent = 'Not connected • Tap to setup';
+          if (cloudSubpageStatus) cloudSubpageStatus.textContent = 'Connect GitHub token to sync';
+        } else if (prefs.unsynced) {
+          cloudRowSub.className = 'st-row-sub warn';
+          cloudRowSub.textContent = 'Unsynced changes • Tap to Backup';
+          if (cloudSubpageStatus) cloudSubpageStatus.textContent = 'Unsynced changes waiting';
+        } else if (prefs.lastCloudSync) {
+          cloudRowSub.className = 'st-row-sub ok';
+          cloudRowSub.textContent = 'Synced ✓ • ' + prefs.lastCloudSync;
+          if (cloudSubpageStatus) cloudSubpageStatus.textContent = 'Last backup: ' + prefs.lastCloudSync;
+        } else {
+          cloudRowSub.className = 'st-row-sub ok';
+          cloudRowSub.textContent = 'Connected ✓ • Ready to sync';
+          if (cloudSubpageStatus) cloudSubpageStatus.textContent = 'Connected to GitHub Gist';
+        }
+      }
+
+      const syncDot = document.getElementById('syncDot');
+      if (syncDot) syncDot.classList.toggle('visible', !!(prefs.unsynced && prefs.ghToken));
+
+      const statusEl = document.getElementById('backupStatusText');
+      if (statusEl) {
+        if (prefs.unsynced && prefs.ghToken) {
+          statusEl.innerHTML = '<span style="color: var(--warn);">●</span><span>Unsynced • Tap for Backup</span>';
+        } else if (prefs.lastCloudSync) {
+          statusEl.innerHTML = `<span style="color: var(--gave);">☁️</span><span>Synced ${escapeHtml(prefs.lastCloudSync)}</span>`;
+        } else {
+          statusEl.innerHTML = '<span style="color: var(--accent);">●</span><span>Local auto-save active</span>';
+        }
+      }
+
+      const dict = I18N[prefs.lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+    }
+
+    function openSettingsSubpage(name) {
+      currentSettingsSubpage = name;
+      document.getElementById('settingsMainList').style.display = 'none';
+      document.querySelectorAll('.st-subpanel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('subpage-' + name);
+      if (target) target.classList.add('active');
+
+      const bar = document.getElementById('settingsStickyBar');
+      const titleEl = document.getElementById('settingsCompactTitle');
+      const titles = {
+        cloud: 'Cloud Sync',
+        security: 'Security & Privacy',
+        storage: 'Storage & Data'
+      };
+      if (bar) bar.classList.add('subpage');
+      if (titleEl) titleEl.textContent = titles[name] || 'Settings';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSettingsBack() {
+      if (currentSettingsSubpage) {
+        currentSettingsSubpage = '';
+        document.querySelectorAll('.st-subpanel').forEach(p => p.classList.remove('active'));
+        document.getElementById('settingsMainList').style.display = 'block';
+        const bar = document.getElementById('settingsStickyBar');
+        const titleEl = document.getElementById('settingsCompactTitle');
+        if (bar) bar.classList.remove('subpage');
+        if (titleEl) titleEl.textContent = I18N[prefs.lang]?.settings || 'Settings';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        switchTab('people');
+      }
+    }
+
+    function filterSettingsRows() {
+      const q = (document.getElementById('settingsSearchInput').value || '').trim().toLowerCase();
+      document.querySelectorAll('#settingsMainList [data-settings-group]').forEach(group => {
+        let visibleCount = 0;
+        group.querySelectorAll('.st-row').forEach(row => {
+          const text = (row.textContent + ' ' + (row.getAttribute('data-keywords') || '')).toLowerCase();
+          const match = !q || text.includes(q);
+          row.classList.toggle('hidden-row', !match);
+          if (match) visibleCount++;
+        });
+        group.classList.toggle('hidden-group', visibleCount === 0);
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('settingsStickyBar');
+      if (bar && currentTab === 'settings') {
+        bar.classList.toggle('scrolled', window.scrollY > 56);
+      }
+    }, { passive: true });
+
+    function quickCloudSync() {
+      if (!prefs.ghToken) {
+        switchTab('settings');
+        openSettingsSubpage('cloud');
+        showToast('Enter GitHub token to enable Cloud Sync');
+        return;
+      }
+      if (navigator.onLine === false) {
+        showToast('No internet connection — saved locally ✓');
+        return;
+      }
+      backupToGist();
+    }
+
+    let __autoSyncTimer = null;
+    function scheduleAutoCloudSync() {
+      if (!prefs.ghToken || navigator.onLine === false) return;
+      clearTimeout(__autoSyncTimer);
+      __autoSyncTimer = setTimeout(() => {
+        if (prefs.unsynced && prefs.ghToken && navigator.onLine !== false) {
+          backupToGist();
+        }
+      }, 2500);
+    }
+
+    function toggleTheme() {
+      prefs.theme = prefs.theme === 'light' ? 'dark' : 'light';
+      savePrefs();
+    }
+
+    function toggleLang() {
+      prefs.lang = prefs.lang === 'en' ? 'hi' : 'en';
+      savePrefs();
+      render();
+    }
+
+    function toggleBlur() {
+      prefs.blurred = !prefs.blurred;
+      savePrefs();
+    }
+
+    function toggleTokenVis() {
+      const inp = document.getElementById('ghTokenInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function setPeriod(p, btn) {
+      currentPeriod = p;
+      document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.chip-scroll .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function cycleSort() {
+      const order = ['recent', 'highest', 'az'];
+      sortMode = order[(order.indexOf(sortMode) + 1) % order.length];
+      const labels = {
+        recent: prefs.lang === 'hi' ? 'Sort: नया' : 'Sort: Recent',
+        highest: prefs.lang === 'hi' ? 'Sort: ज़्यादा रकम' : 'Sort: Highest',
+        az: 'Sort: A–Z'
+      };
+      document.getElementById('sortBtn').textContent = labels[sortMode];
+      render();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      const isSettings = tab === 'settings';
+      document.getElementById('ledgerHomeView').style.display = isSettings ? 'none' : 'block';
+      document.getElementById('settingsView').classList.toggle('active', isSettings);
+
+      document.getElementById('tabPeople').classList.toggle('active', tab === 'people');
+      document.getElementById('tabHistory').classList.toggle('active', tab === 'history');
+      document.getElementById('tabSettings').classList.toggle('active', tab === 'settings');
+
+      if (isSettings) {
+        currentSettingsSubpage = '';
+        document.querySelectorAll('.st-subpanel').forEach(p => p.classList.remove('active'));
+        document.getElementById('settingsMainList').style.display = 'block';
+        const bar = document.getElementById('settingsStickyBar');
+        if (bar) bar.classList.remove('subpage');
+        document.getElementById('ghTokenInput').value = prefs.ghToken || '';
+        document.getElementById('settingsSearchInput').value = '';
+        filterSettingsRows();
+        applyPrefsUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        render();
+      }
+    }
+
+    function matchesPeriod(e) {
+      if (currentPeriod === 'all') return true;
+      const d = (e.date || '').slice(0, 10);
+      const t = todayStr();
+      if (currentPeriod === 'today') return d === t;
+      if (currentPeriod === 'month') return d.slice(0, 7) === t.slice(0, 7);
+      return true;
+    }
+
+    document.getElementById('mainList').addEventListener('click', function (ev) {
+      const row = ev.target.closest('.list-item');
+      if (!row) return;
+      const action = row.getAttribute('data-action');
+      if (action === 'person') {
+        const name = decodeURIComponent(row.getAttribute('data-person') || '');
+        if (name) openPersonDetail(name);
+      } else if (action === 'entry') {
+        const id = row.getAttribute('data-id');
+        if (id) openEntrySheet(id);
+      }
+    });
+
+    document.getElementById('personEntriesList').addEventListener('click', function (ev) {
+      const row = ev.target.closest('.list-item');
+      if (!row) return;
+      const id = row.getAttribute('data-id');
+      if (id) openEntrySheet(id);
+    });
+
+    function render() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const periodEntries = entries.filter(matchesPeriod);
+
+      let totalGave = 0;
+      let totalTook = 0;
+      let totalExpense = 0;
+      periodEntries.forEach(e => {
+        const amt = Number(e.amount) || 0;
+        if (e.type === 'gave') totalGave += amt;
+        else if (e.type === 'took') totalTook += amt;
+        else if (e.type === 'expense') totalExpense += amt;
+      });
+
+      const net = totalGave - totalTook;
+      const netEl = document.getElementById('netAmount');
+      const badgeEl = document.getElementById('netStatusBadge');
+      netEl.textContent = fmt(Math.abs(net));
+      document.getElementById('totalGave').textContent = fmt(totalGave);
+      document.getElementById('totalTook').textContent = fmt(totalTook);
+      document.getElementById('totalExpense').textContent = fmt(totalExpense);
+
+      if (net > 0) {
+        netEl.style.color = 'var(--gave)';
+        badgeEl.style.color = 'var(--gave)';
+        badgeEl.textContent = prefs.lang === 'hi' ? 'लेना है' : 'You Will Get';
+      } else if (net < 0) {
+        netEl.style.color = 'var(--took)';
+        badgeEl.style.color = 'var(--took)';
+        badgeEl.textContent = prefs.lang === 'hi' ? 'देना है' : 'You Will Give';
+      } else {
+        netEl.style.color = 'var(--text)';
+        badgeEl.style.color = 'var(--text-secondary)';
+        badgeEl.textContent = prefs.lang === 'hi' ? 'बराबर' : 'Settled';
+      }
+
+      const names = [...new Set(entries.map(e => e.person).filter(Boolean))];
+      const dlHtml = names.map(n => `<option value="${escapeHtml(n)}">`).join('');
+      const dlEl = document.getElementById('peopleDatalist');
+      if (dlEl && dlEl.dataset.sig !== dlHtml) {
+        dlEl.innerHTML = dlHtml;
+        dlEl.dataset.sig = dlHtml;
+      }
+
+      const filtered = periodEntries.filter(e => {
+        if (currentFilter === 'gave' && e.type !== 'gave') return false;
+        if (currentFilter === 'took' && e.type !== 'took') return false;
+        if (currentFilter === 'expense' && e.type !== 'expense') return false;
+        if ((currentFilter === 'Cash' || currentFilter === 'Online') && e.mode !== currentFilter) return false;
+        if (q) {
+          const hay = `${e.person || ''} ${e.note || ''} ${e.amount || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById('mainList');
+
+      if (currentTab === 'people') {
+        const map = {};
+        filtered.forEach(e => {
+          const key = (e.person || 'Unknown').trim();
+          if (!map[key]) map[key] = { name: key, gave: 0, took: 0, count: 0, lastDate: e.date || '' };
+          const amt = Number(e.amount) || 0;
+          if (e.type === 'gave') map[key].gave += amt;
+          else map[key].took += amt;
+          map[key].count += 1;
+          if ((e.date || '') > map[key].lastDate) map[key].lastDate = e.date;
+        });
+
+        const people = Object.values(map).sort((a, b) => {
+          if (sortMode === 'highest') return Math.abs(b.gave - b.took) - Math.abs(a.gave - a.took);
+          if (sortMode === 'az') return a.name.localeCompare(b.name);
+          return (b.lastDate || '').localeCompare(a.lastDate || '');
+        });
+
+        document.getElementById('listTitle').textContent = prefs.lang === 'hi' ? 'खाते' : 'Accounts';
+        document.getElementById('listCount').textContent = `(${people.length})`;
+
+        if (!people.length) {
+          listEl.innerHTML = `<div class="empty-state">${prefs.lang === 'hi' ? 'कोई रिकॉर्ड नहीं मिला। पुराना डेटा लाने के लिए ⚙️ Settings → Cloud Sync दबाएं या "+ जोड़ें" से नई एंट्री करें।' : 'No records yet. Tap ⚙️ Settings → Cloud Sync for old data, or tap "+ Add" to create an entry.'}</div>`;
+          return;
+        }
+
+        listEl.innerHTML = people.map(p => {
+          const bal = p.gave - p.took;
+          const color = bal > 0 ? 'var(--gave)' : bal < 0 ? 'var(--took)' : 'var(--text-secondary)';
+          const tag = bal > 0 ? (prefs.lang === 'hi' ? 'लेना है' : 'To Get') : bal < 0 ? (prefs.lang === 'hi' ? 'देना है' : 'To Give') : 'Settled';
+          return `
+            <div class="list-item" data-action="person" data-person="${encodeURIComponent(p.name)}">
+              <div class="item-left">
+                <div class="avatar">${escapeHtml(p.name.charAt(0).toUpperCase())}</div>
+                <div class="item-info">
+                  <div class="item-name">${escapeHtml(p.name)}</div>
+                  <div class="item-meta">${p.count} entries ${p.lastDate ? '• ' + p.lastDate : ''}</div>
+                </div>
+              </div>
+              <div class="item-right">
+                <div class="item-amt sensitive-num" style="color:${color};">${fmt(Math.abs(bal))}</div>
+                <div class="item-badge">${tag}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else if (currentTab === 'history') {
+        const sorted = [...filtered].sort((a, b) => {
+          if (sortMode === 'highest') return (Number(b.amount) || 0) - (Number(a.amount) || 0);
+          if (sortMode === 'az') return (a.person || '').localeCompare(b.person || '');
+          return (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id));
+        });
+
+        document.getElementById('listTitle').textContent = prefs.lang === 'hi' ? 'हिस्ट्री' : 'History';
+        document.getElementById('listCount').textContent = `(${sorted.length})`;
+
+        if (!sorted.length) {
+          listEl.innerHTML = `<div class="empty-state">${prefs.lang === 'hi' ? 'कोई एंट्री नहीं मिली।' : 'No matching entries found.'}</div>`;
+          return;
+        }
+
+        listEl.innerHTML = sorted.map(e => renderEntryRow(e, null)).join('');
+      }
+    }
+
+    function renderEntryRow(e, runningBal) {
+      const isExpense = e.type === 'expense';
+      const isGave = e.type === 'gave';
+      const color = isExpense ? 'var(--warn)' : isGave ? 'var(--gave)' : 'var(--took)';
+      const softBg = isExpense ? 'rgba(251, 191, 36, 0.15)' : isGave ? 'var(--gave-soft)' : 'var(--took-soft)';
+      const iconSym = isExpense ? '🧾' : isGave ? '↗' : '↙';
+      const label = isExpense
+        ? (prefs.lang === 'hi' ? 'मेरा खर्च' : 'Expense')
+        : isGave
+          ? (prefs.lang === 'hi' ? 'मैंने दिए' : 'I Gave')
+          : (prefs.lang === 'hi' ? 'मुझसे लिए' : 'Took');
+      const balLine = (runningBal !== null && runningBal !== undefined)
+        ? `<div class="running-bal sensitive-num">Bal: ${fmt(Math.abs(runningBal))} ${runningBal > 0 ? 'Get' : runningBal < 0 ? 'Give' : ''}</div>`
+        : '';
+      return `
+        <div class="list-item" data-action="entry" data-id="${escapeHtml(String(e.id))}">
+          <div class="item-left">
+            <div class="avatar" style="background:${softBg}; color:${color};">
+              ${iconSym}
+            </div>
+            <div class="item-info">
+              <div class="item-name">${escapeHtml(e.person || 'Unknown')}</div>
+              <div class="item-meta">${e.date || ''} • ${e.mode || 'Cash'}${e.note ? ' • ' + escapeHtml(e.note) : ''}</div>
+            </div>
+          </div>
+          <div class="item-right">
+            <div class="item-amt sensitive-num" style="color:${color};">${fmt(e.amount)}</div>
+            <div class="item-badge">${label}</div>
+            ${balLine}
+          </div>
+        </div>
+      `;
+    }
+
+    function getPersonChronologicalData(name) {
+      const asc = entries.filter(e => (e.person || 'Unknown').trim() === name)
+        .sort((a, b) => (a.date || '').localeCompare(b.date || '') || String(a.id).localeCompare(String(b.id)));
+
+      let running = 0;
+      let gave = 0;
+      let took = 0;
+      const withBal = asc.map(e => {
+        const amt = Number(e.amount) || 0;
+        if (e.type === 'gave') {
+          gave += amt;
+          running += amt;
+        } else {
+          took += amt;
+          running -= amt;
+        }
+        return { entry: e, balAfter: running };
+      });
+      return { withBal, gave, took, bal: gave - took };
+    }
+
+    function openPersonDetail(name) {
+      activePersonName = name;
+      const { withBal, bal } = getPersonChronologicalData(name);
+      const listDesc = withBal.slice().reverse();
+      const balColor = bal > 0 ? 'var(--gave)' : bal < 0 ? 'var(--took)' : 'var(--text-secondary)';
+      const balLabel = bal > 0
+        ? (prefs.lang === 'hi' ? 'लेना है (To Get)' : 'To Get')
+        : bal < 0
+          ? (prefs.lang === 'hi' ? 'देना है (To Give)' : 'To Give')
+          : 'Settled';
+
+      document.getElementById('personDetailName').textContent = name;
+      const subEl = document.getElementById('personDetailSub');
+      subEl.style.color = balColor;
+      subEl.textContent = `Balance: ${fmt(Math.abs(bal))} (${balLabel})`;
+
+      document.getElementById('settlePersonBtn').style.opacity = bal === 0 ? '0.45' : '1';
+      document.getElementById('quickAddForPersonBtn').onclick = () => {
+        openEntrySheet(null, name);
+      };
+      document.getElementById('personEntriesList').innerHTML = listDesc.length
+        ? listDesc.map(x => renderEntryRow(x.entry, x.balAfter)).join('')
+        : '<div class="empty-state">No entries</div>';
+      openSheet('personSheet');
+    }
+
+    async function sharePersonSummary() {
+      if (!activePersonName) return;
+      const { withBal, gave, took, bal } = getPersonChronologicalData(activePersonName);
+      if (!withBal.length) return showToast('No entries to share');
+
+      const statusLine = bal > 0
+        ? (prefs.lang === 'hi' ? `लेना है (To Get): ${fmt(bal)}` : `Net Balance (To Get): ${fmt(bal)}`)
+        : bal < 0
+          ? (prefs.lang === 'hi' ? `देना है (To Give): ${fmt(Math.abs(bal))}` : `Net Balance (To Give): ${fmt(Math.abs(bal))}`)
+          : (prefs.lang === 'hi' ? 'हिसाब बराबर (Settled): 0' : 'Net Balance: Settled (0)');
+
+      const recentLines = withBal.slice(-5).reverse().map(x => {
+        const e = x.entry;
+        const tag = e.type === 'gave' ? 'Gave' : e.type === 'took' ? 'Took' : 'Expense';
+        return `• ${e.date}: ${tag} ${fmt(e.amount)} (${e.mode || 'Cash'}${e.note ? ' - ' + e.note : ''})`;
+      }).join('\n');
+
+      const msg = [
+        `PayNote Hisaab — ${activePersonName}`,
+        statusLine,
+        `Total Gave: ${fmt(gave)} | Total Took: ${fmt(took)}`,
+        '',
+        'Recent Entries:',
+        recentLines
+      ].join('\n');
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `PayNote - ${activePersonName}`, text: msg });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(msg);
+        showToast(prefs.lang === 'hi' ? 'हिसाब कॉपी हो गया — WhatsApp पर पेस्ट करें ✓' : 'Summary copied — paste on WhatsApp ✓');
+      } catch (_) {
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        window.open(waUrl, '_blank', 'noopener');
+      }
+    }
+
+    function printPersonHistoryPdf() {
+      if (!activePersonName) return;
+      const { withBal, gave, took, bal } = getPersonChronologicalData(activePersonName);
+      if (!withBal.length) return showToast('No entries to save as PDF');
+
+      const statusText = bal > 0
+        ? `To Get: ${fmt(bal)}`
+        : bal < 0
+          ? `To Give: ${fmt(Math.abs(bal))}`
+          : 'Settled (0)';
+      const statusColor = bal > 0 ? '#059669' : bal < 0 ? '#E11D48' : '#444444';
+
+      const rowsHtml = withBal.slice().reverse().map((x, idx) => {
+        const e = x.entry;
+        const isGave = e.type === 'gave';
+        const balStr = `${fmt(Math.abs(x.balAfter))} ${x.balAfter > 0 ? 'Get' : x.balAfter < 0 ? 'Give' : ''}`;
+        return `
+          <tr style="border-bottom: 1px solid #e5e7eb;">
+            <td style="padding: 9px 6px; font-size: 12.5px;">${idx + 1}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px; white-space: nowrap;">${escapeHtml(e.date || '')}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px;">${escapeHtml(e.mode || 'Cash')}${e.note ? ' • ' + escapeHtml(e.note) : ''}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px; text-align: right; color: #059669; font-weight: 700;">${isGave ? fmt(e.amount) : '-'}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px; text-align: right; color: #E11D48; font-weight: 700;">${!isGave ? fmt(e.amount) : '-'}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px; text-align: right; font-weight: 700;">${balStr}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const area = document.getElementById('personPdfPrintArea');
+      area.innerHTML = `
+        <div style="max-width: 680px; margin: 0 auto;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111; padding-bottom: 12px; margin-bottom: 14px;">
+            <div>
+              <div style="font-size: 12px; font-weight: 800; color: #0381FE; letter-spacing: 0.4px;">PAYNOTE • PERSONAL HISTORY</div>
+              <h2 style="margin: 4px 0 2px; font-size: 22px;">${escapeHtml(activePersonName)}</h2>
+              <div style="font-size: 12px; color: #555;">Generated on ${todayStr()} • Total Entries: ${withBal.length}</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 11px; color: #666; font-weight: 700;">NET BALANCE</div>
+              <div style="font-size: 20px; font-weight: 800; color: ${statusColor};">${statusText}</div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+            <div style="border: 1px solid #ddd; border-radius: 10px; padding: 10px 12px;">
+              <div style="font-size: 11px; color: #666; font-weight: 700;">I GAVE</div>
+              <div style="font-size: 16px; font-weight: 800; color: #059669; margin-top: 2px;">${fmt(gave)}</div>
+            </div>
+            <div style="border: 1px solid #ddd; border-radius: 10px; padding: 10px 12px;">
+              <div style="font-size: 11px; color: #666; font-weight: 700;">TOOK FROM ME</div>
+              <div style="font-size: 16px; font-weight: 800; color: #E11D48; margin-top: 2px;">${fmt(took)}</div>
+            </div>
+            <div style="border: 1px solid #ddd; border-radius: 10px; padding: 10px 12px;">
+              <div style="font-size: 11px; color: #666; font-weight: 700;">CLOSING BALANCE</div>
+              <div style="font-size: 16px; font-weight: 800; color: ${statusColor}; margin-top: 2px;">${statusText}</div>
+            </div>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="background: #f3f4f6; border-bottom: 2px solid #111; text-align: left; font-size: 12px;">
+                <th style="padding: 8px 6px;">#</th>
+                <th style="padding: 8px 6px;">Date</th>
+                <th style="padding: 8px 6px;">Mode / Note</th>
+                <th style="padding: 8px 6px; text-align: right;">I Gave</th>
+                <th style="padding: 8px 6px; text-align: right;">Took</th>
+                <th style="padding: 8px 6px; text-align: right;">Balance</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+
+      const prevTitle = document.title;
+      document.title = `PayNote_${activePersonName.replace(/\s+/g, '_')}_${todayStr()}`;
+      window.print();
+      setTimeout(() => { document.title = prevTitle; }, 600);
+    }
+
+    function renameActivePerson() {
+      if (!activePersonName) return;
+      const next = prompt(prefs.lang === 'hi' ? 'नया नाम लिखें:' : 'Enter new name:', activePersonName);
+      if (next === null) return;
+      const cleanName = next.trim();
+      if (!cleanName || cleanName === activePersonName) return;
+
+      let updated = 0;
+      entries.forEach(e => {
+        if ((e.person || 'Unknown').trim() === activePersonName) {
+          e.person = cleanName;
+          updated++;
+        }
+      });
+      if (!updated) return;
+      activePersonName = cleanName;
+      persistEntries(true);
+      showToast(prefs.lang === 'hi' ? `नाम बदल दिया गया (${updated} एंट्री) ✓` : `Renamed to ${cleanName} (${updated} entries) ✓`);
+    }
+
+    function settlePersonBalance() {
+      if (!activePersonName) return;
+      const list = entries.filter(e => (e.person || 'Unknown').trim() === activePersonName);
+      let gave = 0, took = 0;
+      list.forEach(e => e.type === 'gave' ? gave += Number(e.amount) : took += Number(e.amount));
+      const bal = gave - took;
+      if (bal === 0) return showToast('Balance is already settled ✓');
+
+      const settleAmt = Math.abs(bal);
+      const settleType = bal > 0 ? 'took' : 'gave';
+      const ok = confirm(`Settle ${activePersonName}?\n\nThis will add a "${settleType === 'took' ? 'Took From Me' : 'I Gave'}" entry of ${fmt(settleAmt)} to make balance 0.`);
+      if (!ok) return;
+
+      entries.push({
+        id: String(Date.now()),
+        type: settleType,
+        person: activePersonName,
+        amount: settleAmt,
+        mode: 'Cash',
+        date: todayStr(),
+        note: 'Balance Settled'
+      });
+      persistEntries(true);
+      showToast(`${activePersonName} settled ✓`);
+    }
+
+    function openEntrySheet(id = null, prefillPerson = '') {
+      editingId = id;
+      const delBtn = document.getElementById('deleteEntryBtn');
+      if (id !== null && id !== undefined && id !== '') {
+        const item = entries.find(x => String(x.id) === String(id));
+        if (!item) return;
+        document.getElementById('entrySheetTitle').textContent = I18N[prefs.lang].editEntry;
+        setEntryType(item.type);
+        document.getElementById('entryPerson').value = item.person || '';
+        document.getElementById('entryAmount').value = item.amount;
+        document.getElementById('entryMode').value = item.mode || 'Cash';
+        document.getElementById('entryDate').value = item.date || todayStr();
+        document.getElementById('entryNote').value = item.note || '';
+        delBtn.style.display = 'block';
+      } else {
+        document.getElementById('entrySheetTitle').textContent = I18N[prefs.lang].newEntry;
+        setEntryType('gave');
+        document.getElementById('entryPerson').value = prefillPerson || '';
+        document.getElementById('entryAmount').value = '';
+        document.getElementById('entryMode').value = 'Cash';
+        document.getElementById('entryDate').value = todayStr();
+        document.getElementById('entryNote').value = '';
+        delBtn.style.display = 'none';
+      }
+      updateRepeatLastHint();
+      openSheet('entrySheet');
+    }
+
+    function setEntryType(t) {
+      entryType = t;
+      document.getElementById('btnTypeGave').classList.toggle('active', t === 'gave');
+      document.getElementById('btnTypeTook').classList.toggle('active', t === 'took');
+      document.getElementById('btnTypeExpense').classList.toggle('active', t === 'expense');
+      const lbl = document.getElementById('entryNameLabel');
+      if (lbl) {
+        lbl.textContent = t === 'expense'
+          ? (prefs.lang === 'hi' ? 'खर्च का नाम (जैसे किराया / राशन)' : 'Expense Title (e.g. Rent / Ration)')
+          : I18N[prefs.lang].personName;
+      }
+      updateRepeatLastHint();
+    }
+
+    let __matchedLastEntry = null;
+    function updateRepeatLastHint() {
+      const box = document.getElementById('repeatLastBox');
+      const btn = document.getElementById('repeatLastBtn');
+      if (!box || !btn || editingId) {
+        if (box) box.style.display = 'none';
+        return;
+      }
+      const typed = (document.getElementById('entryPerson').value || '').trim().toLowerCase();
+      if (!typed) {
+        box.style.display = 'none';
+        return;
+      }
+      const match = [...entries].reverse().find(e => (e.person || '').toLowerCase() === typed);
+      if (match) {
+        __matchedLastEntry = match;
+        btn.textContent = `↻ Repeat Last: ${fmt(match.amount)} (${match.mode || 'Cash'})`;
+        box.style.display = 'block';
+      } else {
+        __matchedLastEntry = null;
+        box.style.display = 'none';
+      }
+    }
+
+    function applyRepeatLastEntry() {
+      if (!__matchedLastEntry) return;
+      setEntryType(__matchedLastEntry.type);
+      document.getElementById('entryAmount').value = __matchedLastEntry.amount;
+      document.getElementById('entryMode').value = __matchedLastEntry.mode || 'Cash';
+      if (__matchedLastEntry.note) document.getElementById('entryNote').value = __matchedLastEntry.note;
+      showToast('Last entry filled ✓');
+    }
+
+    function addPreset(val) {
+      const inp = document.getElementById('entryAmount');
+      inp.value = (Number(inp.value) || 0) + val;
+    }
+
+    function saveEntry() {
+      const person = document.getElementById('entryPerson').value.trim();
+      const amount = parseFloat(document.getElementById('entryAmount').value);
+      const mode = document.getElementById('entryMode').value;
+      const date = document.getElementById('entryDate').value || todayStr();
+      const note = document.getElementById('entryNote').value.trim();
+
+      if (!person) return showToast('Enter name');
+      if (isNaN(amount) || amount <= 0) return showToast('Enter valid amount');
+
+      if (editingId !== null && editingId !== undefined && editingId !== '') {
+        const idx = entries.findIndex(x => String(x.id) === String(editingId));
+        if (idx > -1) entries[idx] = { ...entries[idx], type: entryType, person, amount, mode, date, note };
+      } else {
+        entries.push({ id: String(Date.now()), type: entryType, person, amount, mode, date, note });
+      }
+      persistEntries(true);
+      closeSheet('entrySheet');
+      showToast('Saved ✓');
+      scheduleAutoCloudSync();
+    }
+
+    function deleteCurrentEntry() {
+      if (editingId === null || editingId === undefined || editingId === '') return;
+      entries = entries.filter(x => String(x.id) !== String(editingId));
+      persistEntries(true);
+      closeSheet('entrySheet');
+      showToast('Deleted');
+    }
+
+    // Calculator
+    let calcJustEvaluated = false;
+    let calcHistory = [];
+
+    function openCalcSheet() {
+      openSheet('calcSheet');
+      renderCalcDisplay();
+    }
+
+    function evalCalcSafe(expr) {
+      if (!expr) return null;
+      let s = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+      const openCount = (s.match(/\(/g) || []).length;
+      const closeCount = (s.match(/\)/g) || []).length;
+      if (openCount > closeCount) s += ')'.repeat(openCount - closeCount);
+      s = s.replace(/[+\-*/.(]+$/, '');
+      if (!s || !/^[0-9+\-*/.%() ]+$/.test(s)) return null;
+      s = s.replace(/(\d|\))\(/g, '$1*(').replace(/\)(\d)/g, ')*$1');
+      s = s.replace(/%/g, '/100');
+      const res = Function('"use strict";return (' + s + ')')();
+      if (typeof res !== 'number' || !isFinite(res)) return null;
+      return Math.round(res * 1000000) / 1000000;
+    }
+
+    function formatCalcExprHtml(expr) {
+      return escapeHtml(expr)
+        .replace(/\*/g, '×')
+        .replace(/\//g, '÷')
+        .replace(/-/g, '−')
+        .replace(/([+−×÷%()])/g, '<span class="op-hl">$1</span>');
+    }
+
+    function renderCalcDisplay() {
+      const exprEl = document.getElementById('calcExpr');
+      const valEl = document.getElementById('calcVal');
+
+      if (!calcBuffer) {
+        exprEl.innerHTML = '';
+        valEl.textContent = '0';
+        valEl.classList.remove('final');
+        return;
+      }
+
+      if (calcJustEvaluated) {
+        exprEl.innerHTML = '';
+        valEl.textContent = fmt(Number(calcBuffer));
+        valEl.classList.add('final');
+        return;
+      }
+
+      exprEl.innerHTML = formatCalcExprHtml(calcBuffer);
+      valEl.classList.remove('final');
+      const live = evalCalcSafe(calcBuffer);
+      const hasOperator = /[+\-*/%()]/.test(calcBuffer.slice(1));
+      valEl.textContent = (live !== null && hasOperator) ? fmt(live) : '';
+    }
+
+    function toggleCalcHistory() {
+      const box = document.getElementById('calcHistoryBox');
+      const pad = document.getElementById('calcKeypad');
+      const isOpen = box.classList.toggle('open');
+      pad.style.display = isOpen ? 'none' : 'grid';
+      if (isOpen) {
+        if (!calcHistory.length) {
+          box.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-secondary); font-size:13px;">No calculation history yet</div>';
+        } else {
+          box.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:2px 4px 8px; border-bottom:1px solid var(--border); margin-bottom:4px;">
+              <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">History</span>
+              <button type="button" class="chip" style="padding:4px 10px; font-size:11px; color:var(--took);" onclick="clearCalcHistory()">Clear</button>
+            </div>
+          ` + calcHistory.map(h => `
+            <div class="calc-hist-item" onclick="pickCalcHistory('${escapeAttr(h.res)}')">
+              <div style="font-size:13px; color:var(--text-secondary);">${formatCalcExprHtml(h.expr)}</div>
+              <div style="font-size:18px; font-weight:800; color:#34D399;">= ${fmt(Number(h.res))}</div>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function clearCalcHistory() {
+      calcHistory = [];
+      toggleCalcHistory();
+      toggleCalcHistory();
+    }
+
+    function pickCalcHistory(val) {
+      calcBuffer = String(val);
+      calcJustEvaluated = false;
+      document.getElementById('calcHistoryBox').classList.remove('open');
+      document.getElementById('calcKeypad').style.display = 'grid';
+      renderCalcDisplay();
+    }
+
+    function calcInput(k) {
+      if (k === 'C') {
+        calcBuffer = '';
+        calcJustEvaluated = false;
+        renderCalcDisplay();
+        return;
+      }
+      if (k === '⌫') {
+        if (calcJustEvaluated) calcJustEvaluated = false;
+        calcBuffer = calcBuffer.slice(0, -1);
+        renderCalcDisplay();
+        return;
+      }
+      if (k === '()') {
+        if (calcJustEvaluated) {
+          calcBuffer = '(';
+          calcJustEvaluated = false;
+          renderCalcDisplay();
+          return;
+        }
+        const openCount = (calcBuffer.match(/\(/g) || []).length;
+        const closeCount = (calcBuffer.match(/\)/g) || []).length;
+        const lastChar = calcBuffer.slice(-1);
+        if (openCount > closeCount && /[0-9)%]/.test(lastChar)) {
+          calcBuffer += ')';
+        } else {
+          calcBuffer += '(';
+        }
+        renderCalcDisplay();
+        return;
+      }
+      if (k === '+/-') {
+        if (!calcBuffer) {
+          calcBuffer = '(-';
+        } else if (calcBuffer.startsWith('(-') && calcBuffer.endsWith(')')) {
+          calcBuffer = calcBuffer.slice(2, -1);
+        } else {
+          calcBuffer = `(-${calcBuffer})`;
+        }
+        calcJustEvaluated = false;
+        renderCalcDisplay();
+        return;
+      }
+      if (k === '=') {
+        const res = evalCalcSafe(calcBuffer);
+        if (res === null) {
+          showToast('Invalid expression');
+          return;
+        }
+        if (/[+\-*/%()]/.test(calcBuffer)) {
+          calcHistory.unshift({ expr: calcBuffer, res: String(res) });
+          calcHistory = calcHistory.slice(0, 20);
+        }
+        calcBuffer = String(res);
+        calcJustEvaluated = true;
+        renderCalcDisplay();
+        return;
+      }
+
+      const isOp = ['+', '-', '*', '/', '%'].includes(k);
+      if (calcJustEvaluated) {
+        calcJustEvaluated = false;
+        if (!isOp) calcBuffer = '';
+      }
+
+      if (isOp && /[+\-*/]$/.test(calcBuffer)) {
+        calcBuffer = calcBuffer.slice(0, -1) + k;
+      } else {
+        calcBuffer += k;
+      }
+      renderCalcDisplay();
+    }
+
+    function useCalcInEntry() {
+      const evaluated = evalCalcSafe(calcBuffer);
+      const val = evaluated !== null ? Math.abs(evaluated) : Math.abs(parseFloat(calcBuffer));
+      closeSheet('calcSheet');
+      openEntrySheet();
+      if (!isNaN(val) && val > 0) document.getElementById('entryAmount').value = val;
+    }
+
+    // GitHub Cloud Backup (Gist)
+    function getToken() {
+      return (document.getElementById('ghTokenInput').value || prefs.ghToken || '').trim();
+    }
+
+    function ghHeaders(token) {
+      return {
+        Authorization: 'Bearer ' + token,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+    }
+
+    function saveGhToken() {
+      const t = getToken();
+      prefs.ghToken = t;
+      savePrefs();
+      showToast(t ? 'Token saved ✓' : 'Token cleared');
+      setCloudStatus(t ? 'Token saved. Tap Restore to load old data or Backup to upload.' : 'No token saved.');
+    }
+
+    function findBestPaynoteGist(gists) {
+      if (!Array.isArray(gists)) return null;
+      if (prefs.gistId) {
+        const byId = gists.find(g => g.id === prefs.gistId);
+        if (byId) return byId;
+      }
+      const exact = gists.find(g => g.files && g.files['paynote_backup.json']);
+      if (exact) return exact;
+
+      const byName = gists.find(g => g.files && Object.keys(g.files).some(f => f.toLowerCase().includes('paynote') && f.toLowerCase().endsWith('.json')));
+      if (byName) return byName;
+
+      const byDesc = gists.find(g => (g.description || '').toLowerCase().includes('paynote') && g.files && Object.keys(g.files).some(f => f.toLowerCase().endsWith('.json')));
+      if (byDesc) return byDesc;
+
+      return null;
+    }
+
+    async function readGistFile(fileObj) {
+      if (!fileObj) return '';
+      if (!fileObj.truncated && typeof fileObj.content === 'string') return fileObj.content;
+      if (fileObj.raw_url) {
+        const r = await fetch(fileObj.raw_url);
+        if (r.ok) return await r.text();
+      }
+      return fileObj.content || '';
+    }
+
+    async function backupToGist() {
+      const token = getToken();
+      if (!token) {
+        switchTab('settings');
+        openSettingsSubpage('cloud');
+        return showToast('Pehle GitHub token daalein');
+      }
+
+      if (!entries.length) {
+        const ok = confirm('Abhi app mein 0 entries hain. Purana data wapas lane ke liye pehle Restore dabayein.\n\nKya aap phir bhi khali backup upload karna chahte hain?');
+        if (!ok) return;
+      }
+
+      prefs.ghToken = token;
+      showToast('Backing up...');
+      setCloudStatus('Connecting to GitHub Gists...');
+
+      try {
+        const listRes = await fetch(`https://api.github.com/gists?per_page=100&_t=${Date.now()}`, {
+          headers: ghHeaders(token)
+        });
+        if (!listRes.ok) {
+          throw new Error(`Auth Error (${listRes.status}): Token galat hai ya "gist" permission missing hai.`);
+        }
+
+        const gists = await listRes.json();
+        const existing = findBestPaynoteGist(gists);
+        const gistId = existing ? existing.id : '';
+        const targetFileName = (existing && existing.files && Object.keys(existing.files).find(f => f.toLowerCase().endsWith('.json'))) || 'paynote_backup.json';
+
+        const payload = {
+          description: 'PayNote Cloud Backup',
+          public: false,
+          files: {
+            [targetFileName]: {
+              content: JSON.stringify({ updatedAt: new Date().toISOString(), app: 'PayNote', entries }, null, 2)
+            }
+          }
+        };
+
+        const url = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
+        const method = gistId ? 'PATCH' : 'POST';
+        const res = await fetch(url, {
+          method,
+          headers: ghHeaders(token),
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          const errTxt = await res.text().catch(() => '');
+          throw new Error(`Upload failed (${res.status}): ${errTxt.slice(0, 100)}`);
+        }
+
+        const saved = await res.json();
+        prefs.gistId = saved.id;
+        prefs.unsynced = false;
+        prefs.lastCloudSync = new Date().toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+        savePrefs();
+        setCloudStatus(`✓ Backup saved to "${targetFileName}" (${entries.length} entries).`);
+        showToast('Cloud Backup Done ✓');
+      } catch (err) {
+        setCloudStatus('Error: ' + (err.message || 'Backup failed'));
+        showToast(err.message || 'Backup failed');
+      }
+    }
+
+    async function restoreFromGist(specificGistId = '') {
+      const token = getToken();
+      if (!token) {
+        switchTab('settings');
+        openSettingsSubpage('cloud');
+        return showToast('Pehle GitHub token daalein');
+      }
+      prefs.ghToken = token;
+      showToast('Restoring...');
+      setCloudStatus('Searching GitHub Gists...');
+
+      try {
+        let targetId = specificGistId;
+        if (!targetId) {
+          const listRes = await fetch(`https://api.github.com/gists?per_page=100&_t=${Date.now()}`, {
+            headers: ghHeaders(token)
+          });
+          if (!listRes.ok) {
+            throw new Error(`Auth Error (${listRes.status}): Token check karein (gist scope zaroori hai).`);
+          }
+          const gists = await listRes.json();
+          const found = findBestPaynoteGist(gists);
+          if (!found) {
+            switchTab('settings');
+            openSettingsSubpage('cloud');
+            setCloudStatus(`Checked ${gists.length} gists, par PayNote backup auto-match nahi hua. Neeche "Choose Gist File" par tap karke apna purana backup chunein.`);
+            showToast('Backup file choose karein');
+            return;
+          }
+          targetId = found.id;
+        }
+
+        const detailRes = await fetch(`https://api.github.com/gists/${targetId}?_t=${Date.now()}`, {
+          headers: ghHeaders(token)
+        });
+        if (!detailRes.ok) throw new Error(`Gist read error (${detailRes.status})`);
+
+        const detail = await detailRes.json();
+        const files = detail.files || {};
+        const fileObj = files['paynote_backup.json'] || Object.values(files).find(f => f && f.filename && f.filename.toLowerCase().endsWith('.json')) || Object.values(files)[0];
+        if (!fileObj) throw new Error('Gist mein koi file nahi mili');
+
+        const raw = await readGistFile(fileObj);
+        const parsed = JSON.parse(raw);
+        const restored = extractEntriesFromAnyPayload(parsed);
+
+        if (!restored.length) {
+          setCloudStatus(`File "${fileObj.filename}" mili, par usmein 0 valid entries nikli.`);
+          return showToast('Backup file mein 0 entries mili');
+        }
+
+        entries = restored;
+        prefs.gistId = detail.id;
+        persistEntries(true);
+        prefs.unsynced = false;
+        prefs.lastCloudSync = new Date().toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+        savePrefs();
+        document.getElementById('gistPickerBox').innerHTML = '';
+        setCloudStatus(`✓ Restored ${entries.length} entries from "${fileObj.filename}".`);
+        showToast(`Restored ${entries.length} entries ✓`);
+      } catch (err) {
+        setCloudStatus('Error: ' + (err.message || 'Restore failed'));
+        showToast(err.message || 'Restore failed');
+      }
+    }
+
+    async function listAllGists() {
+      const token = getToken();
+      if (!token) return showToast('Pehle GitHub token daalein');
+      const box = document.getElementById('gistPickerBox');
+      box.innerHTML = '<div class="status-box">Loading your Gists...</div>';
+
+      try {
+        const res = await fetch(`https://api.github.com/gists?per_page=50&_t=${Date.now()}`, {
+          headers: ghHeaders(token)
+        });
+        if (!res.ok) throw new Error(`Auth Error (${res.status})`);
+        const gists = await res.json();
+        if (!gists.length) {
+          box.innerHTML = '<div class="status-box">Is GitHub account par koi Gist nahi mila.</div>';
+          return;
+        }
+        box.innerHTML = gists.map(g => {
+          const fname = Object.keys(g.files || {})[0] || 'untitled';
+          const dt = (g.updated_at || '').slice(0, 10);
+          return `
+            <div class="gist-pick-item" onclick="restoreFromGist('${escapeAttr(g.id)}')">
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(fname)}</div>
+                <div style="font-size:11.5px; color:var(--text-secondary);">${escapeHtml(g.description || 'No description')} • ${dt}</div>
+              </div>
+              <span style="color:var(--accent); font-weight:800; font-size:12px;">Restore</span>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        box.innerHTML = `<div class="status-box">${escapeHtml(e.message || 'Failed to load gists')}</div>`;
+      }
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), entries }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PayNote_${todayStr()}.json`;
+      a.click();
+    }
+
+    function importJson(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const list = extractEntriesFromAnyPayload(parsed);
+          if (!list.length) return showToast('File mein koi valid entry nahi mili');
+          entries = list;
+          persistEntries(true);
+          showToast(`Imported ${entries.length} entries ✓`);
+        } catch (_) {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function restoreLocalSnapshot() {
+      try {
+        const snaps = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || '[]');
+        if (snaps.length < 2) return showToast('No older snapshot available');
+        entries = extractEntriesFromAnyPayload(snaps[1].data || []);
+        persistEntries(false);
+        showToast('Previous snapshot restored ✓');
+      } catch (_) {}
+    }
+
+    function bufToB64Url(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function b64UrlToBuf(b64url) {
+      const b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+      const bin = atob(b64 + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    function openPinSetupSheet(chainPasskey = false) {
+      setupPinBuffer = '';
+      pendingPasskeyAfterPin = chainPasskey;
+      document.getElementById('setupRecoveryInput').value = '';
+      document.querySelectorAll('#setupPinDots .pin-dot').forEach(d => d.classList.remove('filled'));
+      const keys = ['1','2','3','4','5','6','7','8','9','C','0','⌫'];
+      document.getElementById('setupPinPad').innerHTML = keys.map(k => `<button type="button" class="pin-key" onclick="pressSetupPin('${k}')">${k}</button>`).join('');
+      openSheet('pinSetupSheet');
+    }
+
+    function pressSetupPin(k) {
+      if (k === 'C') setupPinBuffer = '';
+      else if (k === '⌫') setupPinBuffer = setupPinBuffer.slice(0, -1);
+      else if (setupPinBuffer.length < 4) setupPinBuffer += k;
+
+      document.querySelectorAll('#setupPinDots .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < setupPinBuffer.length));
+    }
+
+    async function confirmPinSetup() {
+      if (!/^\d{4}$/.test(setupPinBuffer)) return showToast('Tap 4 digits on keypad');
+      const rec = (document.getElementById('setupRecoveryInput').value || 'paynote').trim().toLowerCase();
+      prefs.pin = setupPinBuffer;
+      prefs.recovery = rec || 'paynote';
+      savePrefs();
+      closeSheet('pinSetupSheet');
+      showToast('PIN enabled ✓');
+
+      if (pendingPasskeyAfterPin) {
+        pendingPasskeyAfterPin = false;
+        await registerPasskeyNow();
+      }
+    }
+
+    function togglePinSetting() {
+      if (prefs.pin) {
+        prefs.pin = '';
+        prefs.recovery = '';
+        prefs.passkeyId = '';
+        savePrefs();
+        showToast('PIN & Passkey disabled');
+      } else {
+        openPinSetupSheet(false);
+      }
+    }
+
+    async function registerPasskeyNow() {
+      try {
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+        const userId = new Uint8Array(16);
+        crypto.getRandomValues(userId);
+
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: 'PayNote' },
+            user: {
+              id: userId,
+              name: 'paynote-owner',
+              displayName: 'PayNote Owner'
+            },
+            pubKeyCredParams: [
+              { type: 'public-key', alg: -7 },
+              { type: 'public-key', alg: -257 }
+            ],
+            authenticatorSelection: {
+              authenticatorAttachment: 'platform',
+              userVerification: 'required',
+              residentKey: 'preferred'
+            },
+            timeout: 60000
+          }
+        });
+
+        if (cred && cred.rawId) {
+          prefs.passkeyId = bufToB64Url(cred.rawId);
+          savePrefs();
+          showToast('Fingerprint & Face enabled ✓');
+        }
+      } catch (err) {
+        showToast('Passkey setup cancelled or unavailable');
+      }
+    }
+
+    async function togglePasskeySetting() {
+      if (prefs.passkeyId) {
+        prefs.passkeyId = '';
+        savePrefs();
+        showToast('Fingerprint & Face disabled');
+        return;
+      }
+
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        return showToast('Passkey is not supported on this browser');
+      }
+
+      if (!prefs.pin) {
+        openPinSetupSheet(true);
+        return;
+      }
+
+      await registerPasskeyNow();
+    }
+
+    async function unlockWithPasskey() {
+      if (!prefs.passkeyId || !window.PublicKeyCredential || !navigator.credentials) return;
+      try {
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{
+              type: 'public-key',
+              id: b64UrlToBuf(prefs.passkeyId),
+              transports: ['internal']
+            }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+
+        if (assertion) {
+          document.getElementById('pinOverlay').classList.remove('open');
+          pinInputBuffer = '';
+          showToast('Unlocked ✓');
+        }
+      } catch (_) {
+        showToast('Use 4-digit PIN or tap Fingerprint / Face');
+      }
+    }
+
+    function initPinLock() {
+      if (!prefs.pin) return;
+      document.getElementById('pinOverlay').classList.add('open');
+      const pad = document.getElementById('pinPad');
+      const keys = ['1','2','3','4','5','6','7','8','9','C','0','⌫'];
+      pad.innerHTML = keys.map(k => `<button type="button" class="pin-key" onclick="pressPin('${k}')">${k}</button>`).join('');
+
+      const bioBtn = document.getElementById('bioUnlockBtn');
+      if (prefs.passkeyId && window.PublicKeyCredential) {
+        bioBtn.style.display = 'inline-flex';
+        setTimeout(() => unlockWithPasskey(), 350);
+      } else {
+        bioBtn.style.display = 'none';
+      }
+    }
+
+    function pressPin(k) {
+      if (k === 'C') pinInputBuffer = '';
+      else if (k === '⌫') pinInputBuffer = pinInputBuffer.slice(0, -1);
+      else if (pinInputBuffer.length < 4) pinInputBuffer += k;
+
+      const dots = document.querySelectorAll('#pinDots .pin-dot');
+      dots.forEach((d, i) => d.classList.toggle('filled', i < pinInputBuffer.length));
+
+      if (pinInputBuffer.length === 4) {
+        if (pinInputBuffer === prefs.pin) {
+          document.getElementById('pinOverlay').classList.remove('open');
+          pinInputBuffer = '';
+        } else {
+          const dotsWrap = document.getElementById('pinDots');
+          dotsWrap.classList.remove('shake');
+          void dotsWrap.offsetWidth;
+          dotsWrap.classList.add('shake');
+          if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
+          showToast('Wrong PIN');
+          pinInputBuffer = '';
+          dots.forEach(d => d.classList.remove('filled'));
+        }
+      }
+    }
+
+    function forgotPinPrompt() {
+      const ans = prompt('Enter your recovery word:');
+      if (ans && ans.trim().toLowerCase() === (prefs.recovery || 'paynote')) {
+        prefs.pin = '';
+        prefs.passkeyId = '';
+        savePrefs();
+        document.getElementById('pinOverlay').classList.remove('open');
+        showToast('PIN & Passkey removed');
+      } else {
+        showToast('Incorrect recovery word');
+      }
+    }
+
+    function openSheet(id) {
+      const el = document.getElementById(id);
+      const sheet = el.querySelector('.bottom-sheet');
+      if (sheet) sheet.style.transform = '';
+      el.classList.add('open');
+    }
+    function closeSheet(id) {
+      const el = document.getElementById(id);
+      const sheet = el.querySelector('.bottom-sheet');
+      if (sheet) sheet.style.transform = '';
+      el.classList.remove('open');
+    }
+
+    document.querySelectorAll('.bottom-sheet').forEach(sheet => {
+      let startY = 0;
+      let deltaY = 0;
+      let dragging = false;
+      sheet.addEventListener('touchstart', e => {
+        if (sheet.scrollTop <= 0 && e.touches.length === 1) {
+          startY = e.touches[0].clientY;
+          deltaY = 0;
+          dragging = true;
+          sheet.style.transition = 'none';
+        }
+      }, { passive: true });
+      sheet.addEventListener('touchmove', e => {
+        if (!dragging) return;
+        deltaY = e.touches[0].clientY - startY;
+        if (deltaY > 0) {
+          sheet.style.transform = `translateY(${deltaY}px)`;
+        }
+      }, { passive: true });
+      sheet.addEventListener('touchend', () => {
+        if (!dragging) return;
+        dragging = false;
+        sheet.style.transition = '';
+        if (deltaY > 110) {
+          const backdrop = sheet.closest('.sheet-backdrop');
+          if (backdrop) closeSheet(backdrop.id);
+        } else {
+          sheet.style.transform = '';
+        }
+        deltaY = 0;
+      }, { passive: true });
+    });
+
+    function closeOnBackdrop(e, id) { if (e.target.id === id) closeSheet(id); }
+    function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function escapeAttr(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+
+    function toggleAutoLockSetting() {
+      prefs.autoLock = !prefs.autoLock;
+      savePrefs();
+      showToast(prefs.autoLock ? 'Auto-Lock enabled ✓' : 'Auto-Lock off');
+    }
+
+    let __idleLockTimer = null;
+    function resetIdleLockTimer() {
+      clearTimeout(__idleLockTimer);
+      if (!prefs.pin || !prefs.autoLock) return;
+      __idleLockTimer = setTimeout(() => {
+        if (prefs.pin && prefs.autoLock) {
+          initPinLock();
+        }
+      }, 60000);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && prefs.pin && prefs.autoLock) {
+        initPinLock();
+      } else if (!document.hidden) {
+        resetIdleLockTimer();
+      }
+    });
+
+    let __idleDebounce = null;
+    function debouncedIdleReset() {
+      if (!prefs.pin || !prefs.autoLock) return;
+      if (__idleDebounce) return;
+      __idleDebounce = setTimeout(() => {
+        __idleDebounce = null;
+        resetIdleLockTimer();
+      }, 2000);
+    }
+    ['pointerdown', 'keydown'].forEach(evName => {
+      document.addEventListener(evName, debouncedIdleReset, { passive: true });
+    });
+
+    loadData();
+    applyPrefsUI();
+    initPinLock();
+    resetIdleLockTimer();
+    render();
+  </script>
+</body>
+</html>
