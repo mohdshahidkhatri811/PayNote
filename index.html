@@ -13,14 +13,14 @@
   <style>
     :root {
       --bg: #000000;
-      --surface: #17171A;
-      --surface-elevated: #232328;
-      --surface-press: #2E2E35;
-      --switch-off: #3A3A42;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #FAFAFA;
-      --text-secondary: #9E9EA8;
-      --text-muted: #6E6E78;
+      --surface: #17171B;
+      --surface-elevated: #222228;
+      --surface-press: #2D2D35;
+      --switch-off: #3A3A43;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #FAFAFC;
+      --text-secondary: #9E9EA9;
+      --text-muted: #6E6E79;
       --accent: #3E91FF;
       --accent-soft: rgba(62, 145, 255, 0.16);
       --accent-text: #FFFFFF;
@@ -33,22 +33,22 @@
       --radius-lg: 20px;
       --radius-md: 16px;
       --radius-pill: 999px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font: "SamsungOne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body.light {
-      --bg: #F2F2F7;
+      --bg: #F3F4F6;
       --surface: #FFFFFF;
-      --surface-elevated: #F4F4F8;
-      --surface-press: #E5E5EE;
-      --switch-off: #D1D1D9;
-      --border: rgba(0, 0, 0, 0.08);
-      --text: #111114;
-      --text-secondary: #5E5E69;
-      --text-muted: #8E8E98;
+      --surface-elevated: #F1F3F6;
+      --surface-press: #E4E7EC;
+      --switch-off: #CFD4DC;
+      --border: rgba(0, 0, 0, 0.06);
+      --text: #111115;
+      --text-secondary: #5C5E68;
+      --text-muted: #8C8F9A;
       --accent: #0381FE;
       --accent-soft: rgba(3, 129, 254, 0.12);
       --accent-text: #FFFFFF;
@@ -57,7 +57,7 @@
       --took: #E11D48;
       --took-soft: rgba(225, 29, 72, 0.12);
       --warn: #D97706;
-      --shadow: 0 10px 28px rgba(17, 17, 20, 0.08);
+      --shadow: 0 10px 30px rgba(17, 17, 20, 0.08);
     }
 
     * {
@@ -92,17 +92,6 @@
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes popIn {
-      from {
-        opacity: 0;
-        transform: scale(0.94);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
       }
     }
 
@@ -152,7 +141,7 @@
     .brand-logo {
       width: 26px;
       height: 26px;
-      border-radius: 8px;
+      border-radius: 9px;
       display: block;
       object-fit: cover;
     }
@@ -200,9 +189,9 @@
     }
 
     .hero-title {
-      font-size: 30px;
+      font-size: 31px;
       font-weight: 800;
-      letter-spacing: -0.6px;
+      letter-spacing: -0.7px;
       margin: 2px 0 0;
       line-height: 1.15;
     }
@@ -214,7 +203,7 @@
       cursor: pointer;
     }
 
-    /* Summary Squircle Card */
+    /* Summary Focus Block Card */
     .summary-card {
       background: var(--surface);
       border-radius: var(--radius-xl);
@@ -236,7 +225,7 @@
       background: var(--surface-elevated);
       color: var(--text-secondary);
       border-radius: var(--radius-pill);
-      padding: 5px 12px;
+      padding: 6px 13px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -259,9 +248,9 @@
     }
 
     .net-amount {
-      font-size: 34px;
+      font-size: 35px;
       font-weight: 800;
-      letter-spacing: -0.8px;
+      letter-spacing: -0.9px;
       margin: 6px 0 14px;
       transition: filter 0.2s ease;
     }
@@ -315,16 +304,15 @@
       flex-direction: column;
       gap: 10px;
       animation: fadeSlideUp 0.4s var(--ease-spring) both;
-      transition: background 0.28s var(--ease-spring), border-color 0.28s var(--ease-spring);
     }
 
     .search-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       background: var(--surface-elevated);
       border-radius: var(--radius-pill);
-      padding: 9px 14px;
+      padding: 10px 15px;
     }
 
     .search-row input {
@@ -502,7 +490,271 @@
       line-height: 1.55;
     }
 
-    /* Floating Bottom Dock */
+    /* ============================================================
+       SAMSUNG ONE UI 7 / 8 SETTINGS VIEW
+       ============================================================ */
+    .oneui-settings-view {
+      display: none;
+      animation: fadeSlideUp 0.28s var(--ease-spring) both;
+    }
+
+    .oneui-settings-view.active {
+      display: block;
+    }
+
+    .oneui-sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 2px 10px;
+      background: var(--bg);
+      transition: background 0.18s ease;
+    }
+
+    .oneui-sticky-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .oneui-compact-title {
+      font-size: 18px;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .oneui-sticky-bar.scrolled .oneui-compact-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .oneui-viewing-area {
+      padding: 28px 8px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .oneui-viewing-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin: 0;
+      line-height: 1.12;
+    }
+
+    .oneui-viewing-sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .oneui-search-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 11px 16px;
+      margin-bottom: 18px;
+    }
+
+    .oneui-search-pill input {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14.5px;
+      width: 100%;
+      outline: none;
+    }
+
+    /* One UI 7/8 Vibrant Squircle Icons */
+    .oneui-squircle {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.28);
+    }
+
+    .grad-blue   { background: linear-gradient(135deg, #2F80ED, #56CCF2); }
+    .grad-green  { background: linear-gradient(135deg, #059669, #34D399); }
+    .grad-indigo { background: linear-gradient(135deg, #4F46E5, #818CF8); }
+    .grad-amber  { background: linear-gradient(135deg, #D97706, #FBBF24); }
+    .grad-rose   { background: linear-gradient(135deg, #E11D48, #FB7185); }
+    .grad-purple { background: linear-gradient(135deg, #7C3AED, #C084FC); }
+    .grad-teal   { background: linear-gradient(135deg, #0D9488, #2DD4BF); }
+
+    .oneui-card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .oneui-card.hidden-group {
+      display: none;
+    }
+
+    .oneui-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      gap: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .oneui-row.hidden-row {
+      display: none;
+    }
+
+    .oneui-row:active {
+      background: var(--surface-press);
+    }
+
+    .oneui-row + .oneui-row:not(.hidden-row)::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 72px;
+      right: 18px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .oneui-row-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .oneui-row-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .oneui-row-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .oneui-row-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .oneui-row-sub.accent { color: var(--accent); font-weight: 600; }
+    .oneui-row-sub.warn   { color: var(--warn); font-weight: 600; }
+    .oneui-row-sub.ok     { color: var(--gave); font-weight: 600; }
+
+    .oneui-chevron {
+      color: var(--text-muted);
+      font-size: 19px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .oneui-cloud-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 2px 18px 16px;
+    }
+
+    .oneui-cloud-drawer {
+      display: none;
+      padding: 14px 18px 18px;
+      background: var(--surface-elevated);
+      border-top: 1px solid var(--border);
+    }
+
+    .oneui-cloud-drawer.open {
+      display: block;
+      animation: fadeSlideUp 0.22s var(--ease-spring) both;
+    }
+
+    .oneui-pill-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* One UI Switch (with vertical divider before switch on tap rows) */
+    .oneui-switch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .oneui-divider-v {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+    }
+
+    .app-switch {
+      width: 50px;
+      height: 28px;
+      border-radius: 99px;
+      background: var(--switch-off);
+      position: relative;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .app-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .app-switch.on {
+      background: var(--accent);
+    }
+
+    .app-switch.on::after {
+      transform: translateX(22px);
+    }
+
+    /* Floating Bottom Dock (One UI 7/8 Pill Dock) */
     .bottom-dock-wrap {
       position: fixed;
       left: 0;
@@ -551,7 +803,7 @@
     }
 
     .dock-tab.active {
-      background: var(--surface-elevated);
+      background: var(--accent-soft);
       color: var(--accent);
     }
 
@@ -576,7 +828,7 @@
       transform: scale(0.94);
     }
 
-    /* Bottom Sheet Modals (Smooth Spring Open & Close) */
+    /* Bottom Sheet Modals */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -588,18 +840,17 @@
       z-index: 60;
       visibility: hidden;
       pointer-events: none;
-      transition: background 0.28s var(--ease-spring), backdrop-filter 0.28s var(--ease-spring), visibility 0.28s;
+      transition: background 0.28s var(--ease-spring), visibility 0.28s;
     }
 
     #personSheet { z-index: 60; }
-    #settingsSheet { z-index: 65; }
     #entrySheet { z-index: 75; }
     #calcSheet { z-index: 80; }
+    #pinSetupSheet { z-index: 85; }
 
     .sheet-backdrop.open {
       visibility: visible;
       pointer-events: auto;
-      background: rgba(0, 0, 0, 0.62);
       background: rgba(0, 0, 0, 0.68);
     }
 
@@ -670,20 +921,9 @@
       white-space: nowrap;
     }
 
-    .seg-btn.active.gave {
-      background: var(--gave);
-      color: #042F2E;
-    }
-
-    .seg-btn.active.took {
-      background: var(--took);
-      color: #FFFFFF;
-    }
-
-    .seg-btn.active.expense {
-      background: var(--warn);
-      color: #1A1400;
-    }
+    .seg-btn.active.gave { background: var(--gave); color: #042F2E; }
+    .seg-btn.active.took { background: var(--took); color: #FFFFFF; }
+    .seg-btn.active.expense { background: var(--warn); color: #1A1400; }
 
     .field-group {
       margin-bottom: 12px;
@@ -700,13 +940,17 @@
 
     .app-input {
       width: 100%;
-      background: var(--surface-elevated);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: var(--radius-md);
       padding: 13px 14px;
       font-size: 15px;
       outline: none;
+    }
+
+    .bottom-sheet .app-input {
+      background: var(--surface-elevated);
     }
 
     .app-input:focus {
@@ -773,61 +1017,15 @@
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: var(--radius-md);
-      background: var(--surface-elevated);
-      font-size: 12.5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
       color: var(--text-secondary);
       line-height: 1.45;
       word-break: break-word;
     }
 
-    /* Toggle Switch */
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 4px;
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
-    }
-
-    .setting-row:last-child {
-      border-bottom: none;
-    }
-
-    .app-switch {
-      width: 50px;
-      height: 28px;
-      border-radius: 99px;
-      background: var(--switch-off);
-      position: relative;
-      border: none;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.2s ease;
-    }
-
-    .app-switch::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s ease;
-    }
-
-    .app-switch.on {
-      background: var(--accent);
-    }
-
-    .app-switch.on::after {
-      transform: translateX(22px);
-    }
-
-    /* Calculator (One UI Style: Circular Keys, Live Result, History) */
+    /* Calculator */
     .calc-display {
       background: transparent;
       padding: 6px 6px 12px;
@@ -847,10 +1045,7 @@
       line-height: 1.25;
     }
 
-    .calc-expr .op-hl {
-      color: #34D399;
-      font-weight: 700;
-    }
+    .calc-expr .op-hl { color: #34D399; font-weight: 700; }
 
     .calc-val {
       font-size: 26px;
@@ -861,11 +1056,7 @@
       word-break: break-all;
     }
 
-    .calc-val.final {
-      font-size: 34px;
-      font-weight: 800;
-      color: #34D399;
-    }
+    .calc-val.final { font-size: 34px; font-weight: 800; color: #34D399; }
 
     .calc-toolbar {
       display: flex;
@@ -890,14 +1081,8 @@
       cursor: pointer;
     }
 
-    .calc-tool-btn:active {
-      background: var(--surface-elevated);
-    }
-
-    .calc-tool-btn.back {
-      color: #34D399;
-      font-size: 20px;
-    }
+    .calc-tool-btn:active { background: var(--surface-elevated); }
+    .calc-tool-btn.back { color: #34D399; font-size: 20px; }
 
     .calc-history-box {
       display: none;
@@ -909,9 +1094,7 @@
       margin-bottom: 12px;
     }
 
-    .calc-history-box.open {
-      display: block;
-    }
+    .calc-history-box.open { display: block; }
 
     .calc-hist-item {
       padding: 9px 6px;
@@ -920,9 +1103,7 @@
       cursor: pointer;
     }
 
-    .calc-hist-item:last-child {
-      border-bottom: none;
-    }
+    .calc-hist-item:last-child { border-bottom: none; }
 
     .calc-grid {
       display: grid;
@@ -947,31 +1128,12 @@
       transition: transform 0.08s ease, background 0.14s ease;
     }
 
-    .calc-key:active {
-      transform: scale(0.92);
-      background: var(--surface-press);
-    }
+    .calc-key:active { transform: scale(0.92); background: var(--surface-press); }
+    .calc-key.clr { color: #FB7185; font-weight: 700; font-size: 21px; }
+    .calc-key.op { color: #34D399; font-size: 24px; font-weight: 600; }
+    .calc-key.eq { background: #10B981; color: #FFFFFF; font-size: 26px; font-weight: 700; }
 
-    .calc-key.clr {
-      color: #FB7185;
-      font-weight: 700;
-      font-size: 21px;
-    }
-
-    .calc-key.op {
-      color: #34D399;
-      font-size: 24px;
-      font-weight: 600;
-    }
-
-    .calc-key.eq {
-      background: #10B981;
-      color: #FFFFFF;
-      font-size: 26px;
-      font-weight: 700;
-    }
-
-    /* PIN Lock Overlay */
+    /* PIN Lock Overlay & Native PIN Keypad */
     .pin-overlay {
       position: fixed;
       inset: 0;
@@ -1000,9 +1162,7 @@
       margin: 20px 0 28px;
     }
 
-    .pin-dots.shake {
-      animation: shakeX 0.36s ease;
-    }
+    .pin-dots.shake { animation: shakeX 0.36s ease; }
 
     .pin-dot {
       width: 14px;
@@ -1021,6 +1181,7 @@
       display: grid;
       grid-template-columns: repeat(3, 74px);
       gap: 14px;
+      justify-content: center;
     }
 
     .pin-key {
@@ -1034,6 +1195,12 @@
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.1s var(--ease-spring), background 0.15s ease;
+    }
+
+    .bottom-sheet .pin-key {
+      background: var(--surface-elevated);
+      width: 68px;
+      height: 68px;
     }
 
     .pin-key:active {
@@ -1069,7 +1236,7 @@
     .gist-pick-item {
       padding: 11px 12px;
       border-radius: var(--radius-md);
-      background: var(--surface-elevated);
+      background: var(--surface);
       border: 1px solid var(--border);
       margin-top: 8px;
       cursor: pointer;
@@ -1079,19 +1246,13 @@
       gap: 8px;
     }
 
-    /* Hidden Clean PDF Print Sheet for Individual Person History */
-    #personPdfPrintArea {
-      display: none;
-    }
+    #personPdfPrintArea { display: none; }
 
     @media print {
       .app-shell, .bottom-dock-wrap, .sheet-backdrop, .pin-overlay, .toast {
         display: none !important;
       }
-      body {
-        background: #FFFFFF !important;
-        color: #111111 !important;
-      }
+      body { background: #FFFFFF !important; color: #111111 !important; }
       #personPdfPrintArea {
         display: block !important;
         padding: 12px;
@@ -1121,80 +1282,277 @@
   </div>
 
   <div class="app-shell" id="appShell">
-    <!-- Viewing Area Header -->
-    <header class="hero-header">
-      <div class="top-bar">
-        <span class="brand-pill">
-          <img src="./icon.svg" alt="PayNote" class="brand-logo" />
-          <span>PayNote</span>
-        </span>
-        <div class="quick-icon-row">
-          <button class="icon-btn" id="quickSyncBtn" onclick="quickCloudSync()" title="1-Tap Cloud Backup">
-            <span>☁️</span>
-            <span class="sync-dot" id="syncDot"></span>
-          </button>
-          <button class="icon-btn" id="langBtn" onclick="toggleLang()" title="Language">अ/A</button>
-          <button class="icon-btn" id="blurBtn" onclick="toggleBlur()" title="Hide/Show Amounts">👁️</button>
-          <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Theme">☀️</button>
+    <!-- HOME LEDGER VIEW -->
+    <div id="ledgerHomeView">
+      <header class="hero-header">
+        <div class="top-bar">
+          <span class="brand-pill">
+            <img src="./icon.svg" alt="PayNote" class="brand-logo" />
+            <span>PayNote</span>
+          </span>
+          <div class="quick-icon-row">
+            <button class="icon-btn" id="quickSyncBtn" onclick="quickCloudSync()" title="1-Tap Cloud Backup">
+              <span>☁️</span>
+              <span class="sync-dot" id="syncDot"></span>
+            </button>
+            <button class="icon-btn" id="langBtn" onclick="toggleLang()" title="Language">अ/A</button>
+            <button class="icon-btn" id="blurBtn" onclick="toggleBlur()" title="Hide/Show Amounts">👁️</button>
+            <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Theme">☀️</button>
+          </div>
         </div>
-      </div>
-      <h1 class="hero-title" data-i18n="headerTitle">Ledger &amp; Hisaab</h1>
-      <p class="hero-subtitle" id="backupStatusText" onclick="openSettingsSheet()">Local auto-save active</p>
-    </header>
+        <h1 class="hero-title" data-i18n="headerTitle">Ledger &amp; Hisaab</h1>
+        <p class="hero-subtitle" id="backupStatusText" onclick="switchTab('settings')">Local auto-save active</p>
+      </header>
 
-    <!-- Net Summary Squircle Card with Period Filter -->
-    <section class="summary-card">
-      <div class="period-tabs">
-        <button class="period-btn active" data-period="all" onclick="setPeriod('all', this)" data-i18n="allTime">All Time</button>
-        <button class="period-btn" data-period="month" onclick="setPeriod('month', this)" data-i18n="thisMonth">This Month</button>
-        <button class="period-btn" data-period="today" onclick="setPeriod('today', this)" data-i18n="today">Today</button>
-      </div>
-      <div class="net-label">
-        <span data-i18n="netBalance">Net Balance</span>
-        <span id="netStatusBadge" style="color: var(--accent);">Settled</span>
-      </div>
-      <div class="net-amount sensitive-num" id="netAmount">0</div>
-      <div class="split-grid">
-        <div class="split-box">
-          <span class="split-tag" style="color: var(--gave);"><span class="dot" style="background: var(--gave);"></span><span data-i18n="iGave">I Gave</span></span>
-          <span class="split-val sensitive-num" id="totalGave">0</span>
+      <!-- Net Summary Squircle Card -->
+      <section class="summary-card">
+        <div class="period-tabs">
+          <button class="period-btn active" data-period="all" onclick="setPeriod('all', this)" data-i18n="allTime">All Time</button>
+          <button class="period-btn" data-period="month" onclick="setPeriod('month', this)" data-i18n="thisMonth">This Month</button>
+          <button class="period-btn" data-period="today" onclick="setPeriod('today', this)" data-i18n="today">Today</button>
         </div>
-        <div class="split-box">
-          <span class="split-tag" style="color: var(--took);"><span class="dot" style="background: var(--took);"></span><span data-i18n="tookFromMe">Took From Me</span></span>
-          <span class="split-val sensitive-num" id="totalTook">0</span>
+        <div class="net-label">
+          <span data-i18n="netBalance">Net Balance</span>
+          <span id="netStatusBadge" style="color: var(--accent);">Settled</span>
         </div>
-      </div>
-      <div style="margin-top: 10px; background: var(--surface-elevated); border-radius: var(--radius-lg); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;">
-        <span class="split-tag" style="color: var(--warn);"><span class="dot" style="background: var(--warn);"></span><span data-i18n="myExpense">My Expense</span></span>
-        <span class="sensitive-num" style="font-size: 16px; font-weight: 800; color: var(--warn);" id="totalExpense">0</span>
-      </div>
-    </section>
+        <div class="net-amount sensitive-num" id="netAmount">0</div>
+        <div class="split-grid">
+          <div class="split-box">
+            <span class="split-tag" style="color: var(--gave);"><span class="dot" style="background: var(--gave);"></span><span data-i18n="iGave">I Gave</span></span>
+            <span class="split-val sensitive-num" id="totalGave">0</span>
+          </div>
+          <div class="split-box">
+            <span class="split-tag" style="color: var(--took);"><span class="dot" style="background: var(--took);"></span><span data-i18n="tookFromMe">Took From Me</span></span>
+            <span class="split-val sensitive-num" id="totalTook">0</span>
+          </div>
+        </div>
+        <div style="margin-top: 10px; background: var(--surface-elevated); border-radius: var(--radius-lg); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;">
+          <span class="split-tag" style="color: var(--warn);"><span class="dot" style="background: var(--warn);"></span><span data-i18n="myExpense">My Expense</span></span>
+          <span class="sensitive-num" style="font-size: 16px; font-weight: 800; color: var(--warn);" id="totalExpense">0</span>
+        </div>
+      </section>
 
-    <!-- Search & Filter Card -->
-    <section class="search-card">
-      <div class="search-row">
-        <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="Search name or note..." oninput="render()" />
-      </div>
-      <div class="chip-scroll">
-        <button class="chip active" data-filter="all" onclick="setFilter('all', this)" data-i18n="all">All</button>
-        <button class="chip" data-filter="gave" onclick="setFilter('gave', this)" data-i18n="iGave">I Gave</button>
-        <button class="chip" data-filter="took" onclick="setFilter('took', this)" data-i18n="tookFromMe">Took From Me</button>
-        <button class="chip" data-filter="expense" onclick="setFilter('expense', this)" data-i18n="myExpense">My Expense</button>
-        <button class="chip" data-filter="Cash" onclick="setFilter('Cash', this)">Cash</button>
-        <button class="chip" data-filter="Online" onclick="setFilter('Online', this)">Online</button>
-      </div>
-    </section>
+      <!-- Search & Filter Card -->
+      <section class="search-card">
+        <div class="search-row">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Search name or note..." oninput="render()" />
+        </div>
+        <div class="chip-scroll">
+          <button class="chip active" data-filter="all" onclick="setFilter('all', this)" data-i18n="all">All</button>
+          <button class="chip" data-filter="gave" onclick="setFilter('gave', this)" data-i18n="iGave">I Gave</button>
+          <button class="chip" data-filter="took" onclick="setFilter('took', this)" data-i18n="tookFromMe">Took From Me</button>
+          <button class="chip" data-filter="expense" onclick="setFilter('expense', this)" data-i18n="myExpense">My Expense</button>
+          <button class="chip" data-filter="Cash" onclick="setFilter('Cash', this)">Cash</button>
+          <button class="chip" data-filter="Online" onclick="setFilter('Online', this)">Online</button>
+        </div>
+      </section>
 
-    <!-- Main View Container -->
-    <div class="section-header">
-      <div>
-        <span id="listTitle">Accounts</span>
-        <span id="listCount" style="margin-left:6px; opacity:0.8;">(0)</span>
+      <!-- Main View Container -->
+      <div class="section-header">
+        <div>
+          <span id="listTitle">Accounts</span>
+          <span id="listCount" style="margin-left:6px; opacity:0.8;">(0)</span>
+        </div>
+        <button class="sort-pill" id="sortBtn" onclick="cycleSort()">Sort: Recent</button>
       </div>
-      <button class="sort-pill" id="sortBtn" onclick="cycleSort()">Sort: Recent</button>
+      <div class="list-group" id="mainList"></div>
     </div>
-    <div class="list-group" id="mainList"></div>
+
+    <!-- ============================================================
+         SAMSUNG ONE UI 7 / 8 SETTINGS VIEW
+         ============================================================ -->
+    <div class="oneui-settings-view" id="settingsView">
+      <div class="oneui-sticky-bar" id="oneuiStickyBar">
+        <div class="oneui-sticky-left">
+          <button class="icon-btn" onclick="switchTab('people')" title="Back">←</button>
+          <span class="oneui-compact-title" data-i18n="settings">Settings</span>
+        </div>
+        <span class="oneui-pill-badge" id="oneuiEntriesPill">0 entries</span>
+      </div>
+
+      <!-- One UI Expanded Viewing Area -->
+      <div class="oneui-viewing-area">
+        <h1 class="oneui-viewing-title" data-i18n="settings">Settings</h1>
+        <p class="oneui-viewing-sub" id="oneuiHeaderSub">PayNote • Local &amp; Cloud Ledger</p>
+      </div>
+
+      <!-- One UI 7/8 Settings Search Bar -->
+      <div class="oneui-search-pill">
+        <span>🔍</span>
+        <input type="text" id="settingsSearchInput" placeholder="Search settings..." oninput="filterSettingsRows()" />
+      </div>
+
+      <!-- Focus Block 1: Cloud Sync -->
+      <div class="oneui-card" data-settings-group>
+        <div class="oneui-row" data-keywords="cloud github backup restore sync token gist" onclick="toggleCloudDrawer()">
+          <div class="oneui-row-left">
+            <div class="oneui-squircle grad-blue">☁️</div>
+            <div class="oneui-row-text">
+              <div class="oneui-row-title">GitHub Cloud Sync</div>
+              <div class="oneui-row-sub accent" id="cloudSyncCardSub">Not connected • Tap to setup</div>
+            </div>
+          </div>
+          <span class="oneui-chevron" id="cloudDrawerArrow">⌄</span>
+        </div>
+
+        <div class="oneui-cloud-actions" id="cloudQuickActionsRow">
+          <button class="primary-btn" style="margin-top:0; padding:11px 12px; font-size:13.5px;" onclick="backupToGist()">↑ Backup Now</button>
+          <button class="secondary-btn" style="padding:11px 12px; font-size:13.5px;" onclick="restoreFromGist()">↓ Restore</button>
+        </div>
+
+        <div class="oneui-cloud-drawer" id="cloudSetupDrawer">
+          <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.4;">
+            Purana data wapas lane ke liye token daal kar <b>Restore</b> dabayein, naya save karne ke liye <b>Backup</b>.
+          </div>
+          <div style="display:flex; gap:6px; margin-bottom: 8px;">
+            <input type="password" class="app-input" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx" style="margin:0; padding:11px 13px; font-size:14px;" />
+            <button class="icon-btn" style="flex-shrink:0;" onclick="toggleTokenVis()" title="Show/Hide Token">👁️</button>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px;">
+            <button class="secondary-btn" style="padding:10px; font-size:13px;" onclick="saveGhToken()">Save Token</button>
+            <button class="secondary-btn" style="padding:10px; font-size:13px;" onclick="listAllGists()">📋 Choose Gist File</button>
+          </div>
+          <div id="gistPickerBox"></div>
+          <div class="status-box" id="cloudDebugBox">Ready — enter token and tap Restore or Backup.</div>
+        </div>
+      </div>
+
+      <!-- Focus Block 2: Security & Privacy -->
+      <div class="oneui-card" data-settings-group>
+        <div class="oneui-row" data-keywords="pin lock password security code" onclick="togglePinSetting()">
+          <div class="oneui-row-left">
+            <div class="oneui-squircle grad-green">🔒</div>
+            <div class="oneui-row-text">
+              <div class="oneui-row-title">4-Digit PIN Lock</div>
+              <div class="oneui-row-sub" id="pinStatusSub">Off • Protect app on open</div>
+            </div>
+          </div>
+          <div class="oneui-switch-wrap">
+            <span class="oneui-divider-v"></span>
+            <button class="app-switch" id="pinToggle" onclick="event.stopPropagation(); togglePinSetting()"></button>
+          </div>
+        </div>
+
+        <div class="oneui-row" data-keywords="fingerprint face biometric passkey unlock" onclick="togglePasskeySetting()">
+          <div class="oneui-row-left">
+            <div class="oneui-squircle grad-indigo">👆</div>
+            <div class="oneui-row-text">
+              <div class="oneui-row-title">Fingerprint / Face Unlock</div>
+              <div class="oneui-row-sub" id="passkeyStatusSub">Off • Biometric passkey unlock</div>
+            </div>
+          </div>
+          <div class="oneui-switch-wrap">
+            <span class="oneui-divider-v"></span>
+            <button class="app-switch" id="passkeyToggle" onclick="event.stopPropagation(); togglePasskeySetting()"></button>
+          </div>
+        </div>
+
+        <div class="oneui-row" data-keywords="auto lock idle timeout background" onclick="toggleAutoLockSetting()">
+          <div class="oneui-row-left">
+            <div class="oneui-squircle grad-amber">⏱️</div>
+            <div class="oneui-row-text">
+              <div class="oneui-row-title">Auto-Lock</div>
+              <div class="oneui-row-sub">Lock after 1 min idle or app switch</div>
+            </div>
+          </div>
+          <div class="oneui-switch-wrap">
+            <span class="oneui-divider-v"></span>
+            <button class="app-switch" id="autoLockToggle" onclick="event.stopPropagation(); toggleAutoLockSetting()"></button>
+          </div>
+        </div>
+
+        <div class="oneui-row" data-keywords="hide blur privacy amounts balance" onclick="toggleBlur()">
+          <div class="oneui-row-left">
+            <div class="oneui-squircle grad-rose">🙈</div>
+            <div class="oneui-row-text">
+              <div class="oneui-row-title">Hide Balances</div>
+              <div class="oneui-row-sub">Blur sensitive amounts on screen</div>
+            </div>
+          </div>
+          <div class="oneui-switch-wrap">
+            <span class="oneui-divider-v"></span>
+            <button class="app-switch" id="blurToggle" onclick="event.stopPropagation(); toggleBlur()"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Focus Block 3: Display & Language -->
+      <div class="oneui-card" data-settings-group>
+        <div class="oneui-row" data-keywords="dark mode light theme amoled display" onclick="toggleTheme()">
+          <div class="oneui-row-left">
+            <div class="oneui-squircle grad-purple">🌙</div>
+            <div class="oneui-row-text">
+              <div class="oneui-row-title">Dark Mode (AMOLED)</div>
+              <div class="oneui-row-sub" id="themeStatusSub">Pure black battery-saving theme</div>
+            </div>
+          </div>
+          <div class="oneui-switch-wrap">
+            <span class="oneui-divider-v"></span>
+            <button class="app-switch on" id="darkToggle" onclick="event.stopPropagation(); toggleTheme()"></button>
+          </div>
+        </div>
+
+        <div class="oneui-row" data-keywords="language hindi english bhasha" onclick="toggleLang()">
+          <div class="oneui-row-left">
+            <div class="oneui-squircle grad-teal">🌐</div>
+            <div class="oneui-row-text">
+              <div class="oneui-row-title">App Language / भाषा</div>
+              <div class="oneui-row-sub">English &amp; हिंदी</div>
+            </div>
+          </div>
+          <span class="oneui-pill-badge" id="langChip">English</span>
+        </div>
+      </div>
+
+      <!-- Focus Block 4: Data & Recovery -->
+      <div class="oneui-card" data-settings-group>
+        <div class="oneui-row" data-keywords="export json download backup file" onclick="exportJson()">
+          <div class="oneui-row-left">
+            <div class="oneui-squircle grad-green">⬇️</div>
+            <div class="oneui-row-text">
+              <div class="oneui-row-title">Export Backup File (JSON)</div>
+              <div class="oneui-row-sub">Save all entries to device storage</div>
+            </div>
+          </div>
+          <span class="oneui-chevron">›</span>
+        </div>
+
+        <div class="oneui-row" data-keywords="import json upload restore file" onclick="document.getElementById('importFile').click()">
+          <div class="oneui-row-left">
+            <div class="oneui-squircle grad-blue">⬆️</div>
+            <div class="oneui-row-text">
+              <div class="oneui-row-title">Import Backup File (JSON)</div>
+              <div class="oneui-row-sub">Restore entries from a saved file</div>
+            </div>
+          </div>
+          <span class="oneui-chevron">›</span>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJson(event)" />
+        </div>
+
+        <div class="oneui-row" data-keywords="undo snapshot previous revert" onclick="restoreLocalSnapshot()">
+          <div class="oneui-row-left">
+            <div class="oneui-squircle grad-amber">🕒</div>
+            <div class="oneui-row-text">
+              <div class="oneui-row-title">Undo / Previous Snapshot</div>
+              <div class="oneui-row-sub">Revert to state before last change</div>
+            </div>
+          </div>
+          <span class="oneui-chevron">›</span>
+        </div>
+
+        <div class="oneui-row" data-keywords="scan recover old data storage" onclick="scanOldLocalData(true)">
+          <div class="oneui-row-left">
+            <div class="oneui-squircle grad-rose">🔎</div>
+            <div class="oneui-row-text">
+              <div class="oneui-row-title">Scan &amp; Recover Old Data</div>
+              <div class="oneui-row-sub">Search browser storage for older entries</div>
+            </div>
+          </div>
+          <span class="oneui-chevron">›</span>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Floating Bottom Dock -->
@@ -1216,14 +1574,35 @@
         <span>🧮</span>
         <span data-i18n="calc">Calc</span>
       </button>
-      <button class="dock-tab" onclick="openSettingsSheet()">
+      <button class="dock-tab" id="tabSettings" onclick="switchTab('settings')">
         <span>⚙️</span>
         <span data-i18n="settings">Settings</span>
       </button>
     </nav>
   </div>
 
-  <!-- Person Detail Bottom Sheet (Add + PDF + Settle + Running Balance) -->
+  <!-- One UI Native PIN Setup Bottom Sheet (Replaces ugly browser prompt) -->
+  <div class="sheet-backdrop" id="pinSetupSheet" onclick="closeOnBackdrop(event, 'pinSetupSheet')">
+    <div class="bottom-sheet" style="text-align:center;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Set 4-Digit PIN</h3>
+        <button class="icon-btn" onclick="closeSheet('pinSetupSheet')">✕</button>
+      </div>
+      <div style="font-size:13px; color:var(--text-secondary);">Create a 4-digit PIN to lock PayNote</div>
+      <div class="pin-dots" id="setupPinDots" style="justify-content:center; margin:16px 0 18px;">
+        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+      </div>
+      <div class="pin-pad" id="setupPinPad" style="margin-bottom:16px;"></div>
+      <div class="field-group" style="text-align:left;">
+        <label class="field-label">Recovery Word (if you forget PIN)</label>
+        <input type="text" class="app-input" id="setupRecoveryInput" placeholder="e.g. myshop or city name" />
+      </div>
+      <button class="primary-btn" onclick="confirmPinSetup()">Save PIN Lock</button>
+    </div>
+  </div>
+
+  <!-- Person Detail Bottom Sheet -->
   <div class="sheet-backdrop" id="personSheet" onclick="closeOnBackdrop(event, 'personSheet')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
@@ -1355,87 +1734,6 @@
     </div>
   </div>
 
-  <!-- Settings & Cloud Backup Bottom Sheet -->
-  <div class="sheet-backdrop" id="settingsSheet" onclick="closeOnBackdrop(event, 'settingsSheet')">
-    <div class="bottom-sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h3 class="sheet-title" data-i18n="settings">Settings</h3>
-        <button class="icon-btn" onclick="closeSheet('settingsSheet')">✕</button>
-      </div>
-
-      <!-- Cloud Backup Card -->
-      <div class="summary-card" style="padding: 16px;">
-        <div style="font-weight: 800; font-size: 15px; margin-bottom: 4px;">☁️ GitHub Cloud Backup</div>
-        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px;">
-          Purana data wapas lane ke liye pehle <b>Restore</b> dabayein, naya save karne ke liye <b>Backup</b>.
-        </div>
-        <div style="display:flex; gap:6px; margin-bottom: 8px;">
-          <input type="password" class="app-input" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx" style="margin:0;" />
-          <button class="icon-btn" style="flex-shrink:0;" onclick="toggleTokenVis()" id="tokenVisBtn" title="Show/Hide Token">👁️</button>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
-          <button class="secondary-btn" onclick="saveGhToken()">Save</button>
-          <button class="primary-btn" style="margin-top:0; padding:12px; font-size:13px;" onclick="backupToGist()">Backup</button>
-          <button class="secondary-btn" onclick="restoreFromGist()">Restore</button>
-        </div>
-        <button class="secondary-btn" style="margin-top:8px;" onclick="listAllGists()">📋 Choose From My GitHub Gists</button>
-        <div id="gistPickerBox"></div>
-        <div class="status-box" id="cloudDebugBox">Ready — enter token and tap Restore or Backup.</div>
-      </div>
-
-      <!-- Security & Preferences -->
-      <div class="summary-card" style="padding: 6px 16px;">
-        <div class="setting-row">
-          <div>
-            <div style="font-weight: 700; font-size: 14px;">4-Digit PIN Lock</div>
-            <div style="font-size: 12px; color: var(--text-secondary);">Protect app on open</div>
-          </div>
-          <button class="app-switch" id="pinToggle" onclick="togglePinSetting()"></button>
-        </div>
-        <div class="setting-row">
-          <div>
-            <div style="font-weight: 700; font-size: 14px;">Fingerprint / Face (Passkey)</div>
-            <div style="font-size: 12px; color: var(--text-secondary);">Biometric unlock with PIN backup</div>
-          </div>
-          <button class="app-switch" id="passkeyToggle" onclick="togglePasskeySetting()"></button>
-        </div>
-        <div class="setting-row">
-          <div>
-            <div style="font-weight: 700; font-size: 14px;">Auto-Lock (1 Min / Background)</div>
-            <div style="font-size: 12px; color: var(--text-secondary);">Lock automatically when idle or away</div>
-          </div>
-          <button class="app-switch" id="autoLockToggle" onclick="toggleAutoLockSetting()"></button>
-        </div>
-        <div class="setting-row">
-          <div>
-            <div style="font-weight: 700; font-size: 14px;">Dark Mode (AMOLED)</div>
-            <div style="font-size: 12px; color: var(--text-secondary);">Pure AMOLED black</div>
-          </div>
-          <button class="app-switch on" id="darkToggle" onclick="toggleTheme()"></button>
-        </div>
-        <div class="setting-row">
-          <div>
-            <div style="font-weight: 700; font-size: 14px;">Language / भाषा</div>
-            <div style="font-size: 12px; color: var(--text-secondary);">English / हिंदी</div>
-          </div>
-          <button class="chip active" onclick="toggleLang()" id="langChip">English</button>
-        </div>
-      </div>
-
-      <!-- JSON & Recovery -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
-        <button class="secondary-btn" onclick="exportJson()">⬇️ Export JSON</button>
-        <button class="secondary-btn" onclick="document.getElementById('importFile').click()">⬆️ Import JSON</button>
-        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJson(event)" />
-      </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-        <button class="secondary-btn" onclick="restoreLocalSnapshot()">🕒 Previous Snapshot</button>
-        <button class="secondary-btn" onclick="scanOldLocalData(true)">🔎 Recover Old Data</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const STORAGE_KEY = 'paynote_entries_v1';
     const SNAPSHOT_KEY = 'paynote_snapshots_v1';
@@ -1459,12 +1757,14 @@
     let currentTab = 'people';
     let currentFilter = 'all';
     let currentPeriod = 'all';
-    let sortMode = 'recent'; // recent | highest | az
+    let sortMode = 'recent';
     let editingId = null;
     let activePersonName = '';
     let entryType = 'gave';
     let calcBuffer = '';
     let pinInputBuffer = '';
+    let setupPinBuffer = '';
+    let pendingPasskeyAfterPin = false;
 
     const I18N = {
       en: {
@@ -1764,15 +2064,47 @@
     function applyPrefsUI() {
       document.body.classList.toggle('light', prefs.theme === 'light');
       document.body.classList.toggle('blurred', !!prefs.blurred);
-      document.getElementById('metaThemeColor').setAttribute('content', prefs.theme === 'light' ? '#F2F2F7' : '#000000');
+      document.getElementById('metaThemeColor').setAttribute('content', prefs.theme === 'light' ? '#F3F4F6' : '#000000');
       document.getElementById('themeBtn').textContent = prefs.theme === 'light' ? '🌙' : '☀️';
       document.getElementById('darkToggle').classList.toggle('on', prefs.theme !== 'light');
       document.getElementById('blurBtn').textContent = prefs.blurred ? '🙈' : '👁️';
+      const blurToggle = document.getElementById('blurToggle');
+      if (blurToggle) blurToggle.classList.toggle('on', !!prefs.blurred);
+
       document.getElementById('pinToggle').classList.toggle('on', !!prefs.pin);
       document.getElementById('passkeyToggle').classList.toggle('on', !!prefs.passkeyId);
       document.getElementById('autoLockToggle').classList.toggle('on', !!prefs.autoLock);
       document.getElementById('langChip').textContent = prefs.lang === 'hi' ? 'हिंदी' : 'English';
       document.getElementById('ghTokenInput').value = prefs.ghToken || '';
+
+      const entriesPill = document.getElementById('oneuiEntriesPill');
+      if (entriesPill) entriesPill.textContent = `${entries.length} entries`;
+
+      const pinSub = document.getElementById('pinStatusSub');
+      if (pinSub) pinSub.textContent = prefs.pin ? 'Active • 4-digit PIN enabled' : 'Off • Protect app on open';
+
+      const passSub = document.getElementById('passkeyStatusSub');
+      if (passSub) passSub.textContent = prefs.passkeyId ? 'Active • Biometric unlock ready' : 'Off • Fingerprint or Face unlock';
+
+      const themeSub = document.getElementById('themeStatusSub');
+      if (themeSub) themeSub.textContent = prefs.theme === 'light' ? 'Light mode active' : 'Pure black AMOLED theme';
+
+      const cloudSub = document.getElementById('cloudSyncCardSub');
+      if (cloudSub) {
+        if (!prefs.ghToken) {
+          cloudSub.className = 'oneui-row-sub accent';
+          cloudSub.textContent = 'Not connected • Tap to setup token';
+        } else if (prefs.unsynced) {
+          cloudSub.className = 'oneui-row-sub warn';
+          cloudSub.textContent = 'Unsynced changes • Tap Backup Now';
+        } else if (prefs.lastCloudSync) {
+          cloudSub.className = 'oneui-row-sub ok';
+          cloudSub.textContent = 'Connected ✓ • Last sync: ' + prefs.lastCloudSync;
+        } else {
+          cloudSub.className = 'oneui-row-sub ok';
+          cloudSub.textContent = 'Token saved ✓ • Ready to sync';
+        }
+      }
 
       const syncDot = document.getElementById('syncDot');
       if (syncDot) syncDot.classList.toggle('visible', !!(prefs.unsynced && prefs.ghToken));
@@ -1793,9 +2125,41 @@
       });
     }
 
+    function filterSettingsRows() {
+      const q = (document.getElementById('settingsSearchInput').value || '').trim().toLowerCase();
+      document.querySelectorAll('#settingsView [data-settings-group]').forEach(group => {
+        let visibleCount = 0;
+        group.querySelectorAll('.oneui-row').forEach(row => {
+          const text = (row.textContent + ' ' + (row.getAttribute('data-keywords') || '')).toLowerCase();
+          const match = !q || text.includes(q);
+          row.classList.toggle('hidden-row', !match);
+          if (match) visibleCount++;
+        });
+        const actions = group.querySelector('#cloudQuickActionsRow');
+        if (actions) actions.style.display = visibleCount ? 'grid' : 'none';
+        group.classList.toggle('hidden-group', visibleCount === 0);
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('oneuiStickyBar');
+      if (bar && currentTab === 'settings') {
+        bar.classList.toggle('scrolled', window.scrollY > 56);
+      }
+    }, { passive: true });
+
+    function toggleCloudDrawer() {
+      const drawer = document.getElementById('cloudSetupDrawer');
+      const arrow = document.getElementById('cloudDrawerArrow');
+      const isOpen = drawer.classList.toggle('open');
+      if (arrow) arrow.textContent = isOpen ? '⌃' : '⌄';
+    }
+
     function quickCloudSync() {
       if (!prefs.ghToken) {
-        openSettingsSheet();
+        switchTab('settings');
+        const drawer = document.getElementById('cloudSetupDrawer');
+        if (drawer && !drawer.classList.contains('open')) toggleCloudDrawer();
         showToast('Enter GitHub token to enable Cloud Sync');
         return;
       }
@@ -1806,7 +2170,6 @@
       backupToGist();
     }
 
-    // Optional background auto-sync 2.5s after a new entry when online & token is set
     let __autoSyncTimer = null;
     function scheduleAutoCloudSync() {
       if (!prefs.ghToken || navigator.onLine === false) return;
@@ -1867,9 +2230,23 @@
 
     function switchTab(tab) {
       currentTab = tab;
+      const isSettings = tab === 'settings';
+      document.getElementById('ledgerHomeView').style.display = isSettings ? 'none' : 'block';
+      document.getElementById('settingsView').classList.toggle('active', isSettings);
+
       document.getElementById('tabPeople').classList.toggle('active', tab === 'people');
       document.getElementById('tabHistory').classList.toggle('active', tab === 'history');
-      render();
+      document.getElementById('tabSettings').classList.toggle('active', tab === 'settings');
+
+      if (isSettings) {
+        document.getElementById('ghTokenInput').value = prefs.ghToken || '';
+        document.getElementById('settingsSearchInput').value = '';
+        filterSettingsRows();
+        applyPrefsUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        render();
+      }
     }
 
     function matchesPeriod(e) {
@@ -1881,7 +2258,6 @@
       return true;
     }
 
-    // Event Delegation for Accounts & History
     document.getElementById('mainList').addEventListener('click', function (ev) {
       const row = ev.target.closest('.list-item');
       if (!row) return;
@@ -1986,7 +2362,7 @@
           return;
         }
 
-        listEl.innerHTML = people.map((p, idx) => {
+        listEl.innerHTML = people.map(p => {
           const bal = p.gave - p.took;
           const color = bal > 0 ? 'var(--gave)' : bal < 0 ? 'var(--took)' : 'var(--text-secondary)';
           const tag = bal > 0 ? (prefs.lang === 'hi' ? 'लेना है' : 'To Get') : bal < 0 ? (prefs.lang === 'hi' ? 'देना है' : 'To Give') : 'Settled';
@@ -2006,7 +2382,7 @@
             </div>
           `;
         }).join('');
-      } else {
+      } else if (currentTab === 'history') {
         const sorted = [...filtered].sort((a, b) => {
           if (sortMode === 'highest') return (Number(b.amount) || 0) - (Number(a.amount) || 0);
           if (sortMode === 'az') return (a.person || '').localeCompare(b.person || '');
@@ -2106,7 +2482,6 @@
       openSheet('personSheet');
     }
 
-    // Share Individual Person's Summary via Web Share API / WhatsApp / Clipboard
     async function sharePersonSummary() {
       if (!activePersonName) return;
       const { withBal, gave, took, bal } = getPersonChronologicalData(activePersonName);
@@ -2151,7 +2526,6 @@
       }
     }
 
-    // Export / Save Individual Person's History as Clean PDF
     function printPersonHistoryPdf() {
       if (!activePersonName) return;
       const { withBal, gave, took, bal } = getPersonChronologicalData(activePersonName);
@@ -2388,7 +2762,7 @@
       showToast('Deleted');
     }
 
-    // Calculator (Live Preview, Smart Brackets, +/-, Calculation History)
+    // Calculator
     let calcJustEvaluated = false;
     let calcHistory = [];
 
@@ -2400,14 +2774,11 @@
     function evalCalcSafe(expr) {
       if (!expr) return null;
       let s = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
-      // Auto-close open parentheses for live preview
       const openCount = (s.match(/\(/g) || []).length;
       const closeCount = (s.match(/\)/g) || []).length;
       if (openCount > closeCount) s += ')'.repeat(openCount - closeCount);
-      // Strip trailing operators for live preview
       s = s.replace(/[+\-*/.(]+$/, '');
       if (!s || !/^[0-9+\-*/.%() ]+$/.test(s)) return null;
-      // Implicit multiplication e.g. 2(3) or (2)(3) or 50%(2)
       s = s.replace(/(\d|\))\(/g, '$1*(').replace(/\)(\d)/g, ')*$1');
       s = s.replace(/%/g, '/100');
       const res = Function('"use strict";return (' + s + ')')();
@@ -2494,9 +2865,7 @@
         return;
       }
       if (k === '⌫') {
-        if (calcJustEvaluated) {
-          calcJustEvaluated = false;
-        }
+        if (calcJustEvaluated) calcJustEvaluated = false;
         calcBuffer = calcBuffer.slice(0, -1);
         renderCalcDisplay();
         return;
@@ -2553,7 +2922,6 @@
         if (!isOp) calcBuffer = '';
       }
 
-      // Prevent double operators
       if (isOp && /[+\-*/]$/.test(calcBuffer)) {
         calcBuffer = calcBuffer.slice(0, -1) + k;
       } else {
@@ -2619,9 +2987,18 @@
       return fileObj.content || '';
     }
 
+    function ensureCloudDrawerOpen() {
+      const drawer = document.getElementById('cloudSetupDrawer');
+      if (drawer && !drawer.classList.contains('open')) toggleCloudDrawer();
+    }
+
     async function backupToGist() {
       const token = getToken();
-      if (!token) return showToast('Pehle GitHub token daalein');
+      if (!token) {
+        switchTab('settings');
+        ensureCloudDrawerOpen();
+        return showToast('Pehle GitHub token daalein');
+      }
 
       if (!entries.length) {
         const ok = confirm('Abhi app mein 0 entries hain. Purana data wapas lane ke liye pehle Restore dabayein.\n\nKya aap phir bhi khali backup upload karna chahte hain?');
@@ -2676,6 +3053,7 @@
         setCloudStatus(`✓ Backup saved to "${targetFileName}" (${entries.length} entries).`);
         showToast('Cloud Backup Done ✓');
       } catch (err) {
+        ensureCloudDrawerOpen();
         setCloudStatus('Error: ' + (err.message || 'Backup failed'));
         showToast(err.message || 'Backup failed');
       }
@@ -2683,7 +3061,11 @@
 
     async function restoreFromGist(specificGistId = '') {
       const token = getToken();
-      if (!token) return showToast('Pehle GitHub token daalein');
+      if (!token) {
+        switchTab('settings');
+        ensureCloudDrawerOpen();
+        return showToast('Pehle GitHub token daalein');
+      }
       prefs.ghToken = token;
       showToast('Restoring...');
       setCloudStatus('Searching GitHub Gists...');
@@ -2700,7 +3082,8 @@
           const gists = await listRes.json();
           const found = findBestPaynoteGist(gists);
           if (!found) {
-            setCloudStatus(`Checked ${gists.length} gists, par PayNote backup auto-match nahi hua. Neeche "Choose From My GitHub Gists" par tap karke apna purana backup chunein.`);
+            ensureCloudDrawerOpen();
+            setCloudStatus(`Checked ${gists.length} gists, par PayNote backup auto-match nahi hua. Neeche "Choose Gist File" par tap karke apna purana backup chunein.`);
             showToast('Backup file choose karein');
             return;
           }
@@ -2722,6 +3105,7 @@
         const restored = extractEntriesFromAnyPayload(parsed);
 
         if (!restored.length) {
+          ensureCloudDrawerOpen();
           setCloudStatus(`File "${fileObj.filename}" mili, par usmein 0 valid entries nikli.`);
           return showToast('Backup file mein 0 entries mili');
         }
@@ -2736,6 +3120,7 @@
         setCloudStatus(`✓ Restored ${entries.length} entries from "${fileObj.filename}".`);
         showToast(`Restored ${entries.length} entries ✓`);
       } catch (err) {
+        ensureCloudDrawerOpen();
         setCloudStatus('Error: ' + (err.message || 'Restore failed'));
         showToast(err.message || 'Restore failed');
       }
@@ -2828,6 +3213,40 @@
       return bytes.buffer;
     }
 
+    /* Native One UI PIN Setup Sheet */
+    function openPinSetupSheet(chainPasskey = false) {
+      setupPinBuffer = '';
+      pendingPasskeyAfterPin = chainPasskey;
+      document.getElementById('setupRecoveryInput').value = '';
+      document.querySelectorAll('#setupPinDots .pin-dot').forEach(d => d.classList.remove('filled'));
+      const keys = ['1','2','3','4','5','6','7','8','9','C','0','⌫'];
+      document.getElementById('setupPinPad').innerHTML = keys.map(k => `<button type="button" class="pin-key" onclick="pressSetupPin('${k}')">${k}</button>`).join('');
+      openSheet('pinSetupSheet');
+    }
+
+    function pressSetupPin(k) {
+      if (k === 'C') setupPinBuffer = '';
+      else if (k === '⌫') setupPinBuffer = setupPinBuffer.slice(0, -1);
+      else if (setupPinBuffer.length < 4) setupPinBuffer += k;
+
+      document.querySelectorAll('#setupPinDots .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < setupPinBuffer.length));
+    }
+
+    async function confirmPinSetup() {
+      if (!/^\d{4}$/.test(setupPinBuffer)) return showToast('Tap 4 digits on keypad');
+      const rec = (document.getElementById('setupRecoveryInput').value || 'paynote').trim().toLowerCase();
+      prefs.pin = setupPinBuffer;
+      prefs.recovery = rec || 'paynote';
+      savePrefs();
+      closeSheet('pinSetupSheet');
+      showToast('PIN enabled ✓');
+
+      if (pendingPasskeyAfterPin) {
+        pendingPasskeyAfterPin = false;
+        await registerPasskeyNow();
+      }
+    }
+
     function togglePinSetting() {
       if (prefs.pin) {
         prefs.pin = '';
@@ -2836,37 +3255,11 @@
         savePrefs();
         showToast('PIN & Passkey disabled');
       } else {
-        const newPin = prompt('Set a 4-digit PIN:');
-        if (!newPin || !/^\d{4}$/.test(newPin)) return showToast('Enter exact 4 digits');
-        const rec = prompt('Enter a recovery word (for forgot PIN):') || 'paynote';
-        prefs.pin = newPin;
-        prefs.recovery = rec.trim().toLowerCase();
-        savePrefs();
-        showToast('PIN enabled ✓');
+        openPinSetupSheet(false);
       }
     }
 
-    async function togglePasskeySetting() {
-      if (prefs.passkeyId) {
-        prefs.passkeyId = '';
-        savePrefs();
-        showToast('Fingerprint / Face disabled');
-        return;
-      }
-
-      if (!window.PublicKeyCredential || !navigator.credentials) {
-        return showToast('Passkey is not supported on this browser');
-      }
-
-      if (!prefs.pin) {
-        const newPin = prompt('First set a 4-digit backup PIN:');
-        if (!newPin || !/^\d{4}$/.test(newPin)) return showToast('Enter exact 4 digits');
-        const rec = prompt('Enter a recovery word (for forgot PIN):') || 'paynote';
-        prefs.pin = newPin;
-        prefs.recovery = rec.trim().toLowerCase();
-        savePrefs();
-      }
-
+    async function registerPasskeyNow() {
       try {
         const challenge = new Uint8Array(32);
         crypto.getRandomValues(challenge);
@@ -2903,6 +3296,26 @@
       } catch (err) {
         showToast('Passkey setup cancelled or unavailable');
       }
+    }
+
+    async function togglePasskeySetting() {
+      if (prefs.passkeyId) {
+        prefs.passkeyId = '';
+        savePrefs();
+        showToast('Fingerprint / Face disabled');
+        return;
+      }
+
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        return showToast('Passkey is not supported on this browser');
+      }
+
+      if (!prefs.pin) {
+        openPinSetupSheet(true);
+        return;
+      }
+
+      await registerPasskeyNow();
     }
 
     async function unlockWithPasskey() {
@@ -3001,7 +3414,6 @@
       el.classList.remove('open');
     }
 
-    // Smooth swipe-down to dismiss bottom sheets
     document.querySelectorAll('.bottom-sheet').forEach(sheet => {
       let startY = 0;
       let deltaY = 0;
@@ -3034,11 +3446,8 @@
         deltaY = 0;
       }, { passive: true });
     });
+
     function closeOnBackdrop(e, id) { if (e.target.id === id) closeSheet(id); }
-    function openSettingsSheet() {
-      document.getElementById('ghTokenInput').value = prefs.ghToken || '';
-      openSheet('settingsSheet');
-    }
     function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     function escapeAttr(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
 
@@ -3087,5 +3496,4 @@
     render();
   </script>
 </body>
-
-  </html>
+</html>
