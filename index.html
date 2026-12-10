@@ -13,53 +13,57 @@
   <style>
     :root {
       --bg: #000000;
-      --surface: #17171B;
-      --surface-elevated: #222228;
-      --surface-press: #2D2D35;
-      --switch-off: #3A3A44;
-      --border: rgba(255, 255, 255, 0.08);
-      --glass: rgba(24, 24, 29, 0.86);
-      --text: #FAFAFC;
-      --text-secondary: #9E9EA9;
-      --text-muted: #6E6E79;
-      --accent: #3E91FF;
-      --accent-soft: rgba(62, 145, 255, 0.16);
+      --surface: #1C1C1E;
+      --surface-elevated: #2C2C2E;
+      --surface-press: #3A3A3C;
+      --switch-off: #39393D;
+      --switch-on: #30D158;
+      --border: rgba(255, 255, 255, 0.11);
+      --glass: rgba(28, 28, 30, 0.76);
+      --glass-strong: rgba(36, 36, 38, 0.86);
+      --text: #FFFFFF;
+      --text-secondary: rgba(235, 235, 245, 0.62);
+      --text-muted: rgba(235, 235, 245, 0.36);
+      --accent: #0A84FF;
+      --accent-soft: rgba(10, 132, 255, 0.18);
       --accent-text: #FFFFFF;
-      --gave: #34D399;
-      --gave-soft: rgba(52, 211, 153, 0.15);
-      --took: #FB7185;
-      --took-soft: rgba(251, 113, 133, 0.15);
-      --warn: #FBBF24;
-      --radius-xl: 26px;
-      --radius-lg: 20px;
-      --radius-md: 16px;
+      --gave: #30D158;
+      --gave-soft: rgba(48, 209, 88, 0.16);
+      --took: #FF453A;
+      --took-soft: rgba(255, 69, 58, 0.16);
+      --warn: #FF9F0A;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
       --radius-pill: 999px;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     }
 
     body.light {
-      --bg: #F2F3F7;
+      --bg: #F2F2F7;
       --surface: #FFFFFF;
-      --surface-elevated: #F1F3F6;
-      --surface-press: #E4E7EC;
-      --switch-off: #CFD4DC;
-      --border: rgba(0, 0, 0, 0.06);
-      --glass: rgba(255, 255, 255, 0.9);
-      --text: #111115;
-      --text-secondary: #5C5E68;
-      --text-muted: #8C8F9A;
-      --accent: #0381FE;
-      --accent-soft: rgba(3, 129, 254, 0.12);
+      --surface-elevated: #E5E5EA;
+      --surface-press: #D1D1D6;
+      --switch-off: #E9E9EA;
+      --switch-on: #34C759;
+      --border: rgba(60, 60, 67, 0.14);
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.9);
+      --text: #000000;
+      --text-secondary: rgba(60, 60, 67, 0.64);
+      --text-muted: rgba(60, 60, 67, 0.36);
+      --accent: #007AFF;
+      --accent-soft: rgba(0, 122, 255, 0.12);
       --accent-text: #FFFFFF;
-      --gave: #059669;
-      --gave-soft: rgba(5, 150, 105, 0.12);
-      --took: #E11D48;
-      --took-soft: rgba(225, 29, 72, 0.12);
-      --warn: #D97706;
-      --shadow: 0 10px 30px rgba(17, 17, 20, 0.08);
+      --gave: #28CD41;
+      --gave-soft: rgba(40, 205, 65, 0.14);
+      --took: #FF3B30;
+      --took-soft: rgba(255, 59, 48, 0.13);
+      --warn: #FF9500;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
     }
 
     * {
@@ -83,7 +87,8 @@
       overflow-x: hidden;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
-      transition: background 0.18s ease, color 0.18s ease;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     @keyframes fadeSlideUp {
@@ -106,17 +111,17 @@
     }
 
     .app-shell {
-      max-width: 520px;
+      max-width: 500px;
       margin: 0 auto;
-      padding: 0 16px 136px;
+      padding: 0 16px 132px;
     }
 
-    /* Viewing Area Header */
+    /* iOS Navigation & Large Title Header */
     .hero-header {
-      padding: 20px 4px 12px;
+      padding: calc(14px + env(safe-area-inset-top)) 2px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .top-bar {
@@ -124,6 +129,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      margin-bottom: 2px;
     }
 
     .brand-pill {
@@ -131,18 +137,20 @@
       align-items: center;
       gap: 8px;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 0.5px solid var(--border);
       padding: 5px 13px 5px 6px;
       border-radius: var(--radius-pill);
     }
 
     .brand-logo {
-      width: 26px;
-      height: 26px;
-      border-radius: 9px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
       display: block;
       object-fit: cover;
     }
@@ -154,11 +162,13 @@
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: 0.5px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
       color: var(--text);
       display: inline-flex;
       align-items: center;
@@ -170,14 +180,14 @@
     }
 
     .icon-btn:active {
-      transform: scale(0.92);
+      transform: scale(0.91);
       background: var(--surface-press);
     }
 
     .sync-dot {
       position: absolute;
-      top: 6px;
-      right: 6px;
+      top: 5px;
+      right: 5px;
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -190,24 +200,27 @@
     }
 
     .hero-title {
-      font-size: 31px;
-      font-weight: 800;
-      letter-spacing: -0.7px;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
       margin: 2px 0 0;
-      line-height: 1.15;
+      line-height: 1.12;
     }
 
+    /* iOS Dynamic Island / Liquid Glass Status Pill */
     .now-bar-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       align-self: flex-start;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 0.5px solid var(--border);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
       transition: transform 0.14s var(--ease-spring);
@@ -217,43 +230,53 @@
       transform: scale(0.96);
     }
 
-    /* Summary Card */
+    /* iOS Summary Card */
     .summary-card {
       background: var(--surface);
       border-radius: var(--radius-xl);
-      padding: 18px 20px;
-      border: 1px solid var(--border);
+      padding: 16px 18px;
+      border: 0.5px solid var(--border);
       margin-bottom: 14px;
       animation: fadeSlideUp 0.34s var(--ease-spring) both;
     }
 
+    /* iOS Segmented Control for Period */
     .period-tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-elevated);
+      padding: 2.5px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      gap: 2px;
     }
 
     .period-btn {
       border: none;
-      background: var(--surface-elevated);
-      color: var(--text-secondary);
-      border-radius: var(--radius-pill);
-      padding: 6px 13px;
-      font-size: 12px;
-      font-weight: 700;
+      background: transparent;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
+      transition: background 0.18s ease, box-shadow 0.18s ease;
     }
 
     .period-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    body:not(.light) .period-btn.active {
+      background: #3A3A3C;
     }
 
     .net-label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.5px;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
@@ -261,10 +284,10 @@
     }
 
     .net-amount {
-      font-size: 35px;
-      font-weight: 800;
-      letter-spacing: -0.9px;
-      margin: 6px 0 14px;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin: 4px 0 14px;
       transition: filter 0.2s ease;
     }
 
@@ -281,38 +304,35 @@
     .split-box {
       background: var(--surface-elevated);
       border-radius: var(--radius-lg);
-      padding: 12px 14px;
+      padding: 11px 13px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .split-tag {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
     }
 
     .split-val {
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
-    /* Search & Filter Card */
+    /* iOS Search & Filter Card */
     .search-card {
-      background: var(--surface);
-      border-radius: var(--radius-xl);
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
+      background: transparent;
+      margin-bottom: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -322,24 +342,24 @@
     .search-row {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       background: var(--surface-elevated);
-      border-radius: var(--radius-pill);
-      padding: 10px 15px;
+      border-radius: 12px;
+      padding: 9px 12px;
     }
 
     .search-row input {
       border: none;
       background: transparent;
       color: var(--text);
-      font-size: 15px;
+      font-size: 16px;
       width: 100%;
       outline: none;
     }
 
     .chip-scroll {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
       scrollbar-width: none;
       padding-bottom: 2px;
@@ -352,23 +372,25 @@
     .chip {
       border: none;
       border-radius: var(--radius-pill);
-      padding: 7px 14px;
+      padding: 6px 13px;
       font-size: 13px;
-      font-weight: 700;
-      background: var(--surface-elevated);
+      font-weight: 600;
+      background: var(--surface);
       color: var(--text-secondary);
+      border: 0.5px solid var(--border);
       white-space: nowrap;
       cursor: pointer;
-      transition: background 0.2s var(--ease-spring), color 0.2s var(--ease-spring), transform 0.12s var(--ease-spring);
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
     }
 
     .chip:active, .period-btn:active, .sort-pill:active, .preset-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.94);
     }
 
     .chip.active {
       background: var(--accent);
       color: var(--accent-text);
+      border-color: transparent;
     }
 
     /* Section Header */
@@ -376,72 +398,71 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 10px 10px;
+      padding: 6px 6px 8px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-secondary);
-      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     .sort-pill {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      border-radius: var(--radius-pill);
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      padding: 4px 6px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    /* Grouped List Card */
+    /* iOS Inset Grouped List Card */
     .list-group {
       background: var(--surface);
       border-radius: var(--radius-xl);
-      border: 1px solid var(--border);
+      border: 0.5px solid var(--border);
       overflow: hidden;
     }
 
     .list-item {
-      padding: 15px 18px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
       position: relative;
-      transition: background 0.14s ease, transform 0.12s ease;
+      transition: background 0.14s ease;
     }
 
     .list-item:active {
       background: var(--surface-press);
-      transform: scale(0.985);
     }
 
     .list-item + .list-item::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 72px;
-      right: 18px;
-      height: 1px;
+      left: 68px;
+      right: 0;
+      height: 0.5px;
       background: var(--border);
     }
 
     .item-left {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
       min-width: 0;
     }
 
     .avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
       background: var(--accent-soft);
       color: var(--accent);
-      font-weight: 800;
+      font-weight: 700;
       font-size: 17px;
       display: flex;
       align-items: center;
@@ -455,7 +476,7 @@
 
     .item-name {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -463,9 +484,9 @@
     }
 
     .item-meta {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-secondary);
-      margin-top: 3px;
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -478,19 +499,19 @@
 
     .item-amt {
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .item-badge {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 500;
       margin-top: 2px;
       color: var(--text-secondary);
     }
 
     .running-bal {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -504,123 +525,138 @@
     }
 
     /* ============================================================
-       SAMSUNG & WHATSAPP STYLE SETTINGS VIEW
+       IPHONE (iOS 26) SETTINGS VIEW
        ============================================================ */
     .settings-view {
       display: none;
-      animation: fadeSlideUp 0.26s var(--ease-spring) both;
+      animation: fadeSlideUp 0.24s var(--ease-spring) both;
     }
 
     .settings-view.active {
       display: block;
     }
 
-    .settings-sticky-bar {
+    .ios-nav-bar {
       position: sticky;
       top: 0;
       z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 4px 10px;
-      background: var(--bg);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease, background 0.18s ease;
+      padding: calc(10px + env(safe-area-inset-top)) 2px 10px;
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 0.5px solid transparent;
+      transition: border-color 0.2s ease;
     }
 
-    .settings-sticky-bar.scrolled {
+    .ios-nav-bar.scrolled {
       border-bottom-color: var(--border);
     }
 
-    .settings-sticky-left {
-      display: flex;
+    .ios-back-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 500;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 4px;
+      padding: 6px 4px;
+      cursor: pointer;
     }
 
-    .settings-compact-title {
-      font-size: 18px;
-      font-weight: 800;
+    .ios-back-btn:active {
+      opacity: 0.55;
+    }
+
+    .ios-nav-center {
+      font-size: 17px;
+      font-weight: 600;
       opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.18s ease;
     }
 
-    .settings-sticky-bar.scrolled .settings-compact-title,
-    .settings-sticky-bar.subpage .settings-compact-title {
+    .ios-nav-bar.scrolled .ios-nav-center,
+    .ios-nav-bar.subpage .ios-nav-center {
       opacity: 1;
-      transform: translateY(0);
     }
 
-    .settings-viewing-area {
-      padding: 22px 8px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 5px;
+    .ios-large-header {
+      padding: 4px 2px 12px;
     }
 
-    .settings-viewing-title {
+    .ios-large-title {
       font-size: 34px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.8px;
       margin: 0;
-      line-height: 1.12;
+      line-height: 1.15;
     }
 
-    .settings-viewing-sub {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
-    .settings-search-pill {
+    .ios-search-pill {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 11px 16px;
-      margin-bottom: 16px;
+      gap: 8px;
+      background: var(--surface-elevated);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 18px;
     }
 
-    .settings-search-pill input {
+    .ios-search-pill input {
       border: none;
       background: transparent;
       color: var(--text);
-      font-size: 14.5px;
+      font-size: 16px;
       width: 100%;
       outline: none;
     }
 
-    .st-squircle {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
+    .ios-group-header {
+      font-size: 12.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-secondary);
+      padding: 0 14px 6px;
+    }
+
+    .ios-group-footer {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding: 6px 14px 16px;
+      line-height: 1.4;
+    }
+
+    /* Apple Settings 29x29 Rounded Square Icon */
+    .ios-icon-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 7.5px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #FFFFFF;
-      font-size: 18px;
+      font-size: 16px;
       flex-shrink: 0;
     }
 
-    .grad-blue   { background: linear-gradient(135deg, #2F80ED, #56CCF2); }
-    .grad-green  { background: linear-gradient(135deg, #059669, #34D399); }
-    .grad-indigo { background: linear-gradient(135deg, #4F46E5, #818CF8); }
-    .grad-amber  { background: linear-gradient(135deg, #D97706, #FBBF24); }
-    .grad-rose   { background: linear-gradient(135deg, #E11D48, #FB7185); }
-    .grad-purple { background: linear-gradient(135deg, #7C3AED, #C084FC); }
-    .grad-teal   { background: linear-gradient(135deg, #0D9488, #2DD4BF); }
+    .ios-blue   { background: #007AFF; }
+    .ios-green  { background: #34C759; }
+    .ios-indigo { background: #5856D6; }
+    .ios-orange { background: #FF9500; }
+    .ios-red    { background: #FF3B30; }
+    .ios-purple { background: #AF52DE; }
+    .ios-teal   { background: #30B0C7; }
 
     .st-card {
       background: var(--surface);
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border);
+      border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .st-card.hidden-group {
@@ -631,11 +667,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 18px;
-      gap: 14px;
+      padding: 12px 16px;
+      min-height: 48px;
+      gap: 12px;
       position: relative;
       cursor: pointer;
-      transition: background 0.14s ease;
+      transition: background 0.12s ease;
     }
 
     .st-row.hidden-row {
@@ -650,16 +687,16 @@
       content: "";
       position: absolute;
       top: 0;
-      left: 72px;
-      right: 18px;
-      height: 1px;
+      left: 58px;
+      right: 0;
+      height: 0.5px;
       background: var(--border);
     }
 
     .st-row-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
       flex: 1;
     }
@@ -671,7 +708,7 @@
 
     .st-row-title {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--text);
       line-height: 1.25;
     }
@@ -680,44 +717,30 @@
       font-size: 12.5px;
       color: var(--text-secondary);
       margin-top: 2px;
-      line-height: 1.35;
+      line-height: 1.3;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .st-row-sub.accent { color: var(--accent); font-weight: 600; }
-    .st-row-sub.warn   { color: var(--warn); font-weight: 600; }
-    .st-row-sub.ok     { color: var(--gave); font-weight: 600; }
+    .st-row-sub.accent { color: var(--accent); font-weight: 500; }
+    .st-row-sub.warn   { color: var(--warn); font-weight: 500; }
+    .st-row-sub.ok     { color: var(--gave); font-weight: 500; }
+
+    .ios-value-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
 
     .st-chevron {
       color: var(--text-muted);
-      font-size: 20px;
-      font-weight: 500;
+      font-size: 19px;
+      font-weight: 600;
       flex-shrink: 0;
-    }
-
-    .st-pill-badge {
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 6px 13px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .st-switch-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .st-divider-v {
-      width: 1px;
-      height: 22px;
-      background: var(--border);
     }
 
     .st-subpanel {
@@ -729,60 +752,61 @@
       display: block;
     }
 
+    /* Native iOS Green Toggle Switch */
     .app-switch {
-      width: 50px;
-      height: 28px;
+      width: 51px;
+      height: 31px;
       border-radius: 99px;
       background: var(--switch-off);
       position: relative;
       border: none;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.2s ease;
+      transition: background 0.22s ease;
     }
 
     .app-switch::after {
       content: "";
       position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 22px;
-      height: 22px;
+      top: 2px;
+      left: 2px;
+      width: 27px;
+      height: 27px;
       border-radius: 50%;
       background: #FFFFFF;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
-      transition: transform 0.22s var(--ease-spring);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), 0 1px 1px rgba(0, 0, 0, 0.14);
+      transition: transform 0.24s var(--ease-spring);
     }
 
     .app-switch.on {
-      background: var(--accent);
+      background: var(--switch-on);
     }
 
     .app-switch.on::after {
-      transform: translateX(22px);
+      transform: translateX(20px);
     }
 
-    /* Floating Bottom Dock */
+    /* iOS 26 Liquid Glass Floating Tab Bar */
     .bottom-dock-wrap {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
-      background: linear-gradient(to top, var(--bg) 72%, transparent);
+      padding: 8px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--bg) 60%, transparent);
       pointer-events: none;
       z-index: 30;
     }
 
     .bottom-dock {
-      max-width: 488px;
+      max-width: 468px;
       margin: 0 auto;
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      backdrop-filter: blur(26px) saturate(200%);
+      -webkit-backdrop-filter: blur(26px) saturate(200%);
+      border: 0.5px solid var(--border);
       border-radius: var(--radius-pill);
-      padding: 6px;
+      padding: 5px 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -797,15 +821,15 @@
       background: transparent;
       color: var(--text-secondary);
       border-radius: var(--radius-pill);
-      padding: 9px 4px;
-      font-size: 11.5px;
-      font-weight: 700;
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
       cursor: pointer;
-      transition: background 0.22s var(--ease-spring), color 0.22s var(--ease-spring), transform 0.14s var(--ease-spring);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
 
     .dock-tab:active {
@@ -822,14 +846,14 @@
       background: var(--accent);
       color: var(--accent-text);
       border-radius: var(--radius-pill);
-      padding: 13px 18px;
+      padding: 11px 17px;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(62, 145, 255, 0.35);
+      box-shadow: 0 6px 16px rgba(10, 132, 255, 0.35);
       transition: transform 0.12s ease;
       flex-shrink: 0;
     }
@@ -838,7 +862,7 @@
       transform: scale(0.94);
     }
 
-    /* Bottom Sheet Modals */
+    /* iOS Sheet Modals */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -861,24 +885,24 @@
     .sheet-backdrop.open {
       visibility: visible;
       pointer-events: auto;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(0, 0, 0, 0.58);
     }
 
     .bottom-sheet {
       width: 100%;
-      max-width: 520px;
-      max-height: 91dvh;
+      max-width: 500px;
+      max-height: 92dvh;
       overflow-y: auto;
       overscroll-behavior: contain;
       background: var(--surface);
-      border-top-left-radius: 30px;
-      border-top-right-radius: 30px;
-      padding: 12px 20px calc(28px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--border);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 10px 20px calc(26px + env(safe-area-inset-bottom));
+      border-top: 0.5px solid var(--border);
       transform: translateY(104%);
       opacity: 0.6;
       will-change: transform, opacity;
-      transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.18s ease;
+      transition: transform 0.26s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.18s ease;
     }
 
     .sheet-backdrop.open .bottom-sheet {
@@ -887,12 +911,12 @@
     }
 
     .sheet-handle {
-      width: 40px;
-      height: 4px;
+      width: 36px;
+      height: 5px;
       border-radius: 99px;
       background: var(--text-muted);
-      opacity: 0.45;
-      margin: 0 auto 14px;
+      opacity: 0.55;
+      margin: 0 auto 12px;
     }
 
     .sheet-header {
@@ -904,16 +928,17 @@
 
     .sheet-title {
       font-size: 20px;
-      font-weight: 800;
+      font-weight: 700;
       margin: 0;
     }
 
+    /* iOS Segmented Control */
     .seg-control {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       background: var(--surface-elevated);
-      padding: 4px;
-      border-radius: var(--radius-pill);
+      padding: 3px;
+      border-radius: 11px;
       margin-bottom: 14px;
       gap: 2px;
     }
@@ -922,24 +947,24 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      padding: 10px 6px;
-      border-radius: var(--radius-pill);
-      font-size: 12.5px;
-      font-weight: 800;
+      padding: 9px 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .seg-btn.active.gave { background: var(--gave); color: #042F2E; }
-    .seg-btn.active.took { background: var(--took); color: #FFFFFF; }
-    .seg-btn.active.expense { background: var(--warn); color: #1A1400; }
+    .seg-btn.active.gave { background: var(--gave); color: #00290E; font-weight: 700; }
+    .seg-btn.active.took { background: var(--took); color: #FFFFFF; font-weight: 700; }
+    .seg-btn.active.expense { background: var(--warn); color: #1A1000; font-weight: 700; }
 
     .field-group { margin-bottom: 12px; }
 
     .field-label {
       display: block;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--text-secondary);
       margin-bottom: 6px;
       padding-left: 4px;
@@ -948,11 +973,11 @@
     .app-input {
       width: 100%;
       background: var(--surface-elevated);
-      border: 1px solid var(--border);
+      border: 0.5px solid var(--border);
       color: var(--text);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-      font-size: 15px;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 16px;
       outline: none;
     }
 
@@ -969,9 +994,9 @@
       border: none;
       background: var(--accent-soft);
       color: var(--accent);
-      font-weight: 800;
-      font-size: 12.5px;
-      padding: 6px 11px;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
       cursor: pointer;
     }
@@ -981,28 +1006,28 @@
       border: none;
       background: var(--accent);
       color: var(--accent-text);
-      border-radius: var(--radius-pill);
-      padding: 13px 16px;
-      font-size: 14.5px;
-      font-weight: 800;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 600;
       cursor: pointer;
       margin-top: 8px;
-      transition: transform 0.14s var(--ease-spring), filter 0.18s ease;
+      transition: transform 0.14s var(--ease-spring), opacity 0.15s ease;
     }
 
-    .primary-btn:active, .secondary-btn:active { transform: scale(0.96); }
+    .primary-btn:active, .secondary-btn:active { transform: scale(0.97); opacity: 0.85; }
 
     .secondary-btn {
       width: 100%;
-      border: 1px solid var(--border);
+      border: none;
       background: var(--surface-elevated);
-      color: var(--text);
-      border-radius: var(--radius-pill);
-      padding: 12px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
+      color: var(--accent);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.14s var(--ease-spring), background 0.18s ease;
+      transition: transform 0.14s var(--ease-spring), opacity 0.15s ease;
     }
 
     .action-row-4 {
@@ -1015,89 +1040,105 @@
     .status-box {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-secondary);
       line-height: 1.45;
       word-break: break-word;
     }
 
-    /* Calculator */
+    /* ============================================================
+       AUTHENTIC IPHONE (iOS 18 / iOS 26) CALCULATOR
+       ============================================================ */
+    #calcSheet .bottom-sheet {
+      background: #000000;
+      color: #FFFFFF;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .ios-calc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .ios-calc-pill {
+      border: none;
+      background: #1C1C1E;
+      color: #FF9F0A;
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ios-calc-pill:active {
+      background: #2C2C2E;
+    }
+
     .calc-display {
-      background: transparent;
-      padding: 6px 6px 12px;
+      padding: 14px 8px 16px;
       text-align: right;
-      min-height: 108px;
+      min-height: 128px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
     }
 
     .calc-expr {
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--text);
-      min-height: 28px;
+      font-size: 24px;
+      font-weight: 400;
+      color: rgba(235, 235, 245, 0.55);
+      min-height: 30px;
       word-break: break-all;
       line-height: 1.25;
+      letter-spacing: -0.3px;
     }
 
-    .calc-expr .op-hl { color: #34D399; font-weight: 700; }
+    .calc-expr .op-hl {
+      color: #FF9F0A;
+    }
 
     .calc-val {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-top: 6px;
-      min-height: 32px;
+      font-size: 56px;
+      font-weight: 300;
+      color: #FFFFFF;
+      margin-top: 2px;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
       word-break: break-all;
     }
 
-    .calc-val.final { font-size: 34px; font-weight: 800; color: #34D399; }
-
-    .calc-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 6px 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
+    .calc-val.compact {
+      font-size: 40px;
     }
 
-    .calc-tool-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+    .calc-val.preview {
+      font-size: 32px;
+      color: rgba(235, 235, 245, 0.5);
     }
-
-    .calc-tool-btn:active { background: var(--surface-elevated); }
-    .calc-tool-btn.back { color: #34D399; font-size: 20px; }
 
     .calc-history-box {
       display: none;
-      max-height: 270px;
+      max-height: 310px;
       overflow-y: auto;
-      background: var(--surface-elevated);
-      border-radius: var(--radius-lg);
-      padding: 10px 12px;
+      background: #1C1C1E;
+      border-radius: 18px;
+      padding: 10px 14px;
       margin-bottom: 12px;
     }
 
     .calc-history-box.open { display: block; }
 
     .calc-hist-item {
-      padding: 9px 6px;
-      border-bottom: 1px solid var(--border);
+      padding: 10px 4px;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.12);
       text-align: right;
       cursor: pointer;
     }
@@ -1107,32 +1148,58 @@
     .calc-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 12px;
       justify-items: center;
+      padding-bottom: 4px;
     }
 
     .calc-key {
-      width: 66px;
-      height: 66px;
+      width: 72px;
+      height: 72px;
       border: none;
-      background: var(--surface-elevated);
-      color: var(--text);
+      background: #333333;
+      color: #FFFFFF;
       border-radius: 50%;
-      font-size: 23px;
-      font-weight: 500;
+      font-size: 29px;
+      font-weight: 400;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.08s ease, background 0.14s ease;
+      transition: filter 0.1s ease, transform 0.08s ease;
     }
 
-    .calc-key:active { transform: scale(0.92); background: var(--surface-press); }
-    .calc-key.clr { color: #FB7185; font-weight: 700; font-size: 21px; }
-    .calc-key.op { color: #34D399; font-size: 24px; font-weight: 600; }
-    .calc-key.eq { background: #10B981; color: #FFFFFF; font-size: 26px; font-weight: 700; }
+    .calc-key:active {
+      filter: brightness(1.45);
+      transform: scale(0.95);
+    }
 
-    /* PIN Lock Overlay & Native PIN Keypad */
+    /* iPhone Light Gray Function Keys */
+    .calc-key.fn {
+      background: #A5A5A5;
+      color: #000000;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .calc-key.fn:active {
+      filter: brightness(1.22);
+    }
+
+    /* iPhone Vibrant Orange Operator Keys */
+    .calc-key.op, .calc-key.eq {
+      background: #FF9F0A;
+      color: #FFFFFF;
+      font-size: 32px;
+      font-weight: 500;
+    }
+
+    .calc-key.op.selected {
+      background: #FFFFFF;
+      color: #FF9F0A;
+    }
+
+    /* iPhone Passcode & Face ID Overlay */
     .pin-overlay {
       position: fixed;
       inset: 0;
@@ -1157,74 +1224,75 @@
 
     .pin-dots {
       display: flex;
-      gap: 14px;
-      margin: 20px 0 28px;
+      gap: 18px;
+      margin: 22px 0 32px;
     }
 
     .pin-dots.shake { animation: shakeX 0.36s ease; }
 
     .pin-dot {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
-      border: 2px solid var(--accent);
-      transition: background 0.16s ease, transform 0.2s var(--ease-bounce);
+      border: 1.5px solid var(--text);
+      transition: background 0.14s ease, transform 0.18s var(--ease-bounce);
     }
 
     .pin-dot.filled {
-      background: var(--accent);
-      transform: scale(1.22);
+      background: var(--text);
+      transform: scale(1.15);
     }
 
     .pin-pad {
       display: grid;
-      grid-template-columns: repeat(3, 74px);
-      gap: 14px;
+      grid-template-columns: repeat(3, 76px);
+      gap: 16px 20px;
       justify-content: center;
     }
 
     .pin-key {
-      width: 74px;
-      height: 74px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: none;
+      background: var(--surface-elevated);
       color: var(--text);
-      font-size: 24px;
-      font-weight: 700;
+      font-size: 28px;
+      font-weight: 400;
       cursor: pointer;
-      transition: transform 0.1s var(--ease-spring), background 0.15s ease;
+      transition: transform 0.1s ease, background 0.12s ease;
     }
 
     .bottom-sheet .pin-key {
-      background: var(--surface-elevated);
       width: 68px;
       height: 68px;
+      font-size: 25px;
     }
 
     .pin-key:active {
-      transform: scale(0.9);
+      transform: scale(0.92);
       background: var(--surface-press);
     }
 
+    /* iOS Dynamic Island Toast */
     .toast {
       position: fixed;
-      top: 18px;
+      top: calc(12px + env(safe-area-inset-top));
       left: 50%;
-      transform: translateX(-50%) translateY(-96px) scale(0.94);
+      transform: translateX(-50%) translateY(-96px) scale(0.9);
       opacity: 0;
-      background: var(--surface-elevated);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
+      background: #1C1C1E;
+      color: #FFFFFF;
+      border: 0.5px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 20px;
       border-radius: var(--radius-pill);
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: var(--shadow);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       z-index: 120;
       max-width: 92vw;
       text-align: center;
-      transition: transform 0.32s var(--ease-bounce), opacity 0.22s ease;
+      transition: transform 0.34s var(--ease-bounce), opacity 0.22s ease;
     }
 
     .toast.show {
@@ -1234,9 +1302,8 @@
 
     .gist-pick-item {
       padding: 11px 12px;
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       background: var(--surface-elevated);
-      border: 1px solid var(--border);
       margin-top: 8px;
       cursor: pointer;
       display: flex;
@@ -1265,18 +1332,17 @@
   <div class="toast" id="toast"></div>
   <div id="personPdfPrintArea"></div>
 
-  <!-- PIN & Passkey Lock Screen -->
+  <!-- iPhone Passcode & Face ID Lock Screen -->
   <div class="pin-overlay" id="pinOverlay">
-    <img src="./icon.svg" alt="PayNote" style="width: 56px; height: 56px; border-radius: 16px; margin-bottom: 10px;" />
-    <div style="font-size: 14px; font-weight: 800; color: var(--accent);">PayNote Security</div>
-    <h2 style="margin: 8px 0 4px; font-size: 24px;" data-i18n="enterPin">Enter 4-Digit PIN</h2>
+    <img src="./icon.svg" alt="PayNote" style="width: 54px; height: 54px; border-radius: 14px; margin-bottom: 12px;" />
+    <h2 style="margin: 0; font-size: 21px; font-weight: 600;" data-i18n="enterPin">Enter Passcode</h2>
     <div class="pin-dots" id="pinDots">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
     </div>
     <div class="pin-pad" id="pinPad"></div>
-    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top: 20px;">
-      <button class="chip active" id="bioUnlockBtn" style="display:none; padding: 9px 16px;" onclick="unlockWithPasskey()">👆 Fingerprint / Face</button>
-      <button class="chip" onclick="forgotPinPrompt()" data-i18n="forgotPin">Forgot PIN?</button>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top: 24px;">
+      <button type="button" class="chip active" id="bioUnlockBtn" style="display:none; padding: 8px 16px;" onclick="unlockWithPasskey()">Face ID / Touch ID</button>
+      <button type="button" class="sort-pill" onclick="forgotPinPrompt()" data-i18n="forgotPin">Forgot Passcode?</button>
     </div>
   </div>
 
@@ -1290,13 +1356,13 @@
             <span>PayNote</span>
           </span>
           <div class="quick-icon-row">
-            <button class="icon-btn" id="quickSyncBtn" onclick="quickCloudSync()" title="1-Tap Cloud Backup">
+            <button type="button" class="icon-btn" id="quickSyncBtn" onclick="quickCloudSync()" title="iCloud / GitHub Sync">
               <span>☁️</span>
               <span class="sync-dot" id="syncDot"></span>
             </button>
-            <button class="icon-btn" id="langBtn" onclick="toggleLang()" title="Language">अ/A</button>
-            <button class="icon-btn" id="blurBtn" onclick="toggleBlur()" title="Hide/Show Amounts">👁️</button>
-            <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Theme">☀️</button>
+            <button type="button" class="icon-btn" id="langBtn" onclick="toggleLang()" title="Language">अ/A</button>
+            <button type="button" class="icon-btn" id="blurBtn" onclick="toggleBlur()" title="Hide/Show Amounts">👁️</button>
+            <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Appearance">☀️</button>
           </div>
         </div>
         <h1 class="hero-title" data-i18n="headerTitle">Ledger &amp; Hisaab</h1>
@@ -1306,12 +1372,12 @@
         </div>
       </header>
 
-      <!-- Net Summary Squircle Card -->
+      <!-- Net Summary Card -->
       <section class="summary-card">
         <div class="period-tabs">
-          <button class="period-btn active" data-period="all" onclick="setPeriod('all', this)" data-i18n="allTime">All Time</button>
-          <button class="period-btn" data-period="month" onclick="setPeriod('month', this)" data-i18n="thisMonth">This Month</button>
-          <button class="period-btn" data-period="today" onclick="setPeriod('today', this)" data-i18n="today">Today</button>
+          <button type="button" class="period-btn active" data-period="all" onclick="setPeriod('all', this)" data-i18n="allTime">All Time</button>
+          <button type="button" class="period-btn" data-period="month" onclick="setPeriod('month', this)" data-i18n="thisMonth">This Month</button>
+          <button type="button" class="period-btn" data-period="today" onclick="setPeriod('today', this)" data-i18n="today">Today</button>
         </div>
         <div class="net-label">
           <span data-i18n="netBalance">Net Balance</span>
@@ -1328,85 +1394,87 @@
             <span class="split-val sensitive-num" id="totalTook">0</span>
           </div>
         </div>
-        <div style="margin-top: 10px; background: var(--surface-elevated); border-radius: var(--radius-lg); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="margin-top: 10px; background: var(--surface-elevated); border-radius: var(--radius-lg); padding: 10px 13px; display: flex; align-items: center; justify-content: space-between;">
           <span class="split-tag" style="color: var(--warn);"><span class="dot" style="background: var(--warn);"></span><span data-i18n="myExpense">My Expense</span></span>
-          <span class="sensitive-num" style="font-size: 16px; font-weight: 800; color: var(--warn);" id="totalExpense">0</span>
+          <span class="sensitive-num" style="font-size: 16px; font-weight: 700; color: var(--warn);" id="totalExpense">0</span>
         </div>
       </section>
 
-      <!-- Search & Filter Card -->
+      <!-- Search & Filter -->
       <section class="search-card">
         <div class="search-row">
-          <span>🔍</span>
-          <input type="text" id="searchInput" placeholder="Search name or note..." oninput="render()" />
+          <span style="opacity:0.6;">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search" oninput="render()" />
         </div>
         <div class="chip-scroll">
-          <button class="chip active" data-filter="all" onclick="setFilter('all', this)" data-i18n="all">All</button>
-          <button class="chip" data-filter="gave" onclick="setFilter('gave', this)" data-i18n="iGave">I Gave</button>
-          <button class="chip" data-filter="took" onclick="setFilter('took', this)" data-i18n="tookFromMe">Took From Me</button>
-          <button class="chip" data-filter="expense" onclick="setFilter('expense', this)" data-i18n="myExpense">My Expense</button>
-          <button class="chip" data-filter="Cash" onclick="setFilter('Cash', this)">Cash</button>
-          <button class="chip" data-filter="Online" onclick="setFilter('Online', this)">Online</button>
+          <button type="button" class="chip active" data-filter="all" onclick="setFilter('all', this)" data-i18n="all">All</button>
+          <button type="button" class="chip" data-filter="gave" onclick="setFilter('gave', this)" data-i18n="iGave">I Gave</button>
+          <button type="button" class="chip" data-filter="took" onclick="setFilter('took', this)" data-i18n="tookFromMe">Took From Me</button>
+          <button type="button" class="chip" data-filter="expense" onclick="setFilter('expense', this)" data-i18n="myExpense">My Expense</button>
+          <button type="button" class="chip" data-filter="Cash" onclick="setFilter('Cash', this)">Cash</button>
+          <button type="button" class="chip" data-filter="Online" onclick="setFilter('Online', this)">Online</button>
         </div>
       </section>
 
-      <!-- Main View Container -->
+      <!-- Main List -->
       <div class="section-header">
         <div>
           <span id="listTitle">Accounts</span>
-          <span id="listCount" style="margin-left:6px; opacity:0.8;">(0)</span>
+          <span id="listCount" style="margin-left:4px;">(0)</span>
         </div>
-        <button class="sort-pill" id="sortBtn" onclick="cycleSort()">Sort: Recent</button>
+        <button type="button" class="sort-pill" id="sortBtn" onclick="cycleSort()">Sort: Recent</button>
       </div>
       <div class="list-group" id="mainList"></div>
     </div>
 
     <!-- ============================================================
-         SAMSUNG & WHATSAPP STYLE SETTINGS VIEW
+         IPHONE (iOS 26) SETTINGS VIEW
          ============================================================ -->
     <div class="settings-view" id="settingsView">
-      <div class="settings-sticky-bar" id="settingsStickyBar">
-        <div class="settings-sticky-left">
-          <button type="button" class="icon-btn" onclick="handleSettingsBack()" title="Back">←</button>
-          <span class="settings-compact-title" id="settingsCompactTitle" data-i18n="settings">Settings</span>
-        </div>
-        <span class="st-pill-badge" id="entriesCountPill">0 entries</span>
+      <div class="ios-nav-bar" id="settingsStickyBar">
+        <button type="button" class="ios-back-btn" onclick="handleSettingsBack()">
+          <span style="font-size:22px; line-height:1;">‹</span>
+          <span id="iosBackLabel">Ledger</span>
+        </button>
+        <span class="ios-nav-center" id="settingsCompactTitle" data-i18n="settings">Settings</span>
+        <span style="font-size:13px; font-weight:600; color:var(--text-secondary);" id="entriesCountPill">0</span>
       </div>
 
-      <!-- MAIN SETTINGS LIST -->
+      <!-- MAIN iOS SETTINGS LIST -->
       <div id="settingsMainList">
-        <div class="settings-viewing-area">
-          <h1 class="settings-viewing-title" data-i18n="settings">Settings</h1>
-          <p class="settings-viewing-sub">PayNote • Accounts, Cloud &amp; Security</p>
+        <div class="ios-large-header">
+          <h1 class="ios-large-title" data-i18n="settings">Settings</h1>
         </div>
 
-        <div class="settings-search-pill">
-          <span>🔍</span>
-          <input type="text" id="settingsSearchInput" placeholder="Search settings..." oninput="filterSettingsRows()" />
+        <div class="ios-search-pill">
+          <span style="opacity:0.6;">🔍</span>
+          <input type="text" id="settingsSearchInput" placeholder="Search" oninput="filterSettingsRows()" />
         </div>
 
-        <!-- Group 1: Cloud & Sync -->
+        <!-- Group 1: Cloud Backup -->
+        <div class="ios-group-header">Cloud &amp; Backup</div>
         <div class="st-card" data-settings-group>
           <div class="st-row" data-keywords="cloud github backup restore sync token gist" onclick="openSettingsSubpage('cloud')">
             <div class="st-row-left">
-              <div class="st-squircle grad-blue">☁️</div>
+              <div class="ios-icon-box ios-blue">☁️</div>
               <div class="st-row-text">
                 <div class="st-row-title">Cloud Sync &amp; Backup</div>
-                <div class="st-row-sub accent" id="cloudRowSub">GitHub Gist • Tap to Backup or Restore</div>
+                <div class="st-row-sub accent" id="cloudRowSub">Tap to Backup or Restore</div>
               </div>
             </div>
             <span class="st-chevron">›</span>
           </div>
         </div>
 
-        <!-- Group 2: Security & Privacy -->
+        <!-- Group 2: Face ID, Passcode & Privacy -->
+        <div class="ios-group-header">Privacy &amp; Security</div>
         <div class="st-card" data-settings-group>
-          <div class="st-row" data-keywords="security privacy pin lock fingerprint face biometric auto lock" onclick="openSettingsSubpage('security')">
+          <div class="st-row" data-keywords="security privacy passcode pin lock face id touch biometric auto lock" onclick="openSettingsSubpage('security')">
             <div class="st-row-left">
-              <div class="st-squircle grad-green">🔒</div>
+              <div class="ios-icon-box ios-green">🔒</div>
               <div class="st-row-text">
-                <div class="st-row-title">Security &amp; Privacy</div>
-                <div class="st-row-sub" id="securityRowSub">PIN Lock • Fingerprint &amp; Face • Auto-Lock</div>
+                <div class="st-row-title">Face ID &amp; Passcode</div>
+                <div class="st-row-sub" id="securityRowSub">Off</div>
               </div>
             </div>
             <span class="st-chevron">›</span>
@@ -1414,55 +1482,51 @@
 
           <div class="st-row" data-keywords="hide blur balances privacy amounts" onclick="toggleBlur()">
             <div class="st-row-left">
-              <div class="st-squircle grad-rose">🙈</div>
+              <div class="ios-icon-box ios-red">🙈</div>
               <div class="st-row-text">
                 <div class="st-row-title">Hide Balances</div>
-                <div class="st-row-sub">Blur amounts on main screen</div>
               </div>
             </div>
-            <div class="st-switch-wrap">
-              <span class="st-divider-v"></span>
-              <button type="button" class="app-switch" id="blurToggle" onclick="event.stopPropagation(); toggleBlur()"></button>
-            </div>
+            <button type="button" class="app-switch" id="blurToggle" onclick="event.stopPropagation(); toggleBlur()"></button>
           </div>
         </div>
 
-        <!-- Group 3: Display & Language -->
+        <!-- Group 3: Display & General -->
+        <div class="ios-group-header">General</div>
         <div class="st-card" data-settings-group>
-          <div class="st-row" data-keywords="display dark mode light theme amoled" onclick="toggleTheme()">
+          <div class="st-row" data-keywords="display dark mode light appearance theme" onclick="toggleTheme()">
             <div class="st-row-left">
-              <div class="st-squircle grad-purple">🌙</div>
+              <div class="ios-icon-box ios-purple">🌙</div>
               <div class="st-row-text">
-                <div class="st-row-title">Display</div>
-                <div class="st-row-sub" id="themeStatusSub">Dark mode (AMOLED)</div>
+                <div class="st-row-title">Dark Appearance</div>
               </div>
             </div>
-            <div class="st-switch-wrap">
-              <span class="st-divider-v"></span>
-              <button type="button" class="app-switch on" id="darkToggle" onclick="event.stopPropagation(); toggleTheme()"></button>
-            </div>
+            <button type="button" class="app-switch on" id="darkToggle" onclick="event.stopPropagation(); toggleTheme()"></button>
           </div>
 
           <div class="st-row" data-keywords="language hindi english bhasha" onclick="toggleLang()">
             <div class="st-row-left">
-              <div class="st-squircle grad-teal">🌐</div>
+              <div class="ios-icon-box ios-teal">🌐</div>
               <div class="st-row-text">
-                <div class="st-row-title">App Language / भाषा</div>
-                <div class="st-row-sub">English &amp; हिंदी</div>
+                <div class="st-row-title">Language / भाषा</div>
               </div>
             </div>
-            <span class="st-pill-badge" id="langChip">English</span>
+            <div class="ios-value-right">
+              <span id="langChip">English</span>
+              <span class="st-chevron">›</span>
+            </div>
           </div>
         </div>
 
         <!-- Group 4: Storage & Data -->
+        <div class="ios-group-header">Data &amp; Recovery</div>
         <div class="st-card" data-settings-group>
           <div class="st-row" data-keywords="storage data export import json snapshot recover old" onclick="openSettingsSubpage('storage')">
             <div class="st-row-left">
-              <div class="st-squircle grad-amber">💾</div>
+              <div class="ios-icon-box ios-orange">💾</div>
               <div class="st-row-text">
-                <div class="st-row-title">Storage &amp; Data</div>
-                <div class="st-row-sub" id="storageRowSub">Export JSON • Import • Undo Snapshot • Recovery</div>
+                <div class="st-row-title">PayNote Storage</div>
+                <div class="st-row-sub" id="storageRowSub">Export, Import &amp; Recovery</div>
               </div>
             </div>
             <span class="st-chevron">›</span>
@@ -1472,99 +1536,87 @@
 
       <!-- SUB-PAGE 1: CLOUD SYNC & BACKUP -->
       <div class="st-subpanel" id="subpage-cloud">
-        <div class="settings-viewing-area" style="padding: 18px 8px 18px;">
-          <h2 class="settings-viewing-title" style="font-size: 28px;">Cloud Sync &amp; Backup</h2>
-          <p class="settings-viewing-sub" id="cloudSubpageStatus">GitHub Gist encrypted backup</p>
+        <div class="ios-large-header">
+          <h2 class="ios-large-title" style="font-size: 28px;">Cloud Backup</h2>
         </div>
 
-        <div class="st-card" style="padding: 18px;">
+        <div class="st-card" style="padding: 16px;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
-            <button type="button" class="primary-btn" style="margin-top:0;" onclick="backupToGist()">↑ Backup Now</button>
-            <button type="button" class="secondary-btn" onclick="restoreFromGist()">↓ Restore</button>
+            <button type="button" class="primary-btn" style="margin-top:0;" onclick="backupToGist()">Back Up Now</button>
+            <button type="button" class="secondary-btn" onclick="restoreFromGist()">Restore</button>
           </div>
 
           <label class="field-label">GitHub Personal Access Token</label>
           <div style="display:flex; gap:6px; margin-bottom: 10px;">
-            <input type="password" class="app-input" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx" style="margin:0; padding:12px 14px; font-size:14px;" />
-            <button type="button" class="icon-btn" style="flex-shrink:0;" onclick="toggleTokenVis()" title="Show/Hide Token">👁️</button>
+            <input type="password" class="app-input" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx" style="margin:0; padding:11px 13px; font-size:15px;" />
+            <button type="button" class="icon-btn" style="flex-shrink:0; border-radius:12px;" onclick="toggleTokenVis()" title="Show/Hide">👁️</button>
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px;">
-            <button type="button" class="secondary-btn" style="padding:10px; font-size:13px;" onclick="saveGhToken()">Save Token</button>
-            <button type="button" class="secondary-btn" style="padding:10px; font-size:13px;" onclick="listAllGists()">📋 Choose Gist File</button>
+            <button type="button" class="secondary-btn" style="padding:10px; font-size:14px;" onclick="saveGhToken()">Save Token</button>
+            <button type="button" class="secondary-btn" style="padding:10px; font-size:14px;" onclick="listAllGists()">Choose Gist File</button>
           </div>
 
           <div id="gistPickerBox"></div>
-          <div class="status-box" id="cloudDebugBox">Purana data wapas lane ke liye token daal kar Restore dabayein, naya save karne ke liye Backup.</div>
+          <div class="status-box" id="cloudDebugBox">Purana data wapas lane ke liye token daal kar Restore dabayein, naya save karne ke liye Back Up Now.</div>
         </div>
       </div>
 
-      <!-- SUB-PAGE 2: SECURITY & PRIVACY -->
+      <!-- SUB-PAGE 2: FACE ID & PASSCODE -->
       <div class="st-subpanel" id="subpage-security">
-        <div class="settings-viewing-area" style="padding: 18px 8px 18px;">
-          <h2 class="settings-viewing-title" style="font-size: 28px;">Security &amp; Privacy</h2>
-          <p class="settings-viewing-sub">App lock &amp; biometric protection</p>
+        <div class="ios-large-header">
+          <h2 class="ios-large-title" style="font-size: 28px;">Face ID &amp; Passcode</h2>
         </div>
 
         <div class="st-card">
           <div class="st-row" onclick="togglePinSetting()">
             <div class="st-row-left">
-              <div class="st-squircle grad-green">🔒</div>
+              <div class="ios-icon-box ios-green">🔢</div>
               <div class="st-row-text">
-                <div class="st-row-title">4-Digit PIN Lock</div>
-                <div class="st-row-sub" id="pinStatusSub">Off • Protect app on open</div>
+                <div class="st-row-title">Passcode Lock</div>
+                <div class="st-row-sub" id="pinStatusSub">Off</div>
               </div>
             </div>
-            <div class="st-switch-wrap">
-              <span class="st-divider-v"></span>
-              <button type="button" class="app-switch" id="pinToggle" onclick="event.stopPropagation(); togglePinSetting()"></button>
-            </div>
+            <button type="button" class="app-switch" id="pinToggle" onclick="event.stopPropagation(); togglePinSetting()"></button>
           </div>
 
           <div class="st-row" onclick="togglePasskeySetting()">
             <div class="st-row-left">
-              <div class="st-squircle grad-indigo">👆</div>
+              <div class="ios-icon-box ios-indigo">👤</div>
               <div class="st-row-text">
-                <div class="st-row-title">Fingerprint &amp; Face Unlock</div>
-                <div class="st-row-sub" id="passkeyStatusSub">Off • Biometric unlock</div>
+                <div class="st-row-title">Face ID / Touch ID</div>
+                <div class="st-row-sub" id="passkeyStatusSub">Off</div>
               </div>
             </div>
-            <div class="st-switch-wrap">
-              <span class="st-divider-v"></span>
-              <button type="button" class="app-switch" id="passkeyToggle" onclick="event.stopPropagation(); togglePasskeySetting()"></button>
-            </div>
+            <button type="button" class="app-switch" id="passkeyToggle" onclick="event.stopPropagation(); togglePasskeySetting()"></button>
           </div>
 
           <div class="st-row" onclick="toggleAutoLockSetting()">
             <div class="st-row-left">
-              <div class="st-squircle grad-amber">⏱️</div>
+              <div class="ios-icon-box ios-orange">⏱️</div>
               <div class="st-row-text">
                 <div class="st-row-title">Auto-Lock</div>
-                <div class="st-row-sub">Lock after 1 min idle or app switch</div>
+                <div class="st-row-sub">After 1 minute or background</div>
               </div>
             </div>
-            <div class="st-switch-wrap">
-              <span class="st-divider-v"></span>
-              <button type="button" class="app-switch" id="autoLockToggle" onclick="event.stopPropagation(); toggleAutoLockSetting()"></button>
-            </div>
+            <button type="button" class="app-switch" id="autoLockToggle" onclick="event.stopPropagation(); toggleAutoLockSetting()"></button>
           </div>
         </div>
       </div>
 
       <!-- SUB-PAGE 3: STORAGE & DATA -->
       <div class="st-subpanel" id="subpage-storage">
-        <div class="settings-viewing-area" style="padding: 18px 8px 18px;">
-          <h2 class="settings-viewing-title" style="font-size: 28px;">Storage &amp; Data</h2>
-          <p class="settings-viewing-sub" id="storageSubpageInfo">Local backup files &amp; recovery</p>
+        <div class="ios-large-header">
+          <h2 class="ios-large-title" style="font-size: 28px;">PayNote Storage</h2>
         </div>
+        <div class="ios-group-header" id="storageSubpageInfo">0 entries stored on iPhone / device</div>
 
         <div class="st-card">
           <div class="st-row" onclick="exportJson()">
             <div class="st-row-left">
-              <div class="st-squircle grad-green">⬇️</div>
+              <div class="ios-icon-box ios-green">⬇️</div>
               <div class="st-row-text">
-                <div class="st-row-title">Export Backup File (JSON)</div>
-                <div class="st-row-sub">Download all entries to phone storage</div>
+                <div class="st-row-title">Export Backup (JSON)</div>
               </div>
             </div>
             <span class="st-chevron">›</span>
@@ -1572,10 +1624,9 @@
 
           <div class="st-row" onclick="document.getElementById('importFile').click()">
             <div class="st-row-left">
-              <div class="st-squircle grad-blue">⬆️</div>
+              <div class="ios-icon-box ios-blue">⬆️</div>
               <div class="st-row-text">
-                <div class="st-row-title">Import Backup File (JSON)</div>
-                <div class="st-row-sub">Restore entries from a saved JSON file</div>
+                <div class="st-row-title">Import Backup (JSON)</div>
               </div>
             </div>
             <span class="st-chevron">›</span>
@@ -1584,10 +1635,9 @@
 
           <div class="st-row" onclick="restoreLocalSnapshot()">
             <div class="st-row-left">
-              <div class="st-squircle grad-amber">🕒</div>
+              <div class="ios-icon-box ios-orange">🕒</div>
               <div class="st-row-text">
-                <div class="st-row-title">Undo / Previous Snapshot</div>
-                <div class="st-row-sub">Revert to state before last change</div>
+                <div class="st-row-title">Restore Previous Snapshot</div>
               </div>
             </div>
             <span class="st-chevron">›</span>
@@ -1595,10 +1645,9 @@
 
           <div class="st-row" onclick="scanOldLocalData(true)">
             <div class="st-row-left">
-              <div class="st-squircle grad-rose">🔎</div>
+              <div class="ios-icon-box ios-red">🔎</div>
               <div class="st-row-text">
                 <div class="st-row-title">Scan &amp; Recover Old Data</div>
-                <div class="st-row-sub">Search browser storage for older entries</div>
               </div>
             </div>
             <span class="st-chevron">›</span>
@@ -1608,54 +1657,54 @@
     </div>
   </div>
 
-  <!-- Floating Bottom Dock -->
+  <!-- iOS 26 Liquid Glass Floating Tab Bar -->
   <div class="bottom-dock-wrap">
     <nav class="bottom-dock">
       <button type="button" class="dock-tab active" id="tabPeople" onclick="switchTab('people')">
-        <span>👥</span>
+        <span style="font-size:17px;">👥</span>
         <span data-i18n="accounts">Accounts</span>
       </button>
       <button type="button" class="dock-tab" id="tabHistory" onclick="switchTab('history')">
-        <span>📄</span>
+        <span style="font-size:17px;">📄</span>
         <span data-i18n="entries">History</span>
       </button>
       <button type="button" class="dock-fab" onclick="openEntrySheet()">
-        <span>＋</span>
+        <span style="font-size:17px;">＋</span>
         <span data-i18n="add">Add</span>
       </button>
       <button type="button" class="dock-tab" onclick="openCalcSheet()">
-        <span>🧮</span>
+        <span style="font-size:17px;">🧮</span>
         <span data-i18n="calc">Calc</span>
       </button>
       <button type="button" class="dock-tab" id="tabSettings" onclick="switchTab('settings')">
-        <span>⚙️</span>
+        <span style="font-size:17px;">⚙️</span>
         <span data-i18n="settings">Settings</span>
       </button>
     </nav>
   </div>
 
-  <!-- Native PIN Setup Bottom Sheet -->
+  <!-- Native Passcode Setup Bottom Sheet -->
   <div class="sheet-backdrop" id="pinSetupSheet" onclick="closeOnBackdrop(event, 'pinSetupSheet')">
     <div class="bottom-sheet" style="text-align:center;">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h3 class="sheet-title">Set 4-Digit PIN</h3>
+        <h3 class="sheet-title">Set Passcode</h3>
         <button type="button" class="icon-btn" onclick="closeSheet('pinSetupSheet')">✕</button>
       </div>
-      <div style="font-size:13px; color:var(--text-secondary);">Create a 4-digit PIN to lock PayNote</div>
+      <div style="font-size:13.5px; color:var(--text-secondary);">Enter a 4-digit passcode</div>
       <div class="pin-dots" id="setupPinDots" style="justify-content:center; margin:16px 0 18px;">
         <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
       </div>
       <div class="pin-pad" id="setupPinPad" style="margin-bottom:16px;"></div>
       <div class="field-group" style="text-align:left;">
-        <label class="field-label">Recovery Word (if you forget PIN)</label>
-        <input type="text" class="app-input" id="setupRecoveryInput" placeholder="e.g. myshop or city name" />
+        <label class="field-label">Recovery Word (for forgot passcode)</label>
+        <input type="text" class="app-input" id="setupRecoveryInput" placeholder="e.g. myshop" />
       </div>
-      <button type="button" class="primary-btn" onclick="confirmPinSetup()">Save PIN Lock</button>
+      <button type="button" class="primary-btn" onclick="confirmPinSetup()">Save Passcode</button>
     </div>
   </div>
 
-  <!-- Person Detail Bottom Sheet -->
+  <!-- Person Detail Sheet -->
   <div class="sheet-backdrop" id="personSheet" onclick="closeOnBackdrop(event, 'personSheet')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
@@ -1665,21 +1714,21 @@
             <h3 class="sheet-title" id="personDetailName">Person</h3>
             <button type="button" class="icon-btn" style="width:30px; height:30px; font-size:13px;" onclick="renameActivePerson()" title="Rename">✏️</button>
           </div>
-          <div style="font-size: 13px; font-weight: 700; margin-top: 2px;" id="personDetailSub"></div>
+          <div style="font-size: 13px; font-weight: 600; margin-top: 2px;" id="personDetailSub"></div>
         </div>
         <button type="button" class="icon-btn" onclick="closeSheet('personSheet')">✕</button>
       </div>
       <div class="action-row-4">
-        <button type="button" class="primary-btn" style="margin-top:0; padding:11px 8px; font-size:12.5px;" id="quickAddForPersonBtn">＋ Add</button>
-        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:12.5px; color: var(--accent);" onclick="sharePersonSummary()">📤 Share</button>
-        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:12.5px;" onclick="printPersonHistoryPdf()">📄 PDF</button>
-        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:12.5px; color: var(--gave);" id="settlePersonBtn" onclick="settlePersonBalance()">✓ Settle</button>
+        <button type="button" class="primary-btn" style="margin-top:0; padding:11px 8px; font-size:13px;" id="quickAddForPersonBtn">＋ Add</button>
+        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:13px;" onclick="sharePersonSummary()">📤 Share</button>
+        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:13px; color:var(--text);" onclick="printPersonHistoryPdf()">📄 PDF</button>
+        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:13px; color: var(--gave);" id="settlePersonBtn" onclick="settlePersonBalance()">✓ Settle</button>
       </div>
       <div class="list-group" id="personEntriesList"></div>
     </div>
   </div>
 
-  <!-- Add / Edit Entry Bottom Sheet -->
+  <!-- Add / Edit Entry Sheet -->
   <div class="sheet-backdrop" id="entrySheet" onclick="closeOnBackdrop(event, 'entrySheet')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
@@ -1738,13 +1787,16 @@
     </div>
   </div>
 
-  <!-- Calculator Bottom Sheet -->
+  <!-- AUTHENTIC IPHONE CALCULATOR SHEET -->
   <div class="sheet-backdrop" id="calcSheet" onclick="closeOnBackdrop(event, 'calcSheet')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
-      <div class="sheet-header" style="margin-bottom: 6px;">
-        <h3 class="sheet-title" data-i18n="calc">Calculator</h3>
-        <button type="button" class="icon-btn" onclick="closeSheet('calcSheet')">✕</button>
+      <div class="ios-calc-top">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="ios-calc-pill" onclick="toggleCalcHistory()" title="History">☰ History</button>
+          <button type="button" class="ios-calc-pill" style="color:#0A84FF;" onclick="useCalcInEntry()" data-i18n="useInEntry">Use in Entry ↗</button>
+        </div>
+        <button type="button" class="icon-btn" style="background:#1C1C1E; color:#FFFFFF; border-color:rgba(255,255,255,0.14);" onclick="closeSheet('calcSheet')">✕</button>
       </div>
 
       <div class="calc-display">
@@ -1752,34 +1804,30 @@
         <div class="calc-val" id="calcVal">0</div>
       </div>
 
-      <div class="calc-toolbar">
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button type="button" class="calc-tool-btn" onclick="toggleCalcHistory()" title="Calculation History">🕒</button>
-          <button type="button" class="chip" style="padding:5px 11px; font-size:12px;" onclick="useCalcInEntry()" data-i18n="useInEntry">Use in Entry ↗</button>
-        </div>
-        <button type="button" class="calc-tool-btn back" onclick="calcInput('⌫')" title="Backspace">⌫</button>
-      </div>
-
       <div class="calc-history-box" id="calcHistoryBox"></div>
 
       <div class="calc-grid" id="calcKeypad">
-        <button type="button" class="calc-key clr" onclick="calcInput('C')">C</button>
-        <button type="button" class="calc-key op" onclick="calcInput('()')">( )</button>
-        <button type="button" class="calc-key op" onclick="calcInput('%')">%</button>
-        <button type="button" class="calc-key op" onclick="calcInput('/')">÷</button>
+        <button type="button" class="calc-key fn" id="calcClearBtn" onclick="calcClearOrBack()">AC</button>
+        <button type="button" class="calc-key fn" onclick="calcInput('+/-')">+/−</button>
+        <button type="button" class="calc-key fn" onclick="calcInput('%')">%</button>
+        <button type="button" class="calc-key op" data-op="/" onclick="calcInput('/')">÷</button>
+
         <button type="button" class="calc-key" onclick="calcInput('7')">7</button>
         <button type="button" class="calc-key" onclick="calcInput('8')">8</button>
         <button type="button" class="calc-key" onclick="calcInput('9')">9</button>
-        <button type="button" class="calc-key op" onclick="calcInput('*')">×</button>
+        <button type="button" class="calc-key op" data-op="*" onclick="calcInput('*')">×</button>
+
         <button type="button" class="calc-key" onclick="calcInput('4')">4</button>
         <button type="button" class="calc-key" onclick="calcInput('5')">5</button>
         <button type="button" class="calc-key" onclick="calcInput('6')">6</button>
-        <button type="button" class="calc-key op" onclick="calcInput('-')">−</button>
+        <button type="button" class="calc-key op" data-op="-" onclick="calcInput('-')">−</button>
+
         <button type="button" class="calc-key" onclick="calcInput('1')">1</button>
         <button type="button" class="calc-key" onclick="calcInput('2')">2</button>
         <button type="button" class="calc-key" onclick="calcInput('3')">3</button>
-        <button type="button" class="calc-key op" onclick="calcInput('+')">+</button>
-        <button type="button" class="calc-key" onclick="calcInput('+/-')" style="font-size:18px;">+/−</button>
+        <button type="button" class="calc-key op" data-op="+" onclick="calcInput('+')">+</button>
+
+        <button type="button" class="calc-key" style="font-size:20px;" onclick="calcInput('()')">( )</button>
         <button type="button" class="calc-key" onclick="calcInput('0')">0</button>
         <button type="button" class="calc-key" onclick="calcInput('.')">.</button>
         <button type="button" class="calc-key eq" onclick="calcInput('=')">=</button>
@@ -1845,9 +1893,9 @@
         note: 'Note (Optional)',
         saveEntry: 'Save Entry',
         delete: 'Delete Entry',
-        useInEntry: 'Use Amount in Entry',
-        enterPin: 'Enter 4-Digit PIN',
-        forgotPin: 'Forgot PIN?'
+        useInEntry: 'Use in Entry ↗',
+        enterPin: 'Enter Passcode',
+        forgotPin: 'Forgot Passcode?'
       },
       hi: {
         headerTitle: 'खाता और हिसाब',
@@ -1873,9 +1921,9 @@
         note: 'नोट (वैकल्पिक)',
         saveEntry: 'सेव करें',
         delete: 'हटाएं',
-        useInEntry: 'एंट्री में रकम डालें',
-        enterPin: '4-अंकों का पिन डालें',
-        forgotPin: 'पिन भूल गए?'
+        useInEntry: 'एंट्री में डालें ↗',
+        enterPin: '4-अंकों का पासकोड डालें',
+        forgotPin: 'पासकोड भूल गए?'
       }
     };
 
@@ -2032,7 +2080,7 @@
         return true;
       }
 
-      if (manual) showToast('No older local entries found — try GitHub Restore');
+      if (manual) showToast('No older local entries found — try Cloud Restore');
       return false;
     }
 
@@ -2118,7 +2166,7 @@
     function applyPrefsUI() {
       document.body.classList.toggle('light', prefs.theme === 'light');
       document.body.classList.toggle('blurred', !!prefs.blurred);
-      document.getElementById('metaThemeColor').setAttribute('content', prefs.theme === 'light' ? '#F2F3F7' : '#000000');
+      document.getElementById('metaThemeColor').setAttribute('content', prefs.theme === 'light' ? '#F2F2F7' : '#000000');
       document.getElementById('themeBtn').textContent = prefs.theme === 'light' ? '🌙' : '☀️';
       document.getElementById('darkToggle').classList.toggle('on', prefs.theme !== 'light');
       document.getElementById('blurBtn').textContent = prefs.blurred ? '🙈' : '👁️';
@@ -2132,46 +2180,38 @@
       document.getElementById('ghTokenInput').value = prefs.ghToken || '';
 
       const entriesPill = document.getElementById('entriesCountPill');
-      if (entriesPill) entriesPill.textContent = `${entries.length} entries`;
+      if (entriesPill) entriesPill.textContent = `${entries.length} items`;
 
       const storageInfo = document.getElementById('storageSubpageInfo');
-      if (storageInfo) storageInfo.textContent = `${entries.length} entries stored locally`;
+      if (storageInfo) storageInfo.textContent = `${entries.length} entries stored on device`;
 
       const pinSub = document.getElementById('pinStatusSub');
-      if (pinSub) pinSub.textContent = prefs.pin ? 'Active • 4-digit PIN enabled' : 'Off • Protect app on open';
+      if (pinSub) pinSub.textContent = prefs.pin ? 'On' : 'Off';
 
       const passSub = document.getElementById('passkeyStatusSub');
-      if (passSub) passSub.textContent = prefs.passkeyId ? 'Active • Biometric unlock enabled' : 'Off • Fingerprint & Face unlock';
+      if (passSub) passSub.textContent = prefs.passkeyId ? 'On' : 'Off';
 
       const secRowSub = document.getElementById('securityRowSub');
       if (secRowSub) {
-        if (prefs.pin && prefs.passkeyId) secRowSub.textContent = 'PIN & Biometric Lock Active ✓';
-        else if (prefs.pin) secRowSub.textContent = '4-Digit PIN Active ✓';
-        else secRowSub.textContent = 'PIN Lock • Fingerprint & Face • Auto-Lock';
+        if (prefs.pin && prefs.passkeyId) secRowSub.textContent = 'Face ID & Passcode On';
+        else if (prefs.pin) secRowSub.textContent = 'Passcode On';
+        else secRowSub.textContent = 'Off';
       }
 
-      const themeSub = document.getElementById('themeStatusSub');
-      if (themeSub) themeSub.textContent = prefs.theme === 'light' ? 'Light theme active' : 'Dark mode (AMOLED)';
-
       const cloudRowSub = document.getElementById('cloudRowSub');
-      const cloudSubpageStatus = document.getElementById('cloudSubpageStatus');
       if (cloudRowSub) {
         if (!prefs.ghToken) {
           cloudRowSub.className = 'st-row-sub accent';
-          cloudRowSub.textContent = 'Not connected • Tap to setup';
-          if (cloudSubpageStatus) cloudSubpageStatus.textContent = 'Connect GitHub token to sync';
+          cloudRowSub.textContent = 'Not Set Up';
         } else if (prefs.unsynced) {
           cloudRowSub.className = 'st-row-sub warn';
-          cloudRowSub.textContent = 'Unsynced changes • Tap to Backup';
-          if (cloudSubpageStatus) cloudSubpageStatus.textContent = 'Unsynced changes waiting';
+          cloudRowSub.textContent = 'Unsynced Changes';
         } else if (prefs.lastCloudSync) {
           cloudRowSub.className = 'st-row-sub ok';
-          cloudRowSub.textContent = 'Synced ✓ • ' + prefs.lastCloudSync;
-          if (cloudSubpageStatus) cloudSubpageStatus.textContent = 'Last backup: ' + prefs.lastCloudSync;
+          cloudRowSub.textContent = 'Last Backup: ' + prefs.lastCloudSync;
         } else {
           cloudRowSub.className = 'st-row-sub ok';
-          cloudRowSub.textContent = 'Connected ✓ • Ready to sync';
-          if (cloudSubpageStatus) cloudSubpageStatus.textContent = 'Connected to GitHub Gist';
+          cloudRowSub.textContent = 'Connected';
         }
       }
 
@@ -2181,7 +2221,7 @@
       const statusEl = document.getElementById('backupStatusText');
       if (statusEl) {
         if (prefs.unsynced && prefs.ghToken) {
-          statusEl.innerHTML = '<span style="color: var(--warn);">●</span><span>Unsynced • Tap for Backup</span>';
+          statusEl.innerHTML = '<span style="color: var(--warn);">●</span><span>Unsynced • Tap to Back Up</span>';
         } else if (prefs.lastCloudSync) {
           statusEl.innerHTML = `<span style="color: var(--gave);">☁️</span><span>Synced ${escapeHtml(prefs.lastCloudSync)}</span>`;
         } else {
@@ -2205,13 +2245,15 @@
 
       const bar = document.getElementById('settingsStickyBar');
       const titleEl = document.getElementById('settingsCompactTitle');
+      const backLbl = document.getElementById('iosBackLabel');
       const titles = {
-        cloud: 'Cloud Sync',
-        security: 'Security & Privacy',
-        storage: 'Storage & Data'
+        cloud: 'Cloud Backup',
+        security: 'Face ID & Passcode',
+        storage: 'PayNote Storage'
       };
       if (bar) bar.classList.add('subpage');
       if (titleEl) titleEl.textContent = titles[name] || 'Settings';
+      if (backLbl) backLbl.textContent = 'Settings';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2222,8 +2264,10 @@
         document.getElementById('settingsMainList').style.display = 'block';
         const bar = document.getElementById('settingsStickyBar');
         const titleEl = document.getElementById('settingsCompactTitle');
+        const backLbl = document.getElementById('iosBackLabel');
         if (bar) bar.classList.remove('subpage');
         if (titleEl) titleEl.textContent = I18N[prefs.lang]?.settings || 'Settings';
+        if (backLbl) backLbl.textContent = 'Ledger';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         switchTab('people');
@@ -2241,13 +2285,17 @@
           if (match) visibleCount++;
         });
         group.classList.toggle('hidden-group', visibleCount === 0);
+        const prevHeader = group.previousElementSibling;
+        if (prevHeader && prevHeader.classList.contains('ios-group-header')) {
+          prevHeader.style.display = visibleCount === 0 ? 'none' : 'block';
+        }
       });
     }
 
     window.addEventListener('scroll', () => {
       const bar = document.getElementById('settingsStickyBar');
       if (bar && currentTab === 'settings') {
-        bar.classList.toggle('scrolled', window.scrollY > 56);
+        bar.classList.toggle('scrolled', window.scrollY > 44);
       }
     }, { passive: true });
 
@@ -2259,7 +2307,7 @@
         return;
       }
       if (navigator.onLine === false) {
-        showToast('No internet connection — saved locally ✓');
+        showToast('Offline — saved locally ✓');
         return;
       }
       backupToGist();
@@ -2338,7 +2386,9 @@
         document.querySelectorAll('.st-subpanel').forEach(p => p.classList.remove('active'));
         document.getElementById('settingsMainList').style.display = 'block';
         const bar = document.getElementById('settingsStickyBar');
+        const backLbl = document.getElementById('iosBackLabel');
         if (bar) bar.classList.remove('subpage');
+        if (backLbl) backLbl.textContent = 'Ledger';
         document.getElementById('ghTokenInput').value = prefs.ghToken || '';
         document.getElementById('settingsSearchInput').value = '';
         filterSettingsRows();
@@ -2458,7 +2508,7 @@
         document.getElementById('listCount').textContent = `(${people.length})`;
 
         if (!people.length) {
-          listEl.innerHTML = `<div class="empty-state">${prefs.lang === 'hi' ? 'कोई रिकॉर्ड नहीं मिला। पुराना डेटा लाने के लिए ⚙️ Settings → Cloud Sync दबाएं या "+ जोड़ें" से नई एंट्री करें।' : 'No records yet. Tap ⚙️ Settings → Cloud Sync for old data, or tap "+ Add" to create an entry.'}</div>`;
+          listEl.innerHTML = `<div class="empty-state">${prefs.lang === 'hi' ? 'कोई रिकॉर्ड नहीं मिला। पुराना डेटा लाने के लिए ⚙️ Settings → Cloud Backup दबाएं या "+ जोड़ें" से नई एंट्री करें।' : 'No records yet. Tap ⚙️ Settings → Cloud Backup for old data, or tap "+ Add" to create an entry.'}</div>`;
           return;
         }
 
@@ -2505,7 +2555,7 @@
       const isExpense = e.type === 'expense';
       const isGave = e.type === 'gave';
       const color = isExpense ? 'var(--warn)' : isGave ? 'var(--gave)' : 'var(--took)';
-      const softBg = isExpense ? 'rgba(251, 191, 36, 0.15)' : isGave ? 'var(--gave-soft)' : 'var(--took-soft)';
+      const softBg = isExpense ? 'rgba(255, 159, 10, 0.16)' : isGave ? 'var(--gave-soft)' : 'var(--took-soft)';
       const iconSym = isExpense ? '🧾' : isGave ? '↗' : '↙';
       const label = isExpense
         ? (prefs.lang === 'hi' ? 'मेरा खर्च' : 'Expense')
@@ -2636,7 +2686,7 @@
         : bal < 0
           ? `To Give: ${fmt(Math.abs(bal))}`
           : 'Settled (0)';
-      const statusColor = bal > 0 ? '#059669' : bal < 0 ? '#E11D48' : '#444444';
+      const statusColor = bal > 0 ? '#28CD41' : bal < 0 ? '#FF3B30' : '#444444';
 
       const rowsHtml = withBal.slice().reverse().map((x, idx) => {
         const e = x.entry;
@@ -2647,8 +2697,8 @@
             <td style="padding: 9px 6px; font-size: 12.5px;">${idx + 1}</td>
             <td style="padding: 9px 6px; font-size: 12.5px; white-space: nowrap;">${escapeHtml(e.date || '')}</td>
             <td style="padding: 9px 6px; font-size: 12.5px;">${escapeHtml(e.mode || 'Cash')}${e.note ? ' • ' + escapeHtml(e.note) : ''}</td>
-            <td style="padding: 9px 6px; font-size: 12.5px; text-align: right; color: #059669; font-weight: 700;">${isGave ? fmt(e.amount) : '-'}</td>
-            <td style="padding: 9px 6px; font-size: 12.5px; text-align: right; color: #E11D48; font-weight: 700;">${!isGave ? fmt(e.amount) : '-'}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px; text-align: right; color: #28CD41; font-weight: 700;">${isGave ? fmt(e.amount) : '-'}</td>
+            <td style="padding: 9px 6px; font-size: 12.5px; text-align: right; color: #FF3B30; font-weight: 700;">${!isGave ? fmt(e.amount) : '-'}</td>
             <td style="padding: 9px 6px; font-size: 12.5px; text-align: right; font-weight: 700;">${balStr}</td>
           </tr>
         `;
@@ -2659,7 +2709,7 @@
         <div style="max-width: 680px; margin: 0 auto;">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111; padding-bottom: 12px; margin-bottom: 14px;">
             <div>
-              <div style="font-size: 12px; font-weight: 800; color: #0381FE; letter-spacing: 0.4px;">PAYNOTE • PERSONAL HISTORY</div>
+              <div style="font-size: 12px; font-weight: 800; color: #007AFF; letter-spacing: 0.4px;">PAYNOTE • PERSONAL HISTORY</div>
               <h2 style="margin: 4px 0 2px; font-size: 22px;">${escapeHtml(activePersonName)}</h2>
               <div style="font-size: 12px; color: #555;">Generated on ${todayStr()} • Total Entries: ${withBal.length}</div>
             </div>
@@ -2672,11 +2722,11 @@
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;">
             <div style="border: 1px solid #ddd; border-radius: 10px; padding: 10px 12px;">
               <div style="font-size: 11px; color: #666; font-weight: 700;">I GAVE</div>
-              <div style="font-size: 16px; font-weight: 800; color: #059669; margin-top: 2px;">${fmt(gave)}</div>
+              <div style="font-size: 16px; font-weight: 800; color: #28CD41; margin-top: 2px;">${fmt(gave)}</div>
             </div>
             <div style="border: 1px solid #ddd; border-radius: 10px; padding: 10px 12px;">
               <div style="font-size: 11px; color: #666; font-weight: 700;">TOOK FROM ME</div>
-              <div style="font-size: 16px; font-weight: 800; color: #E11D48; margin-top: 2px;">${fmt(took)}</div>
+              <div style="font-size: 16px; font-weight: 800; color: #FF3B30; margin-top: 2px;">${fmt(took)}</div>
             </div>
             <div style="border: 1px solid #ddd; border-radius: 10px; padding: 10px 12px;">
               <div style="font-size: 11px; color: #666; font-weight: 700;">CLOSING BALANCE</div>
@@ -2862,7 +2912,9 @@
       showToast('Deleted');
     }
 
-    // Calculator
+    // ============================================================
+    // AUTHENTIC IPHONE CALCULATOR LOGIC (AC / Backspace + Live Eval)
+    // ============================================================
     let calcJustEvaluated = false;
     let calcHistory = [];
 
@@ -2894,29 +2946,68 @@
         .replace(/([+−×÷%()])/g, '<span class="op-hl">$1</span>');
     }
 
+    function highlightSelectedOp() {
+      const lastChar = calcBuffer.slice(-1);
+      document.querySelectorAll('#calcKeypad .calc-key.op').forEach(btn => {
+        btn.classList.toggle('selected', !calcJustEvaluated && btn.getAttribute('data-op') === lastChar);
+      });
+    }
+
     function renderCalcDisplay() {
       const exprEl = document.getElementById('calcExpr');
       const valEl = document.getElementById('calcVal');
+      const clrBtn = document.getElementById('calcClearBtn');
+
+      if (clrBtn) {
+        clrBtn.textContent = (!calcBuffer || calcJustEvaluated) ? 'AC' : '⌫';
+      }
+
+      highlightSelectedOp();
 
       if (!calcBuffer) {
         exprEl.innerHTML = '';
         valEl.textContent = '0';
-        valEl.classList.remove('final');
+        valEl.className = 'calc-val';
         return;
       }
 
       if (calcJustEvaluated) {
+        const formatted = fmt(Number(calcBuffer));
+        valEl.textContent = formatted;
+        valEl.className = formatted.length > 9 ? 'calc-val compact' : 'calc-val';
+        return;
+      }
+
+      const hasOperator = /[+\-*/%()]/.test(calcBuffer.slice(1));
+      if (!hasOperator) {
         exprEl.innerHTML = '';
-        valEl.textContent = fmt(Number(calcBuffer));
-        valEl.classList.add('final');
+        const num = Number(calcBuffer);
+        const text = isNaN(num) ? calcBuffer : (calcBuffer.endsWith('.') ? fmt(num) + '.' : fmt(num));
+        valEl.textContent = text;
+        valEl.className = text.length > 9 ? 'calc-val compact' : 'calc-val';
         return;
       }
 
       exprEl.innerHTML = formatCalcExprHtml(calcBuffer);
-      valEl.classList.remove('final');
       const live = evalCalcSafe(calcBuffer);
-      const hasOperator = /[+\-*/%()]/.test(calcBuffer.slice(1));
-      valEl.textContent = (live !== null && hasOperator) ? fmt(live) : '';
+      if (live !== null) {
+        const liveTxt = fmt(live);
+        valEl.textContent = liveTxt;
+        valEl.className = 'calc-val preview';
+      } else {
+        valEl.textContent = '';
+      }
+    }
+
+    function calcClearOrBack() {
+      if (!calcBuffer || calcJustEvaluated) {
+        calcBuffer = '';
+        calcJustEvaluated = false;
+        document.getElementById('calcExpr').innerHTML = '';
+      } else {
+        calcBuffer = calcBuffer.slice(0, -1);
+      }
+      renderCalcDisplay();
     }
 
     function toggleCalcHistory() {
@@ -2926,17 +3017,17 @@
       pad.style.display = isOpen ? 'none' : 'grid';
       if (isOpen) {
         if (!calcHistory.length) {
-          box.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-secondary); font-size:13px;">No calculation history yet</div>';
+          box.innerHTML = '<div style="text-align:center; padding:28px; color:rgba(235,235,245,0.5); font-size:14px;">No History</div>';
         } else {
           box.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:2px 4px 8px; border-bottom:1px solid var(--border); margin-bottom:4px;">
-              <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">History</span>
-              <button type="button" class="chip" style="padding:4px 10px; font-size:11px; color:var(--took);" onclick="clearCalcHistory()">Clear</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:2px 2px 8px; border-bottom:0.5px solid rgba(255,255,255,0.12); margin-bottom:4px;">
+              <span style="font-size:13px; font-weight:600; color:rgba(235,235,245,0.6);">Recent</span>
+              <button type="button" style="border:none; background:transparent; color:#FF453A; font-size:13px; font-weight:600; cursor:pointer;" onclick="clearCalcHistory()">Clear</button>
             </div>
           ` + calcHistory.map(h => `
             <div class="calc-hist-item" onclick="pickCalcHistory('${escapeAttr(h.res)}')">
-              <div style="font-size:13px; color:var(--text-secondary);">${formatCalcExprHtml(h.expr)}</div>
-              <div style="font-size:18px; font-weight:800; color:#34D399;">= ${fmt(Number(h.res))}</div>
+              <div style="font-size:13px; color:rgba(235,235,245,0.55);">${formatCalcExprHtml(h.expr)}</div>
+              <div style="font-size:20px; font-weight:600; color:#FF9F0A;">${fmt(Number(h.res))}</div>
             </div>
           `).join('');
         }
@@ -2958,18 +3049,6 @@
     }
 
     function calcInput(k) {
-      if (k === 'C') {
-        calcBuffer = '';
-        calcJustEvaluated = false;
-        renderCalcDisplay();
-        return;
-      }
-      if (k === '⌫') {
-        if (calcJustEvaluated) calcJustEvaluated = false;
-        calcBuffer = calcBuffer.slice(0, -1);
-        renderCalcDisplay();
-        return;
-      }
       if (k === '()') {
         if (calcJustEvaluated) {
           calcBuffer = '(';
@@ -3007,6 +3086,7 @@
           return;
         }
         if (/[+\-*/%()]/.test(calcBuffer)) {
+          document.getElementById('calcExpr').innerHTML = formatCalcExprHtml(calcBuffer);
           calcHistory.unshift({ expr: calcBuffer, res: String(res) });
           calcHistory = calcHistory.slice(0, 20);
         }
@@ -3019,7 +3099,10 @@
       const isOp = ['+', '-', '*', '/', '%'].includes(k);
       if (calcJustEvaluated) {
         calcJustEvaluated = false;
-        if (!isOp) calcBuffer = '';
+        if (!isOp) {
+          calcBuffer = '';
+          document.getElementById('calcExpr').innerHTML = '';
+        }
       }
 
       if (isOp && /[+\-*/]$/.test(calcBuffer)) {
@@ -3056,7 +3139,7 @@
       prefs.ghToken = t;
       savePrefs();
       showToast(t ? 'Token saved ✓' : 'Token cleared');
-      setCloudStatus(t ? 'Token saved. Tap Restore to load old data or Backup to upload.' : 'No token saved.');
+      setCloudStatus(t ? 'Token saved. Tap Restore to load old data or Back Up Now.' : 'No token saved.');
     }
 
     function findBestPaynoteGist(gists) {
@@ -3241,10 +3324,10 @@
           return `
             <div class="gist-pick-item" onclick="restoreFromGist('${escapeAttr(g.id)}')">
               <div style="min-width:0;">
-                <div style="font-weight:700; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(fname)}</div>
+                <div style="font-weight:600; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(fname)}</div>
                 <div style="font-size:11.5px; color:var(--text-secondary);">${escapeHtml(g.description || 'No description')} • ${dt}</div>
               </div>
-              <span style="color:var(--accent); font-weight:800; font-size:12px;">Restore</span>
+              <span style="color:var(--accent); font-weight:600; font-size:13px;">Restore</span>
             </div>
           `;
         }).join('');
@@ -3325,13 +3408,13 @@
     }
 
     async function confirmPinSetup() {
-      if (!/^\d{4}$/.test(setupPinBuffer)) return showToast('Tap 4 digits on keypad');
+      if (!/^\d{4}$/.test(setupPinBuffer)) return showToast('Enter 4 digits');
       const rec = (document.getElementById('setupRecoveryInput').value || 'paynote').trim().toLowerCase();
       prefs.pin = setupPinBuffer;
       prefs.recovery = rec || 'paynote';
       savePrefs();
       closeSheet('pinSetupSheet');
-      showToast('PIN enabled ✓');
+      showToast('Passcode enabled ✓');
 
       if (pendingPasskeyAfterPin) {
         pendingPasskeyAfterPin = false;
@@ -3345,7 +3428,7 @@
         prefs.recovery = '';
         prefs.passkeyId = '';
         savePrefs();
-        showToast('PIN & Passkey disabled');
+        showToast('Passcode disabled');
       } else {
         openPinSetupSheet(false);
       }
@@ -3383,10 +3466,10 @@
         if (cred && cred.rawId) {
           prefs.passkeyId = bufToB64Url(cred.rawId);
           savePrefs();
-          showToast('Fingerprint & Face enabled ✓');
+          showToast('Face ID / Touch ID enabled ✓');
         }
       } catch (err) {
-        showToast('Passkey setup cancelled or unavailable');
+        showToast('Biometric setup cancelled or unavailable');
       }
     }
 
@@ -3394,12 +3477,12 @@
       if (prefs.passkeyId) {
         prefs.passkeyId = '';
         savePrefs();
-        showToast('Fingerprint & Face disabled');
+        showToast('Face ID / Touch ID disabled');
         return;
       }
 
       if (!window.PublicKeyCredential || !navigator.credentials) {
-        return showToast('Passkey is not supported on this browser');
+        return showToast('Not supported on this browser');
       }
 
       if (!prefs.pin) {
@@ -3435,7 +3518,7 @@
           showToast('Unlocked ✓');
         }
       } catch (_) {
-        showToast('Use 4-digit PIN or tap Fingerprint / Face');
+        showToast('Enter Passcode or tap Face ID');
       }
     }
 
@@ -3473,7 +3556,7 @@
           void dotsWrap.offsetWidth;
           dotsWrap.classList.add('shake');
           if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
-          showToast('Wrong PIN');
+          showToast('Incorrect Passcode');
           pinInputBuffer = '';
           dots.forEach(d => d.classList.remove('filled'));
         }
@@ -3487,7 +3570,7 @@
         prefs.passkeyId = '';
         savePrefs();
         document.getElementById('pinOverlay').classList.remove('open');
-        showToast('PIN & Passkey removed');
+        showToast('Passcode removed');
       } else {
         showToast('Incorrect recovery word');
       }
