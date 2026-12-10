@@ -19,8 +19,8 @@
       --switch-off: #39393D;
       --switch-on: #30D158;
       --border: rgba(255, 255, 255, 0.11);
-      --glass: rgba(28, 28, 30, 0.76);
-      --glass-strong: rgba(36, 36, 38, 0.86);
+      --glass: rgba(28, 28, 30, 0.78);
+      --glass-strong: rgba(36, 36, 38, 0.88);
       --text: #FFFFFF;
       --text-secondary: rgba(235, 235, 245, 0.62);
       --text-muted: rgba(235, 235, 245, 0.36);
@@ -50,8 +50,8 @@
       --switch-off: #E9E9EA;
       --switch-on: #34C759;
       --border: rgba(60, 60, 67, 0.14);
-      --glass: rgba(255, 255, 255, 0.78);
-      --glass-strong: rgba(255, 255, 255, 0.9);
+      --glass: rgba(255, 255, 255, 0.8);
+      --glass-strong: rgba(255, 255, 255, 0.92);
       --text: #000000;
       --text-secondary: rgba(60, 60, 67, 0.64);
       --text-muted: rgba(60, 60, 67, 0.36);
@@ -92,14 +92,8 @@
     }
 
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes shakeX {
@@ -195,9 +189,7 @@
       display: none;
     }
 
-    .sync-dot.visible {
-      display: block;
-    }
+    .sync-dot.visible { display: block; }
 
     .hero-title {
       font-size: 34px;
@@ -207,7 +199,6 @@
       line-height: 1.12;
     }
 
-    /* iOS Dynamic Island / Liquid Glass Status Pill */
     .now-bar-pill {
       display: inline-flex;
       align-items: center;
@@ -226,9 +217,7 @@
       transition: transform 0.14s var(--ease-spring);
     }
 
-    .now-bar-pill:active {
-      transform: scale(0.96);
-    }
+    .now-bar-pill:active { transform: scale(0.96); }
 
     /* iOS Summary Card */
     .summary-card {
@@ -240,14 +229,14 @@
       animation: fadeSlideUp 0.34s var(--ease-spring) both;
     }
 
-    /* iOS Segmented Control for Period */
+    /* iOS Segmented Control for Period (4 tabs including Custom) */
     .period-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: var(--surface-elevated);
       padding: 2.5px;
       border-radius: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       gap: 2px;
     }
 
@@ -256,11 +245,12 @@
       background: transparent;
       color: var(--text);
       border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 12.5px;
+      padding: 6px 4px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
     }
 
     .period-btn.active {
@@ -268,8 +258,32 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
 
-    body:not(.light) .period-btn.active {
-      background: #3A3A3C;
+    body:not(.light) .period-btn.active { background: #3A3A3C; }
+
+    .custom-range-bar {
+      display: none;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      background: var(--surface-elevated);
+      padding: 7px 10px;
+      border-radius: 12px;
+      animation: fadeSlideUp 0.2s var(--ease-spring) both;
+    }
+
+    .custom-range-bar.open { display: grid; }
+
+    .custom-range-bar input[type="date"] {
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      width: 100%;
+      outline: none;
     }
 
     .net-label {
@@ -291,9 +305,7 @@
       transition: filter 0.2s ease;
     }
 
-    .blurred .sensitive-num {
-      filter: blur(8px);
-    }
+    .blurred .sensitive-num { filter: blur(8px); }
 
     .split-grid {
       display: grid;
@@ -329,7 +341,24 @@
       font-weight: 700;
     }
 
-    /* iOS Search & Filter Card */
+    .expense-banner {
+      margin-top: 10px;
+      background: var(--surface-elevated);
+      border-radius: var(--radius-lg);
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+
+    .expense-banner:active {
+      background: var(--surface-press);
+      transform: scale(0.985);
+    }
+
+    /* Search & Filter */
     .search-card {
       background: transparent;
       margin-bottom: 12px;
@@ -352,7 +381,7 @@
       border: none;
       background: transparent;
       color: var(--text);
-      font-size: 16px;
+      font-size: 15.5px;
       width: 100%;
       outline: none;
     }
@@ -365,27 +394,22 @@
       padding-bottom: 2px;
     }
 
-    .chip-scroll::-webkit-scrollbar {
-      display: none;
-    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
 
     .chip {
-      border: none;
+      border: 0.5px solid var(--border);
       border-radius: var(--radius-pill);
       padding: 6px 13px;
       font-size: 13px;
       font-weight: 600;
       background: var(--surface);
       color: var(--text-secondary);
-      border: 0.5px solid var(--border);
       white-space: nowrap;
       cursor: pointer;
       transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
     }
 
-    .chip:active, .period-btn:active, .sort-pill:active, .preset-btn:active {
-      transform: scale(0.94);
-    }
+    .chip:active, .period-btn:active, .sort-pill:active, .preset-btn:active { transform: scale(0.94); }
 
     .chip.active {
       background: var(--accent);
@@ -435,9 +459,7 @@
       transition: background 0.14s ease;
     }
 
-    .list-item:active {
-      background: var(--surface-press);
-    }
+    .list-item:active { background: var(--surface-press); }
 
     .list-item + .list-item::before {
       content: "";
@@ -470,9 +492,7 @@
       flex-shrink: 0;
     }
 
-    .item-info {
-      min-width: 0;
-    }
+    .item-info { min-width: 0; }
 
     .item-name {
       font-size: 16px;
@@ -525,16 +545,14 @@
     }
 
     /* ============================================================
-       IPHONE (iOS 26) SETTINGS VIEW
+       IPHONE SETTINGS VIEW
        ============================================================ */
     .settings-view {
       display: none;
       animation: fadeSlideUp 0.24s var(--ease-spring) both;
     }
 
-    .settings-view.active {
-      display: block;
-    }
+    .settings-view.active { display: block; }
 
     .ios-nav-bar {
       position: sticky;
@@ -551,9 +569,7 @@
       transition: border-color 0.2s ease;
     }
 
-    .ios-nav-bar.scrolled {
-      border-bottom-color: var(--border);
-    }
+    .ios-nav-bar.scrolled { border-bottom-color: var(--border); }
 
     .ios-back-btn {
       border: none;
@@ -568,9 +584,7 @@
       cursor: pointer;
     }
 
-    .ios-back-btn:active {
-      opacity: 0.55;
-    }
+    .ios-back-btn:active { opacity: 0.55; }
 
     .ios-nav-center {
       font-size: 17px;
@@ -580,13 +594,9 @@
     }
 
     .ios-nav-bar.scrolled .ios-nav-center,
-    .ios-nav-bar.subpage .ios-nav-center {
-      opacity: 1;
-    }
+    .ios-nav-bar.subpage .ios-nav-center { opacity: 1; }
 
-    .ios-large-header {
-      padding: 4px 2px 12px;
-    }
+    .ios-large-header { padding: 4px 2px 12px; }
 
     .ios-large-title {
       font-size: 34px;
@@ -624,14 +634,6 @@
       padding: 0 14px 6px;
     }
 
-    .ios-group-footer {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      padding: 6px 14px 16px;
-      line-height: 1.4;
-    }
-
-    /* Apple Settings 29x29 Rounded Square Icon */
     .ios-icon-box {
       width: 30px;
       height: 30px;
@@ -659,9 +661,7 @@
       margin-bottom: 18px;
     }
 
-    .st-card.hidden-group {
-      display: none;
-    }
+    .st-card.hidden-group { display: none; }
 
     .st-row {
       display: flex;
@@ -675,13 +675,8 @@
       transition: background 0.12s ease;
     }
 
-    .st-row.hidden-row {
-      display: none;
-    }
-
-    .st-row:active {
-      background: var(--surface-press);
-    }
+    .st-row.hidden-row { display: none; }
+    .st-row:active { background: var(--surface-press); }
 
     .st-row + .st-row:not(.hidden-row)::before {
       content: "";
@@ -701,10 +696,7 @@
       flex: 1;
     }
 
-    .st-row-text {
-      min-width: 0;
-      flex: 1;
-    }
+    .st-row-text { min-width: 0; flex: 1; }
 
     .st-row-title {
       font-size: 16px;
@@ -748,11 +740,8 @@
       animation: fadeSlideUp 0.22s var(--ease-spring) both;
     }
 
-    .st-subpanel.active {
-      display: block;
-    }
+    .st-subpanel.active { display: block; }
 
-    /* Native iOS Green Toggle Switch */
     .app-switch {
       width: 51px;
       height: 31px;
@@ -778,15 +767,10 @@
       transition: transform 0.24s var(--ease-spring);
     }
 
-    .app-switch.on {
-      background: var(--switch-on);
-    }
+    .app-switch.on { background: var(--switch-on); }
+    .app-switch.on::after { transform: translateX(20px); }
 
-    .app-switch.on::after {
-      transform: translateX(20px);
-    }
-
-    /* iOS 26 Liquid Glass Floating Tab Bar */
+    /* Liquid Glass Floating Tab Bar */
     .bottom-dock-wrap {
       position: fixed;
       left: 0;
@@ -832,14 +816,8 @@
       transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
 
-    .dock-tab:active {
-      transform: scale(0.92);
-    }
-
-    .dock-tab.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .dock-tab:active { transform: scale(0.92); }
+    .dock-tab.active { background: var(--accent-soft); color: var(--accent); }
 
     .dock-fab {
       border: none;
@@ -858,9 +836,7 @@
       flex-shrink: 0;
     }
 
-    .dock-fab:active {
-      transform: scale(0.94);
-    }
+    .dock-fab:active { transform: scale(0.94); }
 
     /* iOS Sheet Modals */
     .sheet-backdrop {
@@ -878,6 +854,8 @@
     }
 
     #personSheet { z-index: 60; }
+    #expenseBreakdownSheet { z-index: 68; }
+    #settleSheet { z-index: 72; }
     #entrySheet { z-index: 75; }
     #calcSheet { z-index: 80; }
     #pinSetupSheet { z-index: 85; }
@@ -932,7 +910,6 @@
       margin: 0;
     }
 
-    /* iOS Segmented Control */
     .seg-control {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -1032,8 +1009,8 @@
 
     .action-row-4 {
       display: grid;
-      grid-template-columns: 1.15fr 1fr 0.9fr 1fr;
-      gap: 7px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-bottom: 14px;
     }
 
@@ -1049,7 +1026,7 @@
     }
 
     /* ============================================================
-       AUTHENTIC IPHONE (iOS 18 / iOS 26) CALCULATOR
+       AUTHENTIC IPHONE CALCULATOR
        ============================================================ */
     #calcSheet .bottom-sheet {
       background: #000000;
@@ -1078,9 +1055,7 @@
       gap: 5px;
     }
 
-    .ios-calc-pill:active {
-      background: #2C2C2E;
-    }
+    .ios-calc-pill:active { background: #2C2C2E; }
 
     .calc-display {
       padding: 14px 8px 16px;
@@ -1101,9 +1076,7 @@
       letter-spacing: -0.3px;
     }
 
-    .calc-expr .op-hl {
-      color: #FF9F0A;
-    }
+    .calc-expr .op-hl { color: #FF9F0A; }
 
     .calc-val {
       font-size: 56px;
@@ -1115,9 +1088,7 @@
       word-break: break-all;
     }
 
-    .calc-val.compact {
-      font-size: 40px;
-    }
+    .calc-val.compact { font-size: 40px; }
 
     .calc-val.preview {
       font-size: 32px;
@@ -1169,12 +1140,8 @@
       transition: filter 0.1s ease, transform 0.08s ease;
     }
 
-    .calc-key:active {
-      filter: brightness(1.45);
-      transform: scale(0.95);
-    }
+    .calc-key:active { filter: brightness(1.45); transform: scale(0.95); }
 
-    /* iPhone Light Gray Function Keys */
     .calc-key.fn {
       background: #A5A5A5;
       color: #000000;
@@ -1182,11 +1149,8 @@
       font-weight: 500;
     }
 
-    .calc-key.fn:active {
-      filter: brightness(1.22);
-    }
+    .calc-key.fn:active { filter: brightness(1.22); }
 
-    /* iPhone Vibrant Orange Operator Keys */
     .calc-key.op, .calc-key.eq {
       background: #FF9F0A;
       color: #FFFFFF;
@@ -1274,7 +1238,7 @@
       background: var(--surface-press);
     }
 
-    /* iOS Dynamic Island Toast */
+    /* Dynamic Island Toast with Undo Button */
     .toast {
       position: fixed;
       top: calc(12px + env(safe-area-inset-top));
@@ -1284,13 +1248,16 @@
       background: #1C1C1E;
       color: #FFFFFF;
       border: 0.5px solid rgba(255, 255, 255, 0.16);
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: var(--radius-pill);
       font-size: 13.5px;
       font-weight: 600;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       z-index: 120;
       max-width: 92vw;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       text-align: center;
       transition: transform 0.34s var(--ease-bounce), opacity 0.22s ease;
     }
@@ -1298,6 +1265,17 @@
     .toast.show {
       transform: translateX(-50%) translateY(0) scale(1);
       opacity: 1;
+    }
+
+    .toast-undo-btn {
+      border: none;
+      background: #0A84FF;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .gist-pick-item {
@@ -1356,7 +1334,7 @@
             <span>PayNote</span>
           </span>
           <div class="quick-icon-row">
-            <button type="button" class="icon-btn" id="quickSyncBtn" onclick="quickCloudSync()" title="iCloud / GitHub Sync">
+            <button type="button" class="icon-btn" id="quickSyncBtn" onclick="quickCloudSync()" title="Cloud Sync">
               <span>☁️</span>
               <span class="sync-dot" id="syncDot"></span>
             </button>
@@ -1375,10 +1353,18 @@
       <!-- Net Summary Card -->
       <section class="summary-card">
         <div class="period-tabs">
-          <button type="button" class="period-btn active" data-period="all" onclick="setPeriod('all', this)" data-i18n="allTime">All Time</button>
-          <button type="button" class="period-btn" data-period="month" onclick="setPeriod('month', this)" data-i18n="thisMonth">This Month</button>
+          <button type="button" class="period-btn active" data-period="all" onclick="setPeriod('all', this)" data-i18n="allTime">All</button>
+          <button type="button" class="period-btn" data-period="month" onclick="setPeriod('month', this)" data-i18n="thisMonth">Month</button>
           <button type="button" class="period-btn" data-period="today" onclick="setPeriod('today', this)" data-i18n="today">Today</button>
+          <button type="button" class="period-btn" data-period="custom" onclick="setPeriod('custom', this)" data-i18n="custom">Custom</button>
         </div>
+
+        <div class="custom-range-bar" id="customRangeBar">
+          <input type="date" id="rangeStartInput" onchange="render()" />
+          <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">to</span>
+          <input type="date" id="rangeEndInput" onchange="render()" />
+        </div>
+
         <div class="net-label">
           <span data-i18n="netBalance">Net Balance</span>
           <span id="netStatusBadge" style="color: var(--accent);">Settled</span>
@@ -1394,9 +1380,12 @@
             <span class="split-val sensitive-num" id="totalTook">0</span>
           </div>
         </div>
-        <div style="margin-top: 10px; background: var(--surface-elevated); border-radius: var(--radius-lg); padding: 10px 13px; display: flex; align-items: center; justify-content: space-between;">
+        <div class="expense-banner" onclick="openExpenseBreakdown()" title="Tap for Expense Breakdown">
           <span class="split-tag" style="color: var(--warn);"><span class="dot" style="background: var(--warn);"></span><span data-i18n="myExpense">My Expense</span></span>
-          <span class="sensitive-num" style="font-size: 16px; font-weight: 700; color: var(--warn);" id="totalExpense">0</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="sensitive-num" style="font-size: 16px; font-weight: 700; color: var(--warn);" id="totalExpense">0</span>
+            <span style="color:var(--text-muted); font-size:16px;">›</span>
+          </div>
         </div>
       </section>
 
@@ -1404,7 +1393,7 @@
       <section class="search-card">
         <div class="search-row">
           <span style="opacity:0.6;">🔍</span>
-          <input type="text" id="searchInput" placeholder="Search" oninput="render()" />
+          <input type="text" id="searchInput" placeholder="Search name, note, or >500" oninput="render()" />
         </div>
         <div class="chip-scroll">
           <button type="button" class="chip active" data-filter="all" onclick="setFilter('all', this)" data-i18n="all">All</button>
@@ -1428,7 +1417,7 @@
     </div>
 
     <!-- ============================================================
-         IPHONE (iOS 26) SETTINGS VIEW
+         IPHONE SETTINGS VIEW
          ============================================================ -->
     <div class="settings-view" id="settingsView">
       <div class="ios-nav-bar" id="settingsStickyBar">
@@ -1451,7 +1440,6 @@
           <input type="text" id="settingsSearchInput" placeholder="Search" oninput="filterSettingsRows()" />
         </div>
 
-        <!-- Group 1: Cloud Backup -->
         <div class="ios-group-header">Cloud &amp; Backup</div>
         <div class="st-card" data-settings-group>
           <div class="st-row" data-keywords="cloud github backup restore sync token gist" onclick="openSettingsSubpage('cloud')">
@@ -1466,7 +1454,6 @@
           </div>
         </div>
 
-        <!-- Group 2: Face ID, Passcode & Privacy -->
         <div class="ios-group-header">Privacy &amp; Security</div>
         <div class="st-card" data-settings-group>
           <div class="st-row" data-keywords="security privacy passcode pin lock face id touch biometric auto lock" onclick="openSettingsSubpage('security')">
@@ -1491,7 +1478,6 @@
           </div>
         </div>
 
-        <!-- Group 3: Display & General -->
         <div class="ios-group-header">General</div>
         <div class="st-card" data-settings-group>
           <div class="st-row" data-keywords="display dark mode light appearance theme" onclick="toggleTheme()">
@@ -1518,15 +1504,14 @@
           </div>
         </div>
 
-        <!-- Group 4: Storage & Data -->
         <div class="ios-group-header">Data &amp; Recovery</div>
         <div class="st-card" data-settings-group>
-          <div class="st-row" data-keywords="storage data export import json snapshot recover old" onclick="openSettingsSubpage('storage')">
+          <div class="st-row" data-keywords="storage data export import json csv excel snapshot recover old" onclick="openSettingsSubpage('storage')">
             <div class="st-row-left">
               <div class="ios-icon-box ios-orange">💾</div>
               <div class="st-row-text">
                 <div class="st-row-title">PayNote Storage</div>
-                <div class="st-row-sub" id="storageRowSub">Export, Import &amp; Recovery</div>
+                <div class="st-row-sub" id="storageRowSub">Export JSON / CSV, Import &amp; Recovery</div>
               </div>
             </div>
             <span class="st-chevron">›</span>
@@ -1609,7 +1594,7 @@
         <div class="ios-large-header">
           <h2 class="ios-large-title" style="font-size: 28px;">PayNote Storage</h2>
         </div>
-        <div class="ios-group-header" id="storageSubpageInfo">0 entries stored on iPhone / device</div>
+        <div class="ios-group-header" id="storageSubpageInfo">0 entries stored on device</div>
 
         <div class="st-card">
           <div class="st-row" onclick="exportJson()">
@@ -1617,6 +1602,16 @@
               <div class="ios-icon-box ios-green">⬇️</div>
               <div class="st-row-text">
                 <div class="st-row-title">Export Backup (JSON)</div>
+              </div>
+            </div>
+            <span class="st-chevron">›</span>
+          </div>
+
+          <div class="st-row" onclick="exportCsv()">
+            <div class="st-row-left">
+              <div class="ios-icon-box ios-teal">📊</div>
+              <div class="st-row-text">
+                <div class="st-row-title">Export Spreadsheet (CSV / Excel)</div>
               </div>
             </div>
             <span class="st-chevron">›</span>
@@ -1657,7 +1652,7 @@
     </div>
   </div>
 
-  <!-- iOS 26 Liquid Glass Floating Tab Bar -->
+  <!-- Liquid Glass Floating Tab Bar -->
   <div class="bottom-dock-wrap">
     <nav class="bottom-dock">
       <button type="button" class="dock-tab active" id="tabPeople" onclick="switchTab('people')">
@@ -1683,7 +1678,7 @@
     </nav>
   </div>
 
-  <!-- Native Passcode Setup Bottom Sheet -->
+  <!-- Native Passcode Setup Sheet -->
   <div class="sheet-backdrop" id="pinSetupSheet" onclick="closeOnBackdrop(event, 'pinSetupSheet')">
     <div class="bottom-sheet" style="text-align:center;">
       <div class="sheet-handle"></div>
@@ -1704,25 +1699,68 @@
     </div>
   </div>
 
+  <!-- Expense Category Breakdown Sheet -->
+  <div class="sheet-backdrop" id="expenseBreakdownSheet" onclick="closeOnBackdrop(event, 'expenseBreakdownSheet')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Expense Breakdown</h3>
+        <button type="button" class="icon-btn" onclick="closeSheet('expenseBreakdownSheet')">✕</button>
+      </div>
+      <div class="list-group" id="expenseBreakdownList"></div>
+    </div>
+  </div>
+
+  <!-- Partial / Mode-Aware Settle Sheet -->
+  <div class="sheet-backdrop" id="settleSheet" onclick="closeOnBackdrop(event, 'settleSheet')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="settleSheetTitle">Settle Balance</h3>
+        <button type="button" class="icon-btn" onclick="closeSheet('settleSheet')">✕</button>
+      </div>
+      <div style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;" id="settleSheetDesc"></div>
+
+      <div class="field-group">
+        <label class="field-label">Settlement Amount (Full or Partial)</label>
+        <input type="number" inputmode="decimal" class="app-input" id="settleAmountInput" placeholder="0" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Payment Mode</label>
+        <select class="app-input" id="settleModeSelect">
+          <option value="Cash">Cash</option>
+          <option value="Online">Online</option>
+        </select>
+      </div>
+
+      <button type="button" class="primary-btn" onclick="confirmSettleBalance()">Confirm Settlement</button>
+    </div>
+  </div>
+
   <!-- Person Detail Sheet -->
   <div class="sheet-backdrop" id="personSheet" onclick="closeOnBackdrop(event, 'personSheet')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div>
-          <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:6px;">
             <h3 class="sheet-title" id="personDetailName">Person</h3>
             <button type="button" class="icon-btn" style="width:30px; height:30px; font-size:13px;" onclick="renameActivePerson()" title="Rename">✏️</button>
+            <button type="button" class="icon-btn" style="width:30px; height:30px; font-size:13px;" onclick="mergeActivePerson()" title="Merge Duplicate Name">⇄</button>
           </div>
           <div style="font-size: 13px; font-weight: 600; margin-top: 2px;" id="personDetailSub"></div>
         </div>
         <button type="button" class="icon-btn" onclick="closeSheet('personSheet')">✕</button>
       </div>
       <div class="action-row-4">
-        <button type="button" class="primary-btn" style="margin-top:0; padding:11px 8px; font-size:13px;" id="quickAddForPersonBtn">＋ Add</button>
-        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:13px;" onclick="sharePersonSummary()">📤 Share</button>
-        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:13px; color:var(--text);" onclick="printPersonHistoryPdf()">📄 PDF</button>
-        <button type="button" class="secondary-btn" style="padding:11px 6px; font-size:13px; color: var(--gave);" id="settlePersonBtn" onclick="settlePersonBalance()">✓ Settle</button>
+        <button type="button" class="primary-btn" style="margin-top:0; padding:10px 6px; font-size:12.5px;" id="quickAddForPersonBtn">＋ Add</button>
+        <button type="button" class="secondary-btn" style="padding:10px 6px; font-size:12.5px;" onclick="sendWhatsAppReminder()">⏰ Remind</button>
+        <button type="button" class="secondary-btn" style="padding:10px 6px; font-size:12.5px; color:var(--text);" onclick="printPersonHistoryPdf()">📄 PDF</button>
+        <button type="button" class="secondary-btn" style="padding:10px 6px; font-size:12.5px; color: var(--gave);" id="settlePersonBtn" onclick="openSettleSheet()">✓ Settle</button>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <button type="button" class="secondary-btn" style="padding:9px 12px; font-size:13px;" onclick="sharePersonSummary()">📤 Share Full Statement</button>
       </div>
       <div class="list-group" id="personEntriesList"></div>
     </div>
@@ -1778,8 +1816,8 @@
       </div>
 
       <div class="field-group">
-        <label class="field-label" data-i18n="note">Note (Optional)</label>
-        <input type="text" class="app-input" id="entryNote" placeholder="Details..." />
+        <label class="field-label" data-i18n="note">Note / Category (Optional)</label>
+        <input type="text" class="app-input" id="entryNote" placeholder="e.g. Food, Rent, Travel, Details..." />
       </div>
 
       <button type="button" class="primary-btn" onclick="saveEntry()" data-i18n="saveEntry">Save Entry</button>
@@ -1867,6 +1905,7 @@
     let pinInputBuffer = '';
     let setupPinBuffer = '';
     let pendingPasskeyAfterPin = false;
+    let lastDeletedEntry = null;
 
     const I18N = {
       en: {
@@ -1876,9 +1915,10 @@
         tookFromMe: 'Took From Me',
         myExpense: 'My Expense',
         all: 'All',
-        allTime: 'All Time',
-        thisMonth: 'This Month',
+        allTime: 'All',
+        thisMonth: 'Month',
         today: 'Today',
+        custom: 'Custom',
         accounts: 'Accounts',
         entries: 'History',
         add: 'Add',
@@ -1890,7 +1930,7 @@
         amount: 'Amount',
         mode: 'Mode',
         date: 'Date',
-        note: 'Note (Optional)',
+        note: 'Note / Category (Optional)',
         saveEntry: 'Save Entry',
         delete: 'Delete Entry',
         useInEntry: 'Use in Entry ↗',
@@ -1904,9 +1944,10 @@
         tookFromMe: 'मुझसे लिए',
         myExpense: 'मेरा खर्च',
         all: 'सभी',
-        allTime: 'कुल हिसाब',
-        thisMonth: 'इस महीने',
+        allTime: 'सभी',
+        thisMonth: 'महीना',
         today: 'आज',
+        custom: 'तारीख',
         accounts: 'खाते',
         entries: 'हिस्ट्री',
         add: 'जोड़ें',
@@ -1918,7 +1959,7 @@
         amount: 'रकम',
         mode: 'माध्यम',
         date: 'तारीख',
-        note: 'नोट (वैकल्पिक)',
+        note: 'नोट / श्रेणी (वैकल्पिक)',
         saveEntry: 'सेव करें',
         delete: 'हटाएं',
         useInEntry: 'एंट्री में डालें ↗',
@@ -1927,12 +1968,25 @@
       }
     };
 
-    function showToast(msg) {
+    function showToast(msg, withUndo = false) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
+      if (withUndo) {
+        t.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" class="toast-undo-btn" onclick="undoLastDelete()">Undo</button>`;
+      } else {
+        t.textContent = msg;
+      }
       t.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), withUndo ? 4500 : 2800);
+    }
+
+    function undoLastDelete() {
+      if (!lastDeletedEntry) return;
+      entries.push(lastDeletedEntry);
+      lastDeletedEntry = null;
+      persistEntries(true);
+      document.getElementById('toast').classList.remove('show');
+      showToast('Entry restored ✓');
     }
 
     function setCloudStatus(msg) {
@@ -2349,6 +2403,16 @@
       currentPeriod = p;
       document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      const rangeBar = document.getElementById('customRangeBar');
+      if (p === 'custom') {
+        const sInp = document.getElementById('rangeStartInput');
+        const eInp = document.getElementById('rangeEndInput');
+        if (!sInp.value) sInp.value = todayStr().slice(0, 8) + '01';
+        if (!eInp.value) eInp.value = todayStr();
+        rangeBar.classList.add('open');
+      } else {
+        rangeBar.classList.remove('open');
+      }
       render();
     }
 
@@ -2405,7 +2469,31 @@
       const t = todayStr();
       if (currentPeriod === 'today') return d === t;
       if (currentPeriod === 'month') return d.slice(0, 7) === t.slice(0, 7);
+      if (currentPeriod === 'custom') {
+        const s = document.getElementById('rangeStartInput').value;
+        const end = document.getElementById('rangeEndInput').value;
+        if (s && d < s) return false;
+        if (end && d > end) return false;
+        return true;
+      }
       return true;
+    }
+
+    function matchesSearchQuery(e, q) {
+      if (!q) return true;
+      const amt = Number(e.amount) || 0;
+      const opMatch = q.match(/^([<>]=?|=)\s*(\d+(?:\.\d+)?)$/);
+      if (opMatch) {
+        const op = opMatch[1];
+        const target = parseFloat(opMatch[2]);
+        if (op === '>') return amt > target;
+        if (op === '>=') return amt >= target;
+        if (op === '<') return amt < target;
+        if (op === '<=') return amt <= target;
+        if (op === '=') return amt === target;
+      }
+      const hay = `${e.person || ''} ${e.note || ''} ${e.amount || ''}`.toLowerCase();
+      return hay.includes(q);
     }
 
     document.getElementById('mainList').addEventListener('click', function (ev) {
@@ -2477,11 +2565,7 @@
         if (currentFilter === 'took' && e.type !== 'took') return false;
         if (currentFilter === 'expense' && e.type !== 'expense') return false;
         if ((currentFilter === 'Cash' || currentFilter === 'Online') && e.mode !== currentFilter) return false;
-        if (q) {
-          const hay = `${e.person || ''} ${e.note || ''} ${e.amount || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
+        return matchesSearchQuery(e, q);
       });
 
       const listEl = document.getElementById('mainList');
@@ -2489,11 +2573,12 @@
       if (currentTab === 'people') {
         const map = {};
         filtered.forEach(e => {
+          if (e.type === 'expense') return;
           const key = (e.person || 'Unknown').trim();
           if (!map[key]) map[key] = { name: key, gave: 0, took: 0, count: 0, lastDate: e.date || '' };
           const amt = Number(e.amount) || 0;
           if (e.type === 'gave') map[key].gave += amt;
-          else map[key].took += amt;
+          else if (e.type === 'took') map[key].took += amt;
           map[key].count += 1;
           if ((e.date || '') > map[key].lastDate) map[key].lastDate = e.date;
         });
@@ -2508,7 +2593,7 @@
         document.getElementById('listCount').textContent = `(${people.length})`;
 
         if (!people.length) {
-          listEl.innerHTML = `<div class="empty-state">${prefs.lang === 'hi' ? 'कोई रिकॉर्ड नहीं मिला। पुराना डेटा लाने के लिए ⚙️ Settings → Cloud Backup दबाएं या "+ जोड़ें" से नई एंट्री करें।' : 'No records yet. Tap ⚙️ Settings → Cloud Backup for old data, or tap "+ Add" to create an entry.'}</div>`;
+          listEl.innerHTML = `<div class="empty-state">${prefs.lang === 'hi' ? 'कोई रिकॉर्ड नहीं मिला। पुराना डेटा लाने के लिए ⚙️ Settings → Cloud Backup दबाएं या "+ जोड़ें" से नई एंट्री करें।' : 'No accounts yet. Tap ⚙️ Settings → Cloud Backup for old data, or tap "+ Add" to create an entry.'}</div>`;
           return;
         }
 
@@ -2585,8 +2670,51 @@
       `;
     }
 
+    /* Expense Breakdown Feature */
+    function openExpenseBreakdown() {
+      const expEntries = entries.filter(matchesPeriod).filter(e => e.type === 'expense');
+      const listEl = document.getElementById('expenseBreakdownList');
+      if (!expEntries.length) {
+        listEl.innerHTML = '<div class="empty-state">No expenses recorded in this period.</div>';
+        openSheet('expenseBreakdownSheet');
+        return;
+      }
+
+      const catMap = {};
+      let grandTotal = 0;
+      expEntries.forEach(e => {
+        const cat = (e.note || e.person || 'General').trim();
+        const key = cat.charAt(0).toUpperCase() + cat.slice(1);
+        const amt = Number(e.amount) || 0;
+        if (!catMap[key]) catMap[key] = { name: key, total: 0, count: 0 };
+        catMap[key].total += amt;
+        catMap[key].count += 1;
+        grandTotal += amt;
+      });
+
+      const cats = Object.values(catMap).sort((a, b) => b.total - a.total);
+      listEl.innerHTML = cats.map(c => {
+        const pct = grandTotal > 0 ? Math.round((c.total / grandTotal) * 100) : 0;
+        return `
+          <div class="list-item" style="cursor:default;">
+            <div class="item-left">
+              <div class="avatar" style="background:rgba(255,159,10,0.16); color:var(--warn);">🧾</div>
+              <div class="item-info">
+                <div class="item-name">${escapeHtml(c.name)}</div>
+                <div class="item-meta">${c.count} entries • ${pct}% of total</div>
+              </div>
+            </div>
+            <div class="item-right">
+              <div class="item-amt sensitive-num" style="color:var(--warn);">${fmt(c.total)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      openSheet('expenseBreakdownSheet');
+    }
+
     function getPersonChronologicalData(name) {
-      const asc = entries.filter(e => (e.person || 'Unknown').trim() === name)
+      const asc = entries.filter(e => (e.person || 'Unknown').trim() === name && e.type !== 'expense')
         .sort((a, b) => (a.date || '').localeCompare(b.date || '') || String(a.id).localeCompare(String(b.id)));
 
       let running = 0;
@@ -2632,6 +2760,19 @@
       openSheet('personSheet');
     }
 
+    /* WhatsApp Payment Reminder */
+    function sendWhatsAppReminder() {
+      if (!activePersonName) return;
+      const { bal } = getPersonChronologicalData(activePersonName);
+      if (bal === 0) return showToast('Balance is already settled ✓');
+
+      const msg = bal > 0
+        ? `Hi ${activePersonName}, gentle reminder regarding our PayNote hisaab. Pending balance to receive: ${fmt(bal)}. Thank you!`
+        : `Hi ${activePersonName}, regarding our PayNote hisaab, pending balance on my side is ${fmt(Math.abs(bal))}.`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
     async function sharePersonSummary() {
       if (!activePersonName) return;
       const { withBal, gave, took, bal } = getPersonChronologicalData(activePersonName);
@@ -2645,7 +2786,7 @@
 
       const recentLines = withBal.slice(-5).reverse().map(x => {
         const e = x.entry;
-        const tag = e.type === 'gave' ? 'Gave' : e.type === 'took' ? 'Took' : 'Expense';
+        const tag = e.type === 'gave' ? 'Gave' : 'Took';
         return `• ${e.date}: ${tag} ${fmt(e.amount)} (${e.mode || 'Cash'}${e.note ? ' - ' + e.note : ''})`;
       }).join('\n');
 
@@ -2671,8 +2812,7 @@
         await navigator.clipboard.writeText(msg);
         showToast(prefs.lang === 'hi' ? 'हिसाब कॉपी हो गया — WhatsApp पर पेस्ट करें ✓' : 'Summary copied — paste on WhatsApp ✓');
       } catch (_) {
-        const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
-        window.open(waUrl, '_blank', 'noopener');
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       }
     }
 
@@ -2776,30 +2916,71 @@
       showToast(prefs.lang === 'hi' ? `नाम बदल दिया गया (${updated} एंट्री) ✓` : `Renamed to ${cleanName} (${updated} entries) ✓`);
     }
 
-    function settlePersonBalance() {
+    /* Merge Duplicate Account Name */
+    function mergeActivePerson() {
       if (!activePersonName) return;
-      const list = entries.filter(e => (e.person || 'Unknown').trim() === activePersonName);
-      let gave = 0, took = 0;
-      list.forEach(e => e.type === 'gave' ? gave += Number(e.amount) : took += Number(e.amount));
-      const bal = gave - took;
+      const otherNames = [...new Set(entries.filter(e => e.type !== 'expense').map(e => (e.person || '').trim()).filter(n => n && n !== activePersonName))];
+      if (!otherNames.length) return showToast('No other accounts to merge into');
+
+      const target = prompt(`Merge "${activePersonName}" into which existing account?\n\nAvailable: ${otherNames.slice(0, 8).join(', ')}`);
+      if (!target) return;
+      const cleanTarget = target.trim();
+      if (!cleanTarget || cleanTarget === activePersonName) return;
+
+      let moved = 0;
+      entries.forEach(e => {
+        if ((e.person || 'Unknown').trim() === activePersonName && e.type !== 'expense') {
+          e.person = cleanTarget;
+          moved++;
+        }
+      });
+      if (!moved) return;
+      activePersonName = cleanTarget;
+      persistEntries(true);
+      showToast(`Merged ${moved} entries into ${cleanTarget} ✓`);
+    }
+
+    /* Partial & Mode-Aware Settle Sheet */
+    function openSettleSheet() {
+      if (!activePersonName) return;
+      const { bal } = getPersonChronologicalData(activePersonName);
       if (bal === 0) return showToast('Balance is already settled ✓');
 
-      const settleAmt = Math.abs(bal);
+      const absBal = Math.abs(bal);
+      document.getElementById('settleSheetTitle').textContent = `Settle ${activePersonName}`;
+      document.getElementById('settleSheetDesc').textContent = bal > 0
+        ? `Pending to receive: ${fmt(absBal)} (will record as "Took From Me")`
+        : `Pending to pay: ${fmt(absBal)} (will record as "I Gave")`;
+      document.getElementById('settleAmountInput').value = absBal;
+      document.getElementById('settleModeSelect').value = 'Cash';
+      openSheet('settleSheet');
+    }
+
+    function confirmSettleBalance() {
+      if (!activePersonName) return;
+      const { bal } = getPersonChronologicalData(activePersonName);
+      if (bal === 0) return closeSheet('settleSheet');
+
+      const settleAmt = parseFloat(document.getElementById('settleAmountInput').value);
+      const mode = document.getElementById('settleModeSelect').value || 'Cash';
+      if (isNaN(settleAmt) || settleAmt <= 0) return showToast('Enter valid amount');
+
       const settleType = bal > 0 ? 'took' : 'gave';
-      const ok = confirm(`Settle ${activePersonName}?\n\nThis will add a "${settleType === 'took' ? 'Took From Me' : 'I Gave'}" entry of ${fmt(settleAmt)} to make balance 0.`);
-      if (!ok) return;
+      const isFull = Math.abs(settleAmt - Math.abs(bal)) < 0.01;
 
       entries.push({
         id: String(Date.now()),
         type: settleType,
         person: activePersonName,
         amount: settleAmt,
-        mode: 'Cash',
+        mode,
         date: todayStr(),
-        note: 'Balance Settled'
+        note: isFull ? 'Balance Settled' : 'Partial Settlement'
       });
       persistEntries(true);
-      showToast(`${activePersonName} settled ✓`);
+      closeSheet('settleSheet');
+      showToast(`${activePersonName} ${isFull ? 'settled' : 'updated'} ✓`);
+      scheduleAutoCloudSync();
     }
 
     function openEntrySheet(id = null, prefillPerson = '') {
@@ -2906,14 +3087,16 @@
 
     function deleteCurrentEntry() {
       if (editingId === null || editingId === undefined || editingId === '') return;
+      const found = entries.find(x => String(x.id) === String(editingId));
+      if (found) lastDeletedEntry = { ...found };
       entries = entries.filter(x => String(x.id) !== String(editingId));
       persistEntries(true);
       closeSheet('entrySheet');
-      showToast('Deleted');
+      showToast('Entry deleted', true);
     }
 
     // ============================================================
-    // AUTHENTIC IPHONE CALCULATOR LOGIC (AC / Backspace + Live Eval)
+    // AUTHENTIC IPHONE CALCULATOR LOGIC
     // ============================================================
     let calcJustEvaluated = false;
     let calcHistory = [];
@@ -3344,6 +3527,26 @@
       a.click();
     }
 
+    function exportCsv() {
+      if (!entries.length) return showToast('No entries to export');
+      const header = ['Date', 'Type', 'Name', 'Amount', 'Mode', 'Note'];
+      const rows = entries.map(e => [
+        e.date || '',
+        e.type || '',
+        `"${String(e.person || '').replace(/"/g, '""')}"`,
+        e.amount || 0,
+        e.mode || 'Cash',
+        `"${String(e.note || '').replace(/"/g, '""')}"`
+      ].join(','));
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PayNote_${todayStr()}.csv`;
+      a.click();
+      showToast('CSV exported ✓');
+    }
+
     function importJson(ev) {
       const file = ev.target.files[0];
       if (!file) return;
@@ -3663,6 +3866,27 @@
     ['pointerdown', 'keydown'].forEach(evName => {
       document.addEventListener(evName, debouncedIdleReset, { passive: true });
     });
+
+    /* Offline PWA Cache Registration */
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      const swCode = `
+        const CACHE = 'paynote-offline-v1';
+        self.addEventListener('install', e => {
+          e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html']).catch(() => {})));
+          self.skipWaiting();
+        });
+        self.addEventListener('fetch', e => {
+          if (e.request.method !== 'GET') return;
+          e.respondWith(fetch(e.request).then(r => {
+            const copy = r.clone();
+            caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+            return r;
+          }).catch(() => caches.match(e.request)));
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: 'application/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    }
 
     loadData();
     applyPrefsUI();
