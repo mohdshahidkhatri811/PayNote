@@ -110,7 +110,6 @@
       padding: 0 16px 132px;
     }
 
-    /* iOS Navigation & Large Title Header */
     .hero-header {
       padding: calc(14px + env(safe-area-inset-top)) 2px 12px;
       display: flex;
@@ -219,7 +218,6 @@
 
     .now-bar-pill:active { transform: scale(0.96); }
 
-    /* iOS Summary Card */
     .summary-card {
       background: var(--surface);
       border-radius: var(--radius-xl);
@@ -229,7 +227,6 @@
       animation: fadeSlideUp 0.34s var(--ease-spring) both;
     }
 
-    /* iOS Segmented Control for Period (4 tabs including Custom) */
     .period-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -358,7 +355,6 @@
       transform: scale(0.985);
     }
 
-    /* Search & Filter */
     .search-card {
       background: transparent;
       margin-bottom: 12px;
@@ -417,7 +413,6 @@
       border-color: transparent;
     }
 
-    /* Section Header */
     .section-header {
       display: flex;
       align-items: center;
@@ -440,7 +435,6 @@
       cursor: pointer;
     }
 
-    /* iOS Inset Grouped List Card */
     .list-group {
       background: var(--surface);
       border-radius: var(--radius-xl);
@@ -544,9 +538,7 @@
       line-height: 1.55;
     }
 
-    /* ============================================================
-       IPHONE SETTINGS VIEW
-       ============================================================ */
+    /* iPhone Settings View */
     .settings-view {
       display: none;
       animation: fadeSlideUp 0.24s var(--ease-spring) both;
@@ -742,6 +734,17 @@
 
     .st-subpanel.active { display: block; }
 
+    .masked-token-card {
+      background: var(--surface-elevated);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
     .app-switch {
       width: 51px;
       height: 31px;
@@ -770,7 +773,6 @@
     .app-switch.on { background: var(--switch-on); }
     .app-switch.on::after { transform: translateX(20px); }
 
-    /* Liquid Glass Floating Tab Bar */
     .bottom-dock-wrap {
       position: fixed;
       left: 0;
@@ -838,7 +840,6 @@
 
     .dock-fab:active { transform: scale(0.94); }
 
-    /* iOS Sheet Modals */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -1025,9 +1026,6 @@
       word-break: break-word;
     }
 
-    /* ============================================================
-       AUTHENTIC IPHONE CALCULATOR
-       ============================================================ */
     #calcSheet .bottom-sheet {
       background: #000000;
       color: #FFFFFF;
@@ -1163,7 +1161,6 @@
       color: #FF9F0A;
     }
 
-    /* iPhone Passcode & Face ID Overlay */
     .pin-overlay {
       position: fixed;
       inset: 0;
@@ -1238,7 +1235,6 @@
       background: var(--surface-press);
     }
 
-    /* Dynamic Island Toast with Undo Button */
     .toast {
       position: fixed;
       top: calc(12px + env(safe-area-inset-top));
@@ -1296,7 +1292,12 @@
       .app-shell, .bottom-dock-wrap, .sheet-backdrop, .pin-overlay, .toast {
         display: none !important;
       }
-      body { background: #FFFFFF !important; color: #111111 !important; }
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
       #personPdfPrintArea {
         display: block !important;
         padding: 12px;
@@ -1310,7 +1311,7 @@
   <div class="toast" id="toast"></div>
   <div id="personPdfPrintArea"></div>
 
-  <!-- iPhone Passcode & Face ID Lock Screen -->
+  <!-- Passcode & Face ID Lock Screen -->
   <div class="pin-overlay" id="pinOverlay">
     <img src="./icon.svg" alt="PayNote" style="width: 54px; height: 54px; border-radius: 14px; margin-bottom: 12px;" />
     <h2 style="margin: 0; font-size: 21px; font-weight: 600;" data-i18n="enterPin">Enter Passcode</h2>
@@ -1350,7 +1351,6 @@
         </div>
       </header>
 
-      <!-- Net Summary Card -->
       <section class="summary-card">
         <div class="period-tabs">
           <button type="button" class="period-btn active" data-period="all" onclick="setPeriod('all', this)" data-i18n="allTime">All</button>
@@ -1389,7 +1389,6 @@
         </div>
       </section>
 
-      <!-- Search & Filter -->
       <section class="search-card">
         <div class="search-row">
           <span style="opacity:0.6;">🔍</span>
@@ -1405,7 +1404,6 @@
         </div>
       </section>
 
-      <!-- Main List -->
       <div class="section-header">
         <div>
           <span id="listTitle">Accounts</span>
@@ -1416,9 +1414,7 @@
       <div class="list-group" id="mainList"></div>
     </div>
 
-    <!-- ============================================================
-         IPHONE SETTINGS VIEW
-         ============================================================ -->
+    <!-- iPhone Settings View -->
     <div class="settings-view" id="settingsView">
       <div class="ios-nav-bar" id="settingsStickyBar">
         <button type="button" class="ios-back-btn" onclick="handleSettingsBack()">
@@ -1429,7 +1425,6 @@
         <span style="font-size:13px; font-weight:600; color:var(--text-secondary);" id="entriesCountPill">0</span>
       </div>
 
-      <!-- MAIN iOS SETTINGS LIST -->
       <div id="settingsMainList">
         <div class="ios-large-header">
           <h1 class="ios-large-title" data-i18n="settings">Settings</h1>
@@ -1456,7 +1451,7 @@
 
         <div class="ios-group-header">Privacy &amp; Security</div>
         <div class="st-card" data-settings-group>
-          <div class="st-row" data-keywords="security privacy passcode pin lock face id touch biometric auto lock" onclick="openSettingsSubpage('security')">
+          <div class="st-row" data-keywords="security privacy passcode pin lock change face id touch biometric auto lock" onclick="openSettingsSubpage('security')">
             <div class="st-row-left">
               <div class="ios-icon-box ios-green">🔒</div>
               <div class="st-row-text">
@@ -1506,12 +1501,12 @@
 
         <div class="ios-group-header">Data &amp; Recovery</div>
         <div class="st-card" data-settings-group>
-          <div class="st-row" data-keywords="storage data export import json csv excel snapshot recover old" onclick="openSettingsSubpage('storage')">
+          <div class="st-row" data-keywords="storage data export import encrypted json csv excel snapshot recover old" onclick="openSettingsSubpage('storage')">
             <div class="st-row-left">
               <div class="ios-icon-box ios-orange">💾</div>
               <div class="st-row-text">
                 <div class="st-row-title">PayNote Storage</div>
-                <div class="st-row-sub" id="storageRowSub">Export JSON / CSV, Import &amp; Recovery</div>
+                <div class="st-row-sub" id="storageRowSub">Encrypted Backup, JSON / CSV &amp; Recovery</div>
               </div>
             </div>
             <span class="st-chevron">›</span>
@@ -1531,10 +1526,25 @@
             <button type="button" class="secondary-btn" onclick="restoreFromGist()">Restore</button>
           </div>
 
-          <label class="field-label">GitHub Personal Access Token</label>
-          <div style="display:flex; gap:6px; margin-bottom: 10px;">
-            <input type="password" class="app-input" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx" style="margin:0; padding:11px 13px; font-size:15px;" />
-            <button type="button" class="icon-btn" style="flex-shrink:0; border-radius:12px;" onclick="toggleTokenVis()" title="Show/Hide">👁️</button>
+          <!-- Masked Token Preview (Security) -->
+          <div id="maskedTokenBox" style="display:none;">
+            <label class="field-label">Saved GitHub Token (Masked)</label>
+            <div class="masked-token-card">
+              <span id="maskedTokenText" style="font-family:monospace; font-size:14px; font-weight:700; color:var(--gave);">ghp_••••••</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="preset-btn" onclick="revealTokenEdit()">Edit</button>
+                <button type="button" class="preset-btn" style="background:var(--took-soft); color:var(--took);" onclick="clearGhToken()">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Token Input Box -->
+          <div id="tokenInputWrap">
+            <label class="field-label">GitHub Personal Access Token</label>
+            <div style="display:flex; gap:6px; margin-bottom: 10px;">
+              <input type="password" class="app-input" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx" style="margin:0; padding:11px 13px; font-size:15px;" />
+              <button type="button" class="icon-btn" style="flex-shrink:0; border-radius:12px;" onclick="toggleTokenVis()" title="Show/Hide">👁️</button>
+            </div>
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px;">
@@ -1563,6 +1573,17 @@
               </div>
             </div>
             <button type="button" class="app-switch" id="pinToggle" onclick="event.stopPropagation(); togglePinSetting()"></button>
+          </div>
+
+          <div class="st-row" id="changePinRow" style="display:none;" onclick="openChangePinFlow()">
+            <div class="st-row-left">
+              <div class="ios-icon-box ios-blue">🔑</div>
+              <div class="st-row-text">
+                <div class="st-row-title">Change Passcode</div>
+                <div class="st-row-sub">Update 4-digit PIN &amp; recovery word</div>
+              </div>
+            </div>
+            <span class="st-chevron">›</span>
           </div>
 
           <div class="st-row" onclick="togglePasskeySetting()">
@@ -1597,6 +1618,17 @@
         <div class="ios-group-header" id="storageSubpageInfo">0 entries stored on device</div>
 
         <div class="st-card">
+          <div class="st-row" onclick="exportEncryptedBackup()">
+            <div class="st-row-left">
+              <div class="ios-icon-box ios-indigo">🔐</div>
+              <div class="st-row-text">
+                <div class="st-row-title">Export Encrypted Backup</div>
+                <div class="st-row-sub">Password-protected AES backup file</div>
+              </div>
+            </div>
+            <span class="st-chevron">›</span>
+          </div>
+
           <div class="st-row" onclick="exportJson()">
             <div class="st-row-left">
               <div class="ios-icon-box ios-green">⬇️</div>
@@ -1621,11 +1653,11 @@
             <div class="st-row-left">
               <div class="ios-icon-box ios-blue">⬆️</div>
               <div class="st-row-text">
-                <div class="st-row-title">Import Backup (JSON)</div>
+                <div class="st-row-title">Import Backup (JSON / Encrypted)</div>
               </div>
             </div>
             <span class="st-chevron">›</span>
-            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJson(event)" />
+            <input type="file" id="importFile" accept=".json,.paynote" style="display:none" onchange="importJson(event)" />
           </div>
 
           <div class="st-row" onclick="restoreLocalSnapshot()">
@@ -1678,15 +1710,15 @@
     </nav>
   </div>
 
-  <!-- Native Passcode Setup Sheet -->
+  <!-- Native Passcode Setup / Change Sheet -->
   <div class="sheet-backdrop" id="pinSetupSheet" onclick="closeOnBackdrop(event, 'pinSetupSheet')">
     <div class="bottom-sheet" style="text-align:center;">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h3 class="sheet-title">Set Passcode</h3>
+        <h3 class="sheet-title" id="pinSetupSheetTitle">Set Passcode</h3>
         <button type="button" class="icon-btn" onclick="closeSheet('pinSetupSheet')">✕</button>
       </div>
-      <div style="font-size:13.5px; color:var(--text-secondary);">Enter a 4-digit passcode</div>
+      <div style="font-size:13.5px; color:var(--text-secondary);" id="pinSetupSheetSub">Enter a 4-digit passcode</div>
       <div class="pin-dots" id="setupPinDots" style="justify-content:center; margin:16px 0 18px;">
         <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
       </div>
@@ -1825,7 +1857,7 @@
     </div>
   </div>
 
-  <!-- AUTHENTIC IPHONE CALCULATOR SHEET -->
+  <!-- iPhone Calculator Sheet -->
   <div class="sheet-backdrop" id="calcSheet" onclick="closeOnBackdrop(event, 'calcSheet')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
@@ -1890,6 +1922,7 @@
       ghToken: '',
       gistId: '',
       lastCloudSync: '',
+      lastBackupTs: 0,
       unsynced: false
     };
 
@@ -1905,7 +1938,9 @@
     let pinInputBuffer = '';
     let setupPinBuffer = '';
     let pendingPasskeyAfterPin = false;
+    let isChangingPin = false;
     let lastDeletedEntry = null;
+    let tokenEditMode = false;
 
     const I18N = {
       en: {
@@ -2000,6 +2035,19 @@
 
     function todayStr() {
       return new Date().toISOString().slice(0, 10);
+    }
+
+    function maskTokenString(tok) {
+      if (!tok) return '';
+      if (tok.length <= 10) return '••••••';
+      return tok.slice(0, 5) + '••••••' + tok.slice(-4);
+    }
+
+    function isBackupOverdue() {
+      if (!entries.length) return false;
+      if (!prefs.lastBackupTs) return entries.length >= 3;
+      const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
+      return (Date.now() - Number(prefs.lastBackupTs)) > threeDaysMs;
     }
 
     function normalizeEntry(raw, fallbackPerson = '', idMap = {}) {
@@ -2208,13 +2256,50 @@
       savePrefs();
       render();
       if (activePersonName && document.getElementById('personSheet').classList.contains('open')) {
-        openPersonDetail(activePersonName);
+        const stillExists = entries.some(e => e.type !== 'expense' && (e.person || 'Unknown').trim() === activePersonName);
+        if (stillExists) openPersonDetail(activePersonName);
+        else closeSheet('personSheet');
       }
     }
 
     function savePrefs() {
       localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
       applyPrefsUI();
+    }
+
+    function updateTokenMaskUI() {
+      const maskedBox = document.getElementById('maskedTokenBox');
+      const inputWrap = document.getElementById('tokenInputWrap');
+      const maskedText = document.getElementById('maskedTokenText');
+      const inp = document.getElementById('ghTokenInput');
+      if (!maskedBox || !inputWrap) return;
+
+      if (prefs.ghToken && !tokenEditMode) {
+        maskedBox.style.display = 'block';
+        inputWrap.style.display = 'none';
+        if (maskedText) maskedText.textContent = maskTokenString(prefs.ghToken);
+        if (inp) inp.value = '';
+      } else {
+        maskedBox.style.display = 'none';
+        inputWrap.style.display = 'block';
+        if (inp && tokenEditMode) inp.value = prefs.ghToken || '';
+      }
+    }
+
+    function revealTokenEdit() {
+      tokenEditMode = true;
+      updateTokenMaskUI();
+      const inp = document.getElementById('ghTokenInput');
+      if (inp) inp.focus();
+    }
+
+    function clearGhToken() {
+      prefs.ghToken = '';
+      prefs.gistId = '';
+      tokenEditMode = false;
+      savePrefs();
+      showToast('Token removed');
+      setCloudStatus('Token removed from this browser.');
     }
 
     function applyPrefsUI() {
@@ -2228,10 +2313,14 @@
       if (blurToggle) blurToggle.classList.toggle('on', !!prefs.blurred);
 
       document.getElementById('pinToggle').classList.toggle('on', !!prefs.pin);
+      const changePinRow = document.getElementById('changePinRow');
+      if (changePinRow) changePinRow.style.display = prefs.pin ? 'flex' : 'none';
+
       document.getElementById('passkeyToggle').classList.toggle('on', !!prefs.passkeyId);
       document.getElementById('autoLockToggle').classList.toggle('on', !!prefs.autoLock);
       document.getElementById('langChip').textContent = prefs.lang === 'hi' ? 'हिंदी' : 'English';
-      document.getElementById('ghTokenInput').value = prefs.ghToken || '';
+
+      updateTokenMaskUI();
 
       const entriesPill = document.getElementById('entriesCountPill');
       if (entriesPill) entriesPill.textContent = `${entries.length} items`;
@@ -2252,11 +2341,12 @@
         else secRowSub.textContent = 'Off';
       }
 
+      const overdue = isBackupOverdue();
       const cloudRowSub = document.getElementById('cloudRowSub');
       if (cloudRowSub) {
         if (!prefs.ghToken) {
-          cloudRowSub.className = 'st-row-sub accent';
-          cloudRowSub.textContent = 'Not Set Up';
+          cloudRowSub.className = overdue ? 'st-row-sub warn' : 'st-row-sub accent';
+          cloudRowSub.textContent = overdue ? 'Backup Recommended • Not Set Up' : 'Not Set Up';
         } else if (prefs.unsynced) {
           cloudRowSub.className = 'st-row-sub warn';
           cloudRowSub.textContent = 'Unsynced Changes';
@@ -2270,12 +2360,14 @@
       }
 
       const syncDot = document.getElementById('syncDot');
-      if (syncDot) syncDot.classList.toggle('visible', !!(prefs.unsynced && prefs.ghToken));
+      if (syncDot) syncDot.classList.toggle('visible', !!((prefs.unsynced && prefs.ghToken) || overdue));
 
       const statusEl = document.getElementById('backupStatusText');
       if (statusEl) {
         if (prefs.unsynced && prefs.ghToken) {
           statusEl.innerHTML = '<span style="color: var(--warn);">●</span><span>Unsynced • Tap to Back Up</span>';
+        } else if (overdue) {
+          statusEl.innerHTML = '<span style="color: var(--warn);">⚠️</span><span>Backup Reminder • Tap to Back Up</span>';
         } else if (prefs.lastCloudSync) {
           statusEl.innerHTML = `<span style="color: var(--gave);">☁️</span><span>Synced ${escapeHtml(prefs.lastCloudSync)}</span>`;
         } else {
@@ -2292,6 +2384,8 @@
 
     function openSettingsSubpage(name) {
       currentSettingsSubpage = name;
+      tokenEditMode = false;
+      updateTokenMaskUI();
       document.getElementById('settingsMainList').style.display = 'none';
       document.querySelectorAll('.st-subpanel').forEach(p => p.classList.remove('active'));
       const target = document.getElementById('subpage-' + name);
@@ -2314,6 +2408,7 @@
     function handleSettingsBack() {
       if (currentSettingsSubpage) {
         currentSettingsSubpage = '';
+        tokenEditMode = false;
         document.querySelectorAll('.st-subpanel').forEach(p => p.classList.remove('active'));
         document.getElementById('settingsMainList').style.display = 'block';
         const bar = document.getElementById('settingsStickyBar');
@@ -2333,6 +2428,7 @@
       document.querySelectorAll('#settingsMainList [data-settings-group]').forEach(group => {
         let visibleCount = 0;
         group.querySelectorAll('.st-row').forEach(row => {
+          if (row.style.display === 'none' && !q) return;
           const text = (row.textContent + ' ' + (row.getAttribute('data-keywords') || '')).toLowerCase();
           const match = !q || text.includes(q);
           row.classList.toggle('hidden-row', !match);
@@ -2357,7 +2453,7 @@
       if (!prefs.ghToken) {
         switchTab('settings');
         openSettingsSubpage('cloud');
-        showToast('Enter GitHub token to enable Cloud Sync');
+        showToast('Enter GitHub token or export backup');
         return;
       }
       if (navigator.onLine === false) {
@@ -2447,13 +2543,13 @@
 
       if (isSettings) {
         currentSettingsSubpage = '';
+        tokenEditMode = false;
         document.querySelectorAll('.st-subpanel').forEach(p => p.classList.remove('active'));
         document.getElementById('settingsMainList').style.display = 'block';
         const bar = document.getElementById('settingsStickyBar');
         const backLbl = document.getElementById('iosBackLabel');
         if (bar) bar.classList.remove('subpage');
         if (backLbl) backLbl.textContent = 'Ledger';
-        document.getElementById('ghTokenInput').value = prefs.ghToken || '';
         document.getElementById('settingsSearchInput').value = '';
         filterSettingsRows();
         applyPrefsUI();
@@ -2552,7 +2648,7 @@
         badgeEl.textContent = prefs.lang === 'hi' ? 'बराबर' : 'Settled';
       }
 
-      const names = [...new Set(entries.map(e => e.person).filter(Boolean))];
+      const names = [...new Set(entries.filter(e => e.type !== 'expense').map(e => e.person).filter(Boolean))];
       const dlHtml = names.map(n => `<option value="${escapeHtml(n)}">`).join('');
       const dlEl = document.getElementById('peopleDatalist');
       if (dlEl && dlEl.dataset.sig !== dlHtml) {
@@ -2574,13 +2670,14 @@
         const map = {};
         filtered.forEach(e => {
           if (e.type === 'expense') return;
-          const key = (e.person || 'Unknown').trim();
-          if (!map[key]) map[key] = { name: key, gave: 0, took: 0, count: 0, lastDate: e.date || '' };
+          const rawName = (e.person || 'Unknown').trim();
+          const normKey = rawName.toLowerCase();
+          if (!map[normKey]) map[normKey] = { name: rawName, gave: 0, took: 0, count: 0, lastDate: e.date || '' };
           const amt = Number(e.amount) || 0;
-          if (e.type === 'gave') map[key].gave += amt;
-          else if (e.type === 'took') map[key].took += amt;
-          map[key].count += 1;
-          if ((e.date || '') > map[key].lastDate) map[key].lastDate = e.date;
+          if (e.type === 'gave') map[normKey].gave += amt;
+          else if (e.type === 'took') map[normKey].took += amt;
+          map[normKey].count += 1;
+          if ((e.date || '') > map[normKey].lastDate) map[normKey].lastDate = e.date;
         });
 
         const people = Object.values(map).sort((a, b) => {
@@ -2670,7 +2767,6 @@
       `;
     }
 
-    /* Expense Breakdown Feature */
     function openExpenseBreakdown() {
       const expEntries = entries.filter(matchesPeriod).filter(e => e.type === 'expense');
       const listEl = document.getElementById('expenseBreakdownList');
@@ -2714,7 +2810,8 @@
     }
 
     function getPersonChronologicalData(name) {
-      const asc = entries.filter(e => (e.person || 'Unknown').trim() === name && e.type !== 'expense')
+      const targetLower = name.trim().toLowerCase();
+      const asc = entries.filter(e => e.type !== 'expense' && (e.person || 'Unknown').trim().toLowerCase() === targetLower)
         .sort((a, b) => (a.date || '').localeCompare(b.date || '') || String(a.id).localeCompare(String(b.id)));
 
       let running = 0;
@@ -2760,7 +2857,6 @@
       openSheet('personSheet');
     }
 
-    /* WhatsApp Payment Reminder */
     function sendWhatsAppReminder() {
       if (!activePersonName) return;
       const { bal } = getPersonChronologicalData(activePersonName);
@@ -2892,8 +2988,9 @@
 
       const prevTitle = document.title;
       document.title = `PayNote_${activePersonName.replace(/\s+/g, '_')}_${todayStr()}`;
+      window.addEventListener('afterprint', () => { document.title = prevTitle; }, { once: true });
       window.print();
-      setTimeout(() => { document.title = prevTitle; }, 600);
+      setTimeout(() => { document.title = prevTitle; }, 2500);
     }
 
     function renameActivePerson() {
@@ -2903,9 +3000,10 @@
       const cleanName = next.trim();
       if (!cleanName || cleanName === activePersonName) return;
 
+      const currentLower = activePersonName.toLowerCase();
       let updated = 0;
       entries.forEach(e => {
-        if ((e.person || 'Unknown').trim() === activePersonName) {
+        if (e.type !== 'expense' && (e.person || 'Unknown').trim().toLowerCase() === currentLower) {
           e.person = cleanName;
           updated++;
         }
@@ -2916,20 +3014,25 @@
       showToast(prefs.lang === 'hi' ? `नाम बदल दिया गया (${updated} एंट्री) ✓` : `Renamed to ${cleanName} (${updated} entries) ✓`);
     }
 
-    /* Merge Duplicate Account Name */
     function mergeActivePerson() {
       if (!activePersonName) return;
-      const otherNames = [...new Set(entries.filter(e => e.type !== 'expense').map(e => (e.person || '').trim()).filter(n => n && n !== activePersonName))];
+      const currentLower = activePersonName.trim().toLowerCase();
+      const otherNames = [...new Set(
+        entries
+          .filter(e => e.type !== 'expense')
+          .map(e => (e.person || '').trim())
+          .filter(n => n && n.toLowerCase() !== currentLower)
+      )];
       if (!otherNames.length) return showToast('No other accounts to merge into');
 
-      const target = prompt(`Merge "${activePersonName}" into which existing account?\n\nAvailable: ${otherNames.slice(0, 8).join(', ')}`);
+      const target = prompt(`Merge "${activePersonName}" into which account?\n\nExisting: ${otherNames.slice(0, 8).join(', ')}`, otherNames[0]);
       if (!target) return;
       const cleanTarget = target.trim();
-      if (!cleanTarget || cleanTarget === activePersonName) return;
+      if (!cleanTarget || cleanTarget.toLowerCase() === currentLower) return;
 
       let moved = 0;
       entries.forEach(e => {
-        if ((e.person || 'Unknown').trim() === activePersonName && e.type !== 'expense') {
+        if (e.type !== 'expense' && (e.person || 'Unknown').trim().toLowerCase() === currentLower) {
           e.person = cleanTarget;
           moved++;
         }
@@ -2940,7 +3043,6 @@
       showToast(`Merged ${moved} entries into ${cleanTarget} ✓`);
     }
 
-    /* Partial & Mode-Aware Settle Sheet */
     function openSettleSheet() {
       if (!activePersonName) return;
       const { bal } = getPersonChronologicalData(activePersonName);
@@ -3079,6 +3181,7 @@
       } else {
         entries.push({ id: String(Date.now()), type: entryType, person, amount, mode, date, note });
       }
+      if (entryType !== 'expense') activePersonName = person;
       persistEntries(true);
       closeSheet('entrySheet');
       showToast('Saved ✓');
@@ -3095,9 +3198,6 @@
       showToast('Entry deleted', true);
     }
 
-    // ============================================================
-    // AUTHENTIC IPHONE CALCULATOR LOGIC
-    // ============================================================
     let calcJustEvaluated = false;
     let calcHistory = [];
 
@@ -3304,9 +3404,10 @@
       if (!isNaN(val) && val > 0) document.getElementById('entryAmount').value = val;
     }
 
-    // GitHub Cloud Backup (Gist)
+    /* Cloud Sync & Masked Token */
     function getToken() {
-      return (document.getElementById('ghTokenInput').value || prefs.ghToken || '').trim();
+      const typed = (document.getElementById('ghTokenInput')?.value || '').trim();
+      return typed || (prefs.ghToken || '').trim();
     }
 
     function ghHeaders(token) {
@@ -3318,11 +3419,15 @@
     }
 
     function saveGhToken() {
-      const t = getToken();
+      const t = (document.getElementById('ghTokenInput').value || '').trim();
+      if (!t && prefs.ghToken && !tokenEditMode) {
+        return showToast('Token already saved ✓');
+      }
       prefs.ghToken = t;
+      tokenEditMode = false;
       savePrefs();
-      showToast(t ? 'Token saved ✓' : 'Token cleared');
-      setCloudStatus(t ? 'Token saved. Tap Restore to load old data or Back Up Now.' : 'No token saved.');
+      showToast(t ? 'Token saved securely ✓' : 'Token cleared');
+      setCloudStatus(t ? 'Token saved (masked). Tap Restore or Back Up Now.' : 'No token saved.');
     }
 
     function findBestPaynoteGist(gists) {
@@ -3367,6 +3472,7 @@
       }
 
       prefs.ghToken = token;
+      tokenEditMode = false;
       showToast('Backing up...');
       setCloudStatus('Connecting to GitHub Gists...');
 
@@ -3409,6 +3515,7 @@
         const saved = await res.json();
         prefs.gistId = saved.id;
         prefs.unsynced = false;
+        prefs.lastBackupTs = Date.now();
         prefs.lastCloudSync = new Date().toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
         savePrefs();
         setCloudStatus(`✓ Backup saved to "${targetFileName}" (${entries.length} entries).`);
@@ -3427,6 +3534,7 @@
         return showToast('Pehle GitHub token daalein');
       }
       prefs.ghToken = token;
+      tokenEditMode = false;
       showToast('Restoring...');
       setCloudStatus('Searching GitHub Gists...');
 
@@ -3474,6 +3582,7 @@
         prefs.gistId = detail.id;
         persistEntries(true);
         prefs.unsynced = false;
+        prefs.lastBackupTs = Date.now();
         prefs.lastCloudSync = new Date().toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
         savePrefs();
         document.getElementById('gistPickerBox').innerHTML = '';
@@ -3519,12 +3628,62 @@
       }
     }
 
+    /* Password-Protected AES-GCM Encrypted Backup */
+    async function deriveBackupKey(password, salt) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function exportEncryptedBackup() {
+      if (!entries.length) return showToast('No entries to export');
+      if (!window.crypto || !crypto.subtle) return showToast('Encryption not supported in this browser');
+      const pwd = prompt('Create a backup password (remember this password to restore):');
+      if (!pwd || pwd.length < 4) return showToast('Password must be at least 4 characters');
+
+      try {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveBackupKey(pwd, salt);
+        const plain = new TextEncoder().encode(JSON.stringify({ exportedAt: new Date().toISOString(), entries }));
+        const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain);
+
+        const envelope = {
+          encrypted: true,
+          app: 'PayNote',
+          salt: bufToB64Url(salt.buffer),
+          iv: bufToB64Url(iv.buffer),
+          data: bufToB64Url(cipher)
+        };
+        const blob = new Blob([JSON.stringify(envelope, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `PayNote_Encrypted_${todayStr()}.paynote`;
+        a.click();
+
+        prefs.lastBackupTs = Date.now();
+        savePrefs();
+        showToast('Encrypted backup exported ✓');
+      } catch (_) {
+        showToast('Encryption failed');
+      }
+    }
+
     function exportJson() {
       const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), entries }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `PayNote_${todayStr()}.json`;
       a.click();
+      prefs.lastBackupTs = Date.now();
+      savePrefs();
+      showToast('JSON exported ✓');
     }
 
     function exportCsv() {
@@ -3551,16 +3710,26 @@
       const file = ev.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
-          const parsed = JSON.parse(reader.result);
+          let parsed = JSON.parse(reader.result);
+          if (parsed && parsed.encrypted && parsed.salt && parsed.iv && parsed.data) {
+            const pwd = prompt('Enter backup password to decrypt:');
+            if (!pwd) return;
+            const salt = new Uint8Array(b64UrlToBuf(parsed.salt));
+            const iv = new Uint8Array(b64UrlToBuf(parsed.iv));
+            const cipherBuf = b64UrlToBuf(parsed.data);
+            const key = await deriveBackupKey(pwd, salt);
+            const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipherBuf);
+            parsed = JSON.parse(new TextDecoder().decode(plainBuf));
+          }
           const list = extractEntriesFromAnyPayload(parsed);
           if (!list.length) return showToast('File mein koi valid entry nahi mili');
           entries = list;
           persistEntries(true);
           showToast(`Imported ${entries.length} entries ✓`);
         } catch (_) {
-          showToast('Invalid JSON file');
+          showToast('Wrong password or invalid backup file');
         }
       };
       reader.readAsText(file);
@@ -3592,14 +3761,25 @@
       return bytes.buffer;
     }
 
-    function openPinSetupSheet(chainPasskey = false) {
+    function openPinSetupSheet(chainPasskey = false, changing = false) {
       setupPinBuffer = '';
       pendingPasskeyAfterPin = chainPasskey;
-      document.getElementById('setupRecoveryInput').value = '';
+      isChangingPin = changing;
+      document.getElementById('pinSetupSheetTitle').textContent = changing ? 'Change Passcode' : 'Set Passcode';
+      document.getElementById('pinSetupSheetSub').textContent = changing ? 'Enter a new 4-digit passcode' : 'Enter a 4-digit passcode';
+      document.getElementById('setupRecoveryInput').value = changing ? (prefs.recovery || '') : '';
       document.querySelectorAll('#setupPinDots .pin-dot').forEach(d => d.classList.remove('filled'));
       const keys = ['1','2','3','4','5','6','7','8','9','C','0','⌫'];
       document.getElementById('setupPinPad').innerHTML = keys.map(k => `<button type="button" class="pin-key" onclick="pressSetupPin('${k}')">${k}</button>`).join('');
       openSheet('pinSetupSheet');
+    }
+
+    function openChangePinFlow() {
+      if (!prefs.pin) return openPinSetupSheet(false, false);
+      const old = prompt('Enter current 4-digit Passcode:');
+      if (old === null) return;
+      if (old.trim() !== prefs.pin) return showToast('Incorrect current passcode');
+      openPinSetupSheet(false, true);
     }
 
     function pressSetupPin(k) {
@@ -3617,7 +3797,8 @@
       prefs.recovery = rec || 'paynote';
       savePrefs();
       closeSheet('pinSetupSheet');
-      showToast('Passcode enabled ✓');
+      showToast(isChangingPin ? 'Passcode updated ✓' : 'Passcode enabled ✓');
+      isChangingPin = false;
 
       if (pendingPasskeyAfterPin) {
         pendingPasskeyAfterPin = false;
@@ -3633,7 +3814,7 @@
         savePrefs();
         showToast('Passcode disabled');
       } else {
-        openPinSetupSheet(false);
+        openPinSetupSheet(false, false);
       }
     }
 
@@ -3689,7 +3870,7 @@
       }
 
       if (!prefs.pin) {
-        openPinSetupSheet(true);
+        openPinSetupSheet(true, false);
         return;
       }
 
@@ -3866,27 +4047,6 @@
     ['pointerdown', 'keydown'].forEach(evName => {
       document.addEventListener(evName, debouncedIdleReset, { passive: true });
     });
-
-    /* Offline PWA Cache Registration */
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      const swCode = `
-        const CACHE = 'paynote-offline-v1';
-        self.addEventListener('install', e => {
-          e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html']).catch(() => {})));
-          self.skipWaiting();
-        });
-        self.addEventListener('fetch', e => {
-          if (e.request.method !== 'GET') return;
-          e.respondWith(fetch(e.request).then(r => {
-            const copy = r.clone();
-            caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
-            return r;
-          }).catch(() => caches.match(e.request)));
-        });
-      `;
-      const swBlob = new Blob([swCode], { type: 'application/javascript' });
-      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-    }
 
     loadData();
     applyPrefsUI();
