@@ -4053,6 +4053,82 @@
     initPinLock();
     resetIdleLockTimer();
     render();
-  </script>
+  </script><script>
+  // 1. Register Service Worker for offline GitHub Pages caching
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  // 2. Local timezone-safe date (fixes UTC midnight shift)
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  // 3. Blob download helper with automatic URL cleanup
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  // Override export helpers to prevent memory leaks
+  function exportJson() {
+    const blob = new Blob(
+      [JSON.stringify({ exportedAt: new Date().toISOString(), entries }, null, 2)],
+      { type: 'application/json' }
+    );
+    downloadBlob(blob, `PayNote_${todayStr()}.json`);
+    prefs.lastBackupTs = Date.now();
+    savePrefs();
+    showToast('JSON exported ✓');
+  }
+
+  function exportCsv() {
+    if (!entries.length) return showToast('No entries to export');
+    const header = ['Date', 'Type', 'Name', 'Amount', 'Mode', 'Note'];
+    const rows = entries.map(e => [
+      e.date || '',
+      e.type || '',
+      `"${String(e.person || '').replace(/"/g, '""')}"`,
+      e.amount || 0,
+      e.mode || 'Cash',
+      `"${String(e.note || '').replace(/"/g, '""')}"`
+    ].join(','));
+    const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+    downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), `PayNote_${todayStr()}.csv`);
+    showToast('CSV exported ✓');
+  }
+
+  // 4. Reset file input after import
+const origImportJson = window.importJson;
+window.importJson = function(ev) {
+  const input = ev && ev.target;
+  try {
+    return origImportJson(ev);
+  } finally {
+    if (input) setTimeout(() => { input.value = ''; }, 0);
+  }
+};
+
+
+  // 5. Clear stale PIN buffer when locking
+  const origInitPinLock = window.initPinLock;
+  window.initPinLock = function() {
+    pinInputBuffer = '';
+    document.querySelectorAll('#pinDots .pin-dot').forEach(d => d.classList.remove('filled'));
+    origInitPinLock();
+  };
+</script>
 </body>
 </html>
