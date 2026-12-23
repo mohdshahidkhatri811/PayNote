@@ -4053,15 +4053,15 @@
     initPinLock();
     resetIdleLockTimer();
     render();
-  </script><script>
-  // 1. Register Service Worker for offline GitHub Pages caching
+</script><script>
+  // Service Worker registration
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
 
-  // 2. Local timezone-safe date (fixes UTC midnight shift)
+  // Local timezone-safe date
   function todayStr() {
     const d = new Date();
     const y = d.getFullYear();
@@ -4070,7 +4070,7 @@
     return `${y}-${m}-${day}`;
   }
 
-  // 3. Blob download helper with automatic URL cleanup
+  // Safe blob download with cleanup
   function downloadBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -4082,7 +4082,6 @@
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
-  // Override export helpers to prevent memory leaks
   function exportJson() {
     const blob = new Blob(
       [JSON.stringify({ exportedAt: new Date().toISOString(), entries }, null, 2)],
@@ -4110,25 +4109,195 @@
     showToast('CSV exported ✓');
   }
 
-  // 4. Reset file input after import
-const origImportJson = window.importJson;
-window.importJson = function(ev) {
-  const input = ev && ev.target;
-  try {
-    return origImportJson(ev);
-  } finally {
-    if (input) setTimeout(() => { input.value = ''; }, 0);
+  // Safer calculator parser (replaces Function)
+  function evalCalcSafe(expr) {
+    if (!expr) return null;
+    let s = String(expr)
+      .replace(/×/g, '*')
+      .replace(/÷/g, '/')
+      .replace(/−/g, '-')
+      .replace(/\s+/g, '');
+
+    const openCount = (s.match(/\(/g) || []).length;
+    const closeCount = (s.match(/\)/g) || []).length;
+    if (closeCount > openCount) return null;
+    if (openCount > closeCount) s += ')'.repeat(openCount - closeCount);
+    s = s.replace(/[+\-*/.(]+$/, '');
+    if (!s || !/^[0-9+\-*/.%()]+$/.test(s)) return null;
+
+    // Implicit multiplication: 2(3) or (2)(3)
+    s = s.replace(/(\d|\))\(/g, '$1*(').replace(/\)(\d)/g, ')*$1');
+
+    const tokens = [];
+    let i = 0;
+    while (i < s.length) {
+      const ch = s[i];
+      if ((ch >= '0' && ch <= '9') || ch === '.') {
+        let num = ch;
+        i++;
+        while (i < s.length && ((s[i] >= '0' && s[i] <= '9') || s[i] === '.')) {
+          num += s[i++];
+        }
+        if ((num.match(/\./g) || []).length > 1) return null;
+        tokens.push({ type: 'num', value: parseFloat(num) });
+      } else if ('+-*/%()'.includes(ch)) {
+        tokens.push({ type: ch });
+        i++;
+      } else {
+        return null;
+      }
+    }
+
+    let pos = 0;
+    function parseExpr() {
+      let val = parseTerm();
+      if (val === null) return null;
+      while (pos < tokens.length && (tokens[pos].type === '+' || tokens[pos].type === '-')) {
+        const op = tokens[pos++].type;
+        const rhs = parseTerm();
+        if (rhs === null) return null;
+        val = op === '+' ? val + rhs : val - rhs;
+      }
+      return val;
+    }
+    function parseTerm() {
+      let val = parseFactor();
+      if (val === null) return null;
+      while (pos < tokens.length && (tokens[pos].type === '*' || tokens[pos].type === '/')) {
+        const op = tokens[pos++].type;
+        const rhs = parseFactor();
+        if (rhs === null) return null;
+        if (op === '/') {
+          if (rhs === 0) return null;
+          val = val / rhs;
+        } else {
+          val = val * rhs;
+        }
+      }
+      return val;
+    }
+    function parseFactor() {
+      if (pos >= tokens.length) return null;
+      const t = tokens[pos];
+      let val;
+      if (t.type === '+' || t.type === '-') {
+        pos++;
+        const inner = parseFactor();
+        if (inner === null) return null;
+        val = t.type === '-' ? -inner : inner;
+      } else if (t.type === '(') {
+        pos++;
+        val = parseExpr();
+        if (val === null || pos >= tokens.length || tokens[pos].type !== ')') return null;
+        pos++;
+      } else if (t.type === 'num') {
+        pos++;
+        val = t.value;
+      } else {
+        return null;
+      }
+      while (pos < tokens.length && tokens[pos].type === '%') {
+        pos++;
+        val = val / 100;
+      }
+      return val;
+    }
+
+    const result = parseExpr();
+    if (result === null || pos !== tokens.length || !isFinite(result)) return null;
+    return Math.round(result * 1000000) / 1000000;
   }
-};
 
+  // FileReader-safe import + input reset
+  function importJson(ev) {
+    const input = ev && ev.target;
+    const file = input && input.files && input.files[0];
+    if (!file) return;
 
-  // 5. Clear stale PIN buffer when locking
-  const origInitPinLock = window.initPinLock;
+    const reader = new FileReader();
+    reader.onerror = () => {
+      showToast('Failed to read backup file');
+      if (input) input.value = '';
+    };
+    reader.onload = async () => {
+      try {
+        let parsed = JSON.parse(reader.result);
+        if (parsed && parsed.encrypted && parsed.salt && parsed.iv && parsed.data) {
+          const pwd = prompt('Enter backup password to decrypt:');
+          if (!pwd) return;
+          const salt = new Uint8Array(b64UrlToBuf(parsed.salt));
+          const iv = new Uint8Array(b64UrlToBuf(parsed.iv));
+          const cipherBuf = b64UrlToBuf(parsed.data);
+          const key = await deriveBackupKey(pwd, salt);
+          const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipherBuf);
+          parsed = JSON.parse(new TextDecoder().decode(plainBuf));
+        }
+        const list = extractEntriesFromAnyPayload(parsed);
+        if (!list.length) return showToast('File mein koi valid entry nahi mili');
+        entries = list;
+        persistEntries(true);
+        showToast(`Imported ${entries.length} entries ✓`);
+      } catch (_) {
+        showToast('Wrong password or invalid backup file');
+      } finally {
+        if (input) input.value = '';
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // Recovery word SHA-256 helper + lock buffer reset
+  async function hashRecoveryWord(word) {
+    const norm = String(word || '').trim().toLowerCase();
+    if (!window.crypto || !crypto.subtle) return norm;
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(norm));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  const origConfirmPinSetup = window.confirmPinSetup;
+  window.confirmPinSetup = async function() {
+    const recInput = document.getElementById('setupRecoveryInput');
+    const rawRec = (recInput && recInput.value ? recInput.value : 'paynote').trim().toLowerCase();
+    await origConfirmPinSetup();
+    if (prefs.pin) {
+      prefs.recoveryHash = await hashRecoveryWord(rawRec || 'paynote');
+      prefs.recovery = '';
+      savePrefs();
+    }
+  };
+
+  window.forgotPinPrompt = async function() {
+    const ans = prompt('Enter your recovery word:');
+    if (!ans) return showToast('Incorrect recovery word');
+    const norm = ans.trim().toLowerCase();
+    const ok = prefs.recoveryHash
+      ? (await hashRecoveryWord(norm)) === prefs.recoveryHash
+      : norm === (prefs.recovery || 'paynote');
+    if (ok) {
+      prefs.pin = '';
+      prefs.recovery = '';
+      prefs.recoveryHash = '';
+      prefs.passkeyId = '';
+      savePrefs();
+      document.getElementById('pinOverlay').classList.remove('open');
+      showToast('Passcode removed');
+    } else {
+      showToast('Incorrect recovery word');
+    }
+  };
+
+  const baseInitPinLock = window.initPinLock;
   window.initPinLock = function() {
     pinInputBuffer = '';
     document.querySelectorAll('#pinDots .pin-dot').forEach(d => d.classList.remove('filled'));
-    origInitPinLock();
+    if (typeof baseInitPinLock === 'function') baseInitPinLock();
   };
+
+  window.addEventListener('afterprint', () => {
+    const area = document.getElementById('personPdfPrintArea');
+    if (area) area.innerHTML = '';
+  });
 </script>
+
 </body>
 </html>
