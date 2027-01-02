@@ -78,7 +78,7 @@
 
     html, body {
       margin: 0; padding: 0; width: 100%; background: var(--bg); color: var(--text); font-family: var(--font);
-      min-height: 100vh; min-height: 100dvh; overflow-x: hidden; scroll-behavior: auto; -webkit-overflow-scrolling: touch;
+      min-height: 100vh; min-height: 100dvh; overflow-x: hidden; overscroll-behavior-y: none; -webkit-overflow-scrolling: touch;
       -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
       transition: background 0.2s ease, color 0.2s ease;
     }
@@ -224,6 +224,20 @@
     }
     .made-footer strong { color: var(--text); font-weight: 700; }
 
+    .qr-preview-box {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto 12px;
+      max-width: 240px;
+      width: 100%;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    }
+    .qr-preview-box img { max-width: 100%; max-height: 220px; border-radius: 8px; display: block; }
+
     .bottom-dock-wrap { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 62%, transparent); pointer-events: none; z-index: 30; }
     .bottom-dock { max-width: 472px; margin: 0 auto; background: var(--glass-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border-strong); border-radius: var(--radius-pill); padding: 5px; display: flex; align-items: center; justify-content: space-between; gap: 4px; box-shadow: var(--shadow); pointer-events: auto; }
     .dock-tab { flex: 1; border: none; background: transparent; color: var(--text-secondary); border-radius: var(--radius-pill); padding: 6px 4px; font-size: 10.5px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
@@ -233,7 +247,7 @@
 
     .sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0); display: flex; align-items: flex-end; justify-content: center; z-index: 60; visibility: hidden; pointer-events: none; transition: background 0.24s var(--ease-spring), visibility 0.24s; }
     #personSheet { z-index: 60; } #expenseBreakdownSheet { z-index: 68; } #settleSheet { z-index: 72; }
-    #entrySheet { z-index: 75; } #calcSheet { z-index: 80; } #pinSetupSheet { z-index: 85; }
+    #trashSheet { z-index: 74; } #upiQrSheet { z-index: 74; } #entrySheet { z-index: 75; } #calcSheet { z-index: 80; } #pinSetupSheet { z-index: 85; }
     .sheet-backdrop.open { visibility: visible; pointer-events: auto; background: rgba(0, 0, 0, 0.62); }
     .bottom-sheet { width: 100%; max-width: 500px; max-height: 92dvh; overflow-y: auto; background: var(--surface); border-top-left-radius: 26px; border-top-right-radius: 26px; padding: 10px 18px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border-strong); transform: translateY(104%); opacity: 0.6; transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.16s ease; }
     .sheet-backdrop.open .bottom-sheet { transform: translateY(0); opacity: 1; }
@@ -253,7 +267,7 @@
     .preset-btn { border: 1px solid transparent; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 11.5px; padding: 5px 10px; border-radius: var(--radius-pill); cursor: pointer; }
     .primary-btn { width: 100%; border: none; background: var(--accent-grad); color: #FFFFFF; border-radius: 13px; padding: 13px 16px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25); }
     .secondary-btn { width: 100%; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--accent); border-radius: 13px; padding: 12px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .action-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 11px; }
+    .action-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 9px; }
     .status-box { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-elevated); border: 1px solid var(--border); font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; word-break: break-word; }
 
     #calcSheet .bottom-sheet { background: var(--surface); color: var(--text); border-top: 1px solid var(--border-strong); }
@@ -306,7 +320,7 @@
       <div class="pin-dots" id="pinDots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
       <div class="pin-pad" id="pinPad"></div>
     </div>
-    <button type="button" class="bio-btn" id="bioUnlockBtn" style="display:none;" onclick="triggerBiometricUnlock()">👆 Unlock with Fingerprint / Screen Lock</button>
+    <button type="button" class="bio-btn" id="bioUnlockBtn" style="display:none;" onclick="triggerBiometricUnlock()">🔐 Unlock with Face / Fingerprint / Lock</button>
     <div style="margin-top: 20px;" id="forgotPinWrap">
       <button type="button" class="sort-pill" onclick="forgotPinPrompt()" data-i18n="forgotPin">Forgot Passcode?</button>
     </div>
@@ -385,10 +399,16 @@
             <div class="st-row-left"><div class="ios-icon-box ios-blue">☁️</div><div class="st-row-text"><div class="st-row-title">Cloud Sync &amp; Backup</div><div class="st-row-sub accent" id="cloudRowSub">Tap to Backup or Restore</div></div></div><span class="st-chevron">›</span>
           </div>
         </div>
+        <div class="ios-group-header">Payments</div>
+        <div class="st-card">
+          <div class="st-row" onclick="openUpiQrSheet()">
+            <div class="st-row-left"><div class="ios-icon-box ios-teal">₹</div><div class="st-row-text"><div class="st-row-title">UPI ID &amp; QR Code</div><div class="st-row-sub" id="upiRowSub">Not set (Tap to add)</div></div></div><span class="st-chevron">›</span>
+          </div>
+        </div>
         <div class="ios-group-header">Privacy &amp; Security</div>
         <div class="st-card">
           <div class="st-row" onclick="openSettingsSubpage('security')">
-            <div class="st-row-left"><div class="ios-icon-box ios-green">🔒</div><div class="st-row-text"><div class="st-row-title">App Lock &amp; Fingerprint</div><div class="st-row-sub" id="securityRowSub">Off</div></div></div><span class="st-chevron">›</span>
+            <div class="st-row-left"><div class="ios-icon-box ios-green">🔒</div><div class="st-row-text"><div class="st-row-title">Face, Fingerprint &amp; PIN</div><div class="st-row-sub" id="securityRowSub">Off</div></div></div><span class="st-chevron">›</span>
           </div>
           <div class="st-row" onclick="toggleBlur()">
             <div class="st-row-left"><div class="ios-icon-box ios-red">🙈</div><div class="st-row-text"><div class="st-row-title">Hide Balances</div></div></div><button type="button" class="app-switch" id="blurToggle" onclick="event.stopPropagation(); toggleBlur()"></button>
@@ -406,21 +426,11 @@
         <div class="ios-group-header">Data &amp; Export</div>
         <div class="st-card">
           <div class="st-row" onclick="openSettingsSubpage('storage')">
-            <div class="st-row-left"><div class="ios-icon-box ios-orange">💾</div><div class="st-row-text"><div class="st-row-title">PayNote Storage</div><div class="st-row-sub">JSON / CSV Export &amp; Import</div></div></div><span class="st-chevron">›</span>
+            <div class="st-row-left"><div class="ios-icon-box ios-orange">💾</div><div class="st-row-text"><div class="st-row-title">PayNote Storage</div><div class="st-row-sub" id="storageRowSub">JSON / CSV Export &amp; Recycle Bin</div></div></div><span class="st-chevron">›</span>
           </div>
         </div>
         <div class="ios-group-header">App Info &amp; Updates</div>
         <div class="st-card">
-          <div class="st-row" onclick="openAppWebsite()">
-            <div class="st-row-left">
-              <div class="ios-icon-box ios-teal">🌍</div>
-              <div class="st-row-text">
-                <div class="st-row-title">PayNote Website</div>
-                <div class="st-row-sub accent">mohdshahidkhatri811.github.io/PayNote</div>
-              </div>
-            </div>
-            <span class="st-chevron">›</span>
-          </div>
           <div class="st-row" onclick="checkAppUpdate()">
             <div class="st-row-left">
               <div class="ios-icon-box ios-blue">🔄</div>
@@ -472,22 +482,24 @@
       </div>
 
       <div class="st-subpanel" id="subpage-security">
-        <div class="ios-large-header"><h2 class="ios-large-title" style="font-size: 26px;">App Lock &amp; Fingerprint</h2></div>
+        <div class="ios-large-header"><h2 class="ios-large-title" style="font-size: 26px;">App Lock &amp; Biometrics</h2></div>
         <div class="st-card">
           <div class="st-row" onclick="toggleBiometricSetting()">
-            <div class="st-row-left"><div class="ios-icon-box ios-blue">👆</div><div class="st-row-text"><div class="st-row-title">Fingerprint / Device Lock</div><div class="st-row-sub" id="bioStatusSub">Off</div></div></div>
+            <div class="st-row-left"><div class="ios-icon-box ios-blue">🔐</div><div class="st-row-text"><div class="st-row-title">Face / Fingerprint / Screen Lock</div><div class="st-row-sub" id="bioStatusSub">Off</div></div></div>
             <button type="button" class="app-switch" id="biometricToggle" onclick="event.stopPropagation(); toggleBiometricSetting()"></button>
           </div>
           <div class="st-row" onclick="togglePinSetting()"><div class="st-row-left"><div class="ios-icon-box ios-green">🔢</div><div class="st-row-text"><div class="st-row-title">4-Digit Passcode Lock</div><div class="st-row-sub" id="pinStatusSub">Off</div></div></div><button type="button" class="app-switch" id="pinToggle" onclick="event.stopPropagation(); togglePinSetting()"></button></div>
           <div class="st-row" id="changePinRow" style="display:none;" onclick="openChangePinFlow()"><div class="st-row-left"><div class="ios-icon-box ios-teal">🔑</div><div class="st-row-text"><div class="st-row-title">Change Passcode</div><div class="st-row-sub">Update 4-digit PIN &amp; recovery word</div></div></div><span class="st-chevron">›</span></div>
           <div class="st-row" onclick="toggleAutoLockSetting()"><div class="st-row-left"><div class="ios-icon-box ios-orange">⏱️</div><div class="st-row-text"><div class="st-row-title">Auto-Lock</div><div class="st-row-sub">After 1 minute or background</div></div></div><button type="button" class="app-switch" id="autoLockToggle" onclick="event.stopPropagation(); toggleAutoLockSetting()"></button></div>
         </div>
+        <div class="status-box">Android par <strong>Face Unlock, Fingerprint, aur Device Screen Lock</strong> teeno automatically support hote hain (system settings ke hisaab se).</div>
       </div>
 
       <div class="st-subpanel" id="subpage-storage">
         <div class="ios-large-header"><h2 class="ios-large-title" style="font-size: 26px;">PayNote Storage</h2></div>
         <div class="ios-group-header" id="storageSubpageInfo">0 entries stored on device</div>
         <div class="st-card">
+          <div class="st-row" onclick="openTrashSheet()"><div class="st-row-left"><div class="ios-icon-box ios-red">🗑️</div><div class="st-row-text"><div class="st-row-title">Recycle Bin / Trash</div><div class="st-row-sub" id="trashCountSub">Empty (30-day recovery)</div></div></div><span class="st-chevron">›</span></div>
           <div class="st-row" onclick="exportJson()"><div class="st-row-left"><div class="ios-icon-box ios-green">⬇️</div><div class="st-row-text"><div class="st-row-title">Export Backup (JSON)</div></div></div><span class="st-chevron">›</span></div>
           <div class="st-row" onclick="exportCsv()"><div class="st-row-left"><div class="ios-icon-box ios-teal">📊</div><div class="st-row-text"><div class="st-row-title">Export Spreadsheet (CSV / Excel)</div></div></div><span class="st-chevron">›</span></div>
           <div class="st-row" onclick="document.getElementById('importFile').click()"><div class="st-row-left"><div class="ios-icon-box ios-blue">⬆️</div><div class="st-row-text"><div class="st-row-title">Import Backup (JSON)</div></div></div><span class="st-chevron">›</span><input type="file" id="importFile" accept=".json" style="display:none" onchange="importJson(event)" /></div>
@@ -504,6 +516,40 @@
       <button type="button" class="dock-tab" onclick="openCalcSheet()"><span style="font-size:17px;">🧮</span><span data-i18n="calc">Calc</span></button>
       <button type="button" class="dock-tab" id="tabSettings" onclick="switchTab('settings')"><span style="font-size:17px;">⚙️</span><span data-i18n="settings">Settings</span></button>
     </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="upiQrSheet" onclick="closeOnBackdrop(event, 'upiQrSheet')">
+    <div class="bottom-sheet" style="text-align:center;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header"><h3 class="sheet-title">UPI ID &amp; QR Code</h3><button type="button" class="icon-btn" onclick="closeSheet('upiQrSheet')">✕</button></div>
+      <div class="field-group" style="text-align:left;">
+        <label class="field-label">Your UPI ID (for WhatsApp payment links)</label>
+        <input type="text" class="app-input" id="upiIdInput" placeholder="e.g. name@ybl or 9876543210@paytm" />
+      </div>
+      <button type="button" class="primary-btn" onclick="saveUpiIdFromSheet()">Save UPI ID</button>
+      <div style="margin:14px 0 6px; font-size:12px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px;">Your UPI QR Code</div>
+      <div id="upiQrPreviewWrap"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+        <button type="button" class="secondary-btn" onclick="document.getElementById('upiQrFileInput').click()">📷 Upload QR</button>
+        <button type="button" class="secondary-btn" style="color:var(--took);" onclick="removeUpiQr()">Remove QR</button>
+      </div>
+      <input type="file" id="upiQrFileInput" accept="image/*" style="display:none;" onchange="handleUpiQrUpload(event)" />
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="trashSheet" onclick="closeOnBackdrop(event, 'trashSheet')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Recycle Bin</h3>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="preset-btn" style="background:var(--took-soft); color:var(--took);" onclick="emptyTrash()">Empty</button>
+          <button type="button" class="icon-btn" onclick="closeSheet('trashSheet')">✕</button>
+        </div>
+      </div>
+      <div style="font-size:12px; color:var(--text-secondary); margin-bottom:10px;">Deleted entries stay here for 30 days. Tap any item to restore it.</div>
+      <div class="list-group" id="trashList"></div>
+    </div>
   </div>
 
   <div class="sheet-backdrop" id="pinSetupSheet" onclick="closeOnBackdrop(event, 'pinSetupSheet')">
@@ -553,11 +599,14 @@
       </div>
       <div class="action-row-4">
         <button type="button" class="primary-btn" style="margin-top:0; padding:10px 6px; font-size:12.5px;" id="quickAddForPersonBtn">＋ Add</button>
+        <button type="button" class="secondary-btn" style="padding:10px 6px; font-size:12.5px;" onclick="callActivePerson()">📞 Call</button>
         <button type="button" class="secondary-btn" style="padding:10px 6px; font-size:12.5px;" onclick="sendWhatsAppReminder()">⏰ Remind</button>
         <button type="button" class="secondary-btn" style="padding:10px 6px; font-size:12.5px; color:var(--text);" onclick="printPersonHistoryPdf()">📄 PDF</button>
-        <button type="button" class="secondary-btn" style="padding:10px 6px; font-size:12.5px; color: var(--gave);" id="settlePersonBtn" onclick="openSettleSheet()">✓ Settle</button>
       </div>
-      <div style="margin-bottom: 10px;"><button type="button" class="secondary-btn" style="padding:9px 12px; font-size:13px;" onclick="sharePersonSummary()">📤 Share Full Statement</button></div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom: 10px;">
+        <button type="button" class="secondary-btn" style="padding:9px 10px; font-size:13px; color: var(--gave);" id="settlePersonBtn" onclick="openSettleSheet()">✓ Settle Balance</button>
+        <button type="button" class="secondary-btn" style="padding:9px 10px; font-size:13px;" onclick="sharePersonSummary()">📤 Share Statement</button>
+      </div>
       <div class="list-group" id="personEntriesList"></div>
     </div>
   </div>
@@ -647,11 +696,13 @@
 
   <script>
     const STORAGE_KEY = 'paynote_entries_v1';
+    const TRASH_KEY = 'paynote_trash_v1';
     const PREFS_KEY = 'paynote_prefs_v1';
-    const APP_SITE_URL = 'https://mohdshahidkhatri811.github.io/PayNote/';
+    const TRASH_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 
     let entries = [];
-    let prefs = { theme: 'auto', lang: 'system', blurred: false, pinHash: '', recoveryHash: '', biometric: false, autoLock: true, ghToken: '', gistId: '', lastCloudSync: '', lastBackupTs: 0, unsynced: false, phones: {} };
+    let trashEntries = [];
+    let prefs = { theme: 'auto', lang: 'system', blurred: false, pinHash: '', recoveryHash: '', biometric: false, autoLock: true, ghToken: '', gistId: '', lastCloudSync: '', lastBackupTs: 0, unsynced: false, phones: {}, upiId: '', upiQrData: '' };
     let currentTab = 'people', currentSettingsSubpage = '', currentFilter = 'all', currentPeriod = 'all', sortMode = 'recent';
     let editingId = null, activePersonName = '', entryType = 'gave', pinInputBuffer = '', setupPinBuffer = '';
     let isChangingPin = false, lastDeletedEntry = null, tokenEditMode = false;
@@ -666,10 +717,6 @@
       if (prefs.lang === 'en') return 'en';
       const sysLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
       return sysLang.startsWith('hi') ? 'hi' : 'en';
-    }
-
-    function openAppWebsite() {
-      window.open(APP_SITE_URL, '_blank', 'noopener');
     }
 
     if ('serviceWorker' in navigator) {
@@ -688,8 +735,13 @@
     }
     function undoLastDelete() {
       if (!lastDeletedEntry) return;
-      entries.push(lastDeletedEntry); lastDeletedEntry = null; persistEntries();
-      document.getElementById('toast').classList.remove('show'); showToast('Entry restored ✓');
+      entries.push(lastDeletedEntry);
+      trashEntries = trashEntries.filter(x => String(x.id) !== String(lastDeletedEntry.id));
+      saveTrash();
+      lastDeletedEntry = null;
+      persistEntries();
+      document.getElementById('toast').classList.remove('show');
+      showToast('Entry restored ✓');
     }
     function setCloudStatus(msg) { const el = document.getElementById('cloudDebugBox'); if (el) el.textContent = msg; }
     function fmt(n) { return Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
@@ -744,6 +796,130 @@
         const list = Array.isArray(raw) ? raw : (Array.isArray(raw.entries) ? raw.entries : []);
         entries = list.map(normalizeEntry).filter(Boolean);
       } catch (_) { entries = []; }
+      try {
+        const rawTrash = JSON.parse(localStorage.getItem(TRASH_KEY) || '[]');
+        const now = Date.now();
+        trashEntries = (Array.isArray(rawTrash) ? rawTrash : [])
+          .filter(x => x && x.id && (!x.deletedAt || (now - Number(x.deletedAt)) < TRASH_RETENTION_MS));
+        localStorage.setItem(TRASH_KEY, JSON.stringify(trashEntries));
+      } catch (_) { trashEntries = []; }
+    }
+
+    function saveTrash() {
+      try { localStorage.setItem(TRASH_KEY, JSON.stringify(trashEntries)); } catch (_) {}
+      updateTrashUI();
+    }
+
+    function updateTrashUI() {
+      const sub = document.getElementById('trashCountSub');
+      if (sub) sub.textContent = trashEntries.length ? `${trashEntries.length} deleted item${trashEntries.length > 1 ? 's' : ''} (Tap to restore)` : 'Empty (30-day recovery)';
+    }
+
+    function openTrashSheet() {
+      const listEl = document.getElementById('trashList');
+      if (!trashEntries.length) {
+        listEl.innerHTML = '<div class="empty-state">Recycle Bin is empty.</div>';
+      } else {
+        listEl.innerHTML = trashEntries.slice().reverse().map(e => {
+          const dLeft = Math.max(1, Math.ceil((TRASH_RETENTION_MS - (Date.now() - Number(e.deletedAt || Date.now()))) / (24 * 60 * 60 * 1000)));
+          const c = e.type === 'expense' ? 'var(--warn)' : e.type === 'gave' ? 'var(--gave)' : 'var(--took)';
+          return `<div class="list-item" onclick="restoreFromTrash('${escapeHtml(String(e.id))}')">
+            <div class="item-left">
+              <div class="avatar" style="background:var(--surface-elevated); color:${c};">↩</div>
+              <div class="item-info">
+                <div class="item-name">${escapeHtml(e.person || 'Unknown')}</div>
+                <div class="item-meta">${escapeHtml(e.date || '')} • ${escapeHtml(e.mode || 'Cash')} • ${dLeft}d left</div>
+              </div>
+            </div>
+            <div class="item-right">
+              <div class="item-amt sensitive-num" style="color:${c};">${fmt(e.amount)}</div>
+              <div class="item-badge" style="color:var(--accent);">Restore</div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+      openSheet('trashSheet');
+    }
+
+    function restoreFromTrash(id) {
+      const item = trashEntries.find(x => String(x.id) === String(id));
+      if (!item) return;
+      const clean = normalizeEntry(item);
+      if (clean) entries.push(clean);
+      trashEntries = trashEntries.filter(x => String(x.id) !== String(id));
+      saveTrash();
+      persistEntries();
+      openTrashSheet();
+      showToast('Restored from Trash ✓');
+    }
+
+    function emptyTrash() {
+      if (!trashEntries.length) return showToast('Already empty');
+      if (!confirm('Permanently delete all items in Recycle Bin?')) return;
+      trashEntries = [];
+      saveTrash();
+      openTrashSheet();
+      showToast('Recycle Bin emptied');
+    }
+
+    function openUpiQrSheet() {
+      document.getElementById('upiIdInput').value = prefs.upiId || '';
+      renderUpiQrPreview();
+      openSheet('upiQrSheet');
+    }
+
+    function renderUpiQrPreview() {
+      const wrap = document.getElementById('upiQrPreviewWrap');
+      if (prefs.upiQrData) {
+        wrap.innerHTML = `<div class="qr-preview-box"><img src="${prefs.upiQrData}" alt="UPI QR Code" /></div>`;
+      } else {
+        wrap.innerHTML = `<div class="status-box" style="margin:6px 0 8px;">No QR code uploaded yet. Tap <strong>Upload QR</strong> to add your PhonePe / GPay / Paytm QR image.</div>`;
+      }
+    }
+
+    function saveUpiIdFromSheet() {
+      prefs.upiId = (document.getElementById('upiIdInput').value || '').trim();
+      savePrefs();
+      showToast(prefs.upiId ? 'UPI ID saved ✓' : 'UPI ID cleared');
+    }
+
+    function handleUpiQrUpload(ev) {
+      const input = ev && ev.target;
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 600;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          prefs.upiQrData = canvas.toDataURL('image/jpeg', 0.82);
+          savePrefs();
+          renderUpiQrPreview();
+          showToast('QR Code saved ✓');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    function removeUpiQr() {
+      if (!prefs.upiQrData) return showToast('No QR code saved');
+      prefs.upiQrData = '';
+      savePrefs();
+      renderUpiQrPreview();
+      showToast('QR Code removed');
     }
 
     function persistEntries() {
@@ -792,10 +968,18 @@
       document.getElementById('blurBtn').textContent = prefs.blurred ? '🙈' : '👁️';
       document.getElementById('blurToggle').classList.toggle('on', !!prefs.blurred);
       document.getElementById('biometricToggle').classList.toggle('on', bioOn);
-      document.getElementById('bioStatusSub').textContent = bioOn ? 'On' : 'Off';
+      document.getElementById('bioStatusSub').textContent = bioOn ? 'On (Face / Fingerprint / Lock)' : 'Off';
       document.getElementById('pinToggle').classList.toggle('on', pinOn);
       document.getElementById('changePinRow').style.display = pinOn ? 'flex' : 'none';
       document.getElementById('autoLockToggle').classList.toggle('on', !!prefs.autoLock);
+      const upiSub = document.getElementById('upiRowSub');
+      if (upiSub) {
+        if (prefs.upiId && prefs.upiQrData) { upiSub.textContent = `${prefs.upiId} • QR Saved`; upiSub.className = 'st-row-sub ok'; }
+        else if (prefs.upiId) { upiSub.textContent = prefs.upiId; upiSub.className = 'st-row-sub ok'; }
+        else if (prefs.upiQrData) { upiSub.textContent = 'QR Code Saved'; upiSub.className = 'st-row-sub ok'; }
+        else { upiSub.textContent = 'Not set (Tap to add)'; upiSub.className = 'st-row-sub'; }
+      }
+      updateTrashUI();
       const langChip = document.getElementById('langChip');
       const langSub = document.getElementById('langSub');
       if (prefs.lang === 'hi') { langChip.textContent = 'हिंदी'; if (langSub) langSub.textContent = 'Manual: हिंदी'; }
@@ -805,7 +989,7 @@
       document.getElementById('entriesCountPill').textContent = `${entries.length} items`;
       document.getElementById('storageSubpageInfo').textContent = `${entries.length} entries stored on device`;
       document.getElementById('pinStatusSub').textContent = pinOn ? 'On' : 'Off';
-      document.getElementById('securityRowSub').textContent = (pinOn && bioOn) ? 'Fingerprint + PIN' : bioOn ? 'Fingerprint On' : pinOn ? 'PIN On' : 'Off';
+      document.getElementById('securityRowSub').textContent = (pinOn && bioOn) ? 'Face/Fingerprint + PIN' : bioOn ? 'Face/Fingerprint On' : pinOn ? 'PIN On' : 'Off';
       const overdue = isBackupOverdue(), cloudRowSub = document.getElementById('cloudRowSub');
       if (!prefs.ghToken) { cloudRowSub.className = overdue ? 'st-row-sub warn' : 'st-row-sub accent'; cloudRowSub.textContent = overdue ? 'Backup Recommended • Not Set Up' : 'Not Set Up'; }
       else if (prefs.unsynced) { cloudRowSub.className = 'st-row-sub warn'; cloudRowSub.textContent = 'Unsynced Changes'; }
@@ -1041,10 +1225,23 @@
       openPersonDetail(activePersonName);
       showToast(cleaned ? 'Phone saved ✓' : 'Phone removed');
     }
+    function callActivePerson() {
+      if (!activePersonName) return;
+      const rawPhone = (prefs.phones && prefs.phones[activePersonName.toLowerCase()]) || '';
+      if (!rawPhone) {
+        editPersonPhone();
+        return;
+      }
+      window.location.href = `tel:${rawPhone.replace(/[^\d+]/g, '')}`;
+    }
     function sendWhatsAppReminder() {
       if (!activePersonName) return; const { bal } = getPersonChronologicalData(activePersonName);
       if (bal === 0) return showToast('Balance is already settled ✓');
-      const msg = bal > 0 ? `Hi ${activePersonName}, gentle reminder regarding our PayNote hisaab. Pending balance to receive: ${fmt(bal)}. Thank you!` : `Hi ${activePersonName}, regarding our PayNote hisaab, pending balance on my side is ${fmt(Math.abs(bal))}.`;
+      let msg = bal > 0 ? `Hi ${activePersonName}, gentle reminder regarding our PayNote hisaab. Pending balance to receive: ${fmt(bal)}. Thank you!` : `Hi ${activePersonName}, regarding our PayNote hisaab, pending balance on my side is ${fmt(Math.abs(bal))}.`;
+      if (bal > 0 && prefs.upiId) {
+        const upiLink = `upi://pay?pa=${encodeURIComponent(prefs.upiId)}&pn=${encodeURIComponent('PayNote')}&am=${bal}&cu=INR`;
+        msg += `\n\nPay via UPI (${prefs.upiId}):\n${upiLink}`;
+      }
       const rawPhone = (prefs.phones && prefs.phones[activePersonName.toLowerCase()]) || '';
       const digits = rawPhone.replace(/\D/g, '');
       const url = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
@@ -1267,8 +1464,16 @@
     }
     function deleteCurrentEntry() {
       if (editingId === null || editingId === undefined || editingId === '') return;
-      const f = entries.find(x => String(x.id) === String(editingId)); if (f) lastDeletedEntry = { ...f };
-      entries = entries.filter(x => String(x.id) !== String(editingId)); persistEntries(); closeSheet('entrySheet'); showToast('Entry deleted', true);
+      const f = entries.find(x => String(x.id) === String(editingId));
+      if (f) {
+        lastDeletedEntry = { ...f };
+        trashEntries.push({ ...f, deletedAt: Date.now() });
+        saveTrash();
+      }
+      entries = entries.filter(x => String(x.id) !== String(editingId));
+      persistEntries();
+      closeSheet('entrySheet');
+      showToast('Moved to Recycle Bin', true);
     }
 
     let calcCurrent = '0', calcPrev = null, calcOp = null, calcReset = false;
@@ -1332,7 +1537,7 @@
       try {
         const lr = await fetch(`https://api.github.com/gists?per_page=100&_t=${Date.now()}`, { headers: ghHeaders(token) }); if (!lr.ok) throw new Error(`Auth Error (${lr.status})`);
         const existing = findBestPaynoteGist(await lr.json()), gid = existing ? existing.id : '', fn = (existing && existing.files && Object.keys(existing.files).find(f => f.toLowerCase().endsWith('.json'))) || 'paynote_backup.json';
-        const res = await fetch(gid ? `https://api.github.com/gists/${gid}` : 'https://api.github.com/gists', { method: gid ? 'PATCH' : 'POST', headers: ghHeaders(token), body: JSON.stringify({ description: 'PayNote Cloud Backup', public: false, files: { [fn]: { content: JSON.stringify({ updatedAt: new Date().toISOString(), app: 'PayNote', entries, phones: prefs.phones || {} }, null, 2) } } }) });
+        const res = await fetch(gid ? `https://api.github.com/gists/${gid}` : 'https://api.github.com/gists', { method: gid ? 'PATCH' : 'POST', headers: ghHeaders(token), body: JSON.stringify({ description: 'PayNote Cloud Backup', public: false, files: { [fn]: { content: JSON.stringify({ updatedAt: new Date().toISOString(), app: 'PayNote', entries, phones: prefs.phones || {}, upiId: prefs.upiId || '' }, null, 2) } } }) });
         if (!res.ok) throw new Error(`Upload failed (${res.status})`);
         const saved = await res.json(); prefs.gistId = saved.id; prefs.unsynced = false; prefs.lastBackupTs = Date.now(); prefs.lastCloudSync = new Date().toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }); savePrefs();
         setCloudStatus(`✓ Backup saved (${entries.length} entries).`); showToast('Cloud Backup Done ✓');
@@ -1353,6 +1558,7 @@
         const restored = (Array.isArray(parsed) ? parsed : (parsed.entries || [])).map(normalizeEntry).filter(Boolean);
         if (!restored.length) return showToast('0 valid entries mili');
         entries = restored; if (parsed.phones && typeof parsed.phones === 'object') prefs.phones = { ...(prefs.phones || {}), ...parsed.phones };
+        if (parsed.upiId && !prefs.upiId) prefs.upiId = parsed.upiId;
         prefs.gistId = d.id; persistEntries(); prefs.unsynced = false; prefs.lastBackupTs = Date.now(); prefs.lastCloudSync = new Date().toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }); savePrefs();
         document.getElementById('gistPickerBox').innerHTML = ''; setCloudStatus(`✓ Restored ${entries.length} entries.`); showToast(`Restored ${entries.length} entries ✓`);
       } catch (e) { setCloudStatus('Error: ' + e.message); showToast(e.message || 'Restore failed'); }
@@ -1367,7 +1573,7 @@
       } catch (e) { box.innerHTML = `<div class="status-box">${escapeHtml(e.message)}</div>`; }
     }
 
-    function exportJson() { downloadBlob(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), entries, phones: prefs.phones || {} }, null, 2)], { type: 'application/json' }), `PayNote_${todayStr()}.json`); prefs.lastBackupTs = Date.now(); savePrefs(); showToast('JSON exported ✓'); }
+    function exportJson() { downloadBlob(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), entries, phones: prefs.phones || {}, upiId: prefs.upiId || '' }, null, 2)], { type: 'application/json' }), `PayNote_${todayStr()}.json`); prefs.lastBackupTs = Date.now(); savePrefs(); showToast('JSON exported ✓'); }
     function exportCsv() {
       if (!entries.length) return showToast('No entries');
       const rows = entries.map(e => [e.date || '', e.type || '', `"${String(e.person || '').replace(/"/g, '""')}"`, e.amount || 0, e.mode || 'Cash', e.dueDate || '', `"${String(e.note || '').replace(/"/g, '""')}"`].join(','));
@@ -1382,6 +1588,7 @@
           const list = raw.map(normalizeEntry).filter(Boolean);
           if (!list.length) return showToast('No valid entries');
           entries = list; if (p.phones && typeof p.phones === 'object') prefs.phones = { ...(prefs.phones || {}), ...p.phones };
+          if (p.upiId && !prefs.upiId) prefs.upiId = p.upiId;
           persistEntries(); showToast(`Imported ${entries.length} entries ✓`);
         } catch (_) { showToast('Invalid JSON file'); } finally { input.value = ''; }
       }; r.readAsText(file);
@@ -1391,28 +1598,29 @@
       if (prefs.biometric) {
         prefs.biometric = false;
         savePrefs();
-        showToast('Fingerprint Lock disabled');
+        showToast('Biometric Lock disabled');
         return;
       }
       const NB = window.Capacitor?.Plugins?.NativeBiometric;
       if (!NB) {
-        showToast('Fingerprint lock works in the installed Android app');
+        showToast('Face / Fingerprint lock works in the installed Android app');
         return;
       }
       try {
-        const avail = await NB.isAvailable();
+        const avail = await NB.isAvailable({ useFallback: true });
         if (!avail || !avail.isAvailable) {
-          showToast('Set up Fingerprint or Screen Lock in phone Settings first');
+          showToast('Enable Face, Fingerprint, or Screen Lock in phone Settings first');
           return;
         }
         await NB.verifyIdentity({
-          reason: 'Enable Fingerprint / Screen Lock for PayNote',
+          reason: 'Enable Face, Fingerprint or Screen Lock for PayNote',
           title: 'PayNote Security',
-          subtitle: 'Confirm your Fingerprint or Screen Lock'
+          subtitle: 'Verify using Face, Fingerprint or Screen Lock',
+          useFallback: true
         });
         prefs.biometric = true;
         savePrefs();
-        showToast('Fingerprint Lock enabled ✓');
+        showToast('Face / Fingerprint Lock enabled ✓');
       } catch (_) {
         showToast('Verification cancelled');
       }
@@ -1422,18 +1630,19 @@
       try {
         const NB = window.Capacitor?.Plugins?.NativeBiometric;
         if (!NB) {
-          showToast('Fingerprint works in installed Android app');
+          showToast('Face / Fingerprint works in installed Android app');
           return false;
         }
-        const avail = await NB.isAvailable();
+        const avail = await NB.isAvailable({ useFallback: true });
         if (!avail || !avail.isAvailable) {
-          showToast('Fingerprint / Screen Lock not available');
+          showToast('Face / Fingerprint / Screen Lock not available');
           return false;
         }
         await NB.verifyIdentity({
           reason: 'Unlock PayNote',
           title: 'PayNote Lock',
-          subtitle: 'Verify with Fingerprint or Screen Lock'
+          subtitle: 'Verify with Face, Fingerprint or Screen Lock',
+          useFallback: true
         });
         document.getElementById('pinOverlay').classList.remove('open');
         pinInputBuffer = '';
