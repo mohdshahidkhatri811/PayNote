@@ -72,8 +72,8 @@
     input, textarea, select { user-select: text; font-family: inherit; }
 
     html, body {
-      margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font);
-      min-height: 100dvh; overflow-x: hidden; scroll-behavior: auto; -webkit-overflow-scrolling: touch;
+      margin: 0; padding: 0; width: 100%; background: var(--bg); color: var(--text); font-family: var(--font);
+      min-height: 100vh; min-height: 100dvh; overflow-x: hidden; scroll-behavior: auto; -webkit-overflow-scrolling: touch;
       -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
       transition: background 0.2s ease, color 0.2s ease;
     }
@@ -255,7 +255,7 @@
     .calc-key.op, .calc-key.eq { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-size: 32px; }
     .calc-key.op.selected { background: var(--text); color: var(--accent); }
 
-    .pin-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; opacity: 0; visibility: hidden; transition: opacity 0.24s, visibility 0.24s; }
+    .pin-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; padding-top: calc(24px + env(safe-area-inset-top)); padding-bottom: calc(24px + env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; transition: opacity 0.24s, visibility 0.24s; }
     .pin-overlay.open { opacity: 1; visibility: visible; }
     .pin-dots { display: flex; gap: 18px; margin: 22px 0 32px; }
     .pin-dots.shake { animation: shakeX 0.36s ease; }
@@ -264,6 +264,8 @@
     .pin-pad { display: grid; grid-template-columns: repeat(3, 76px); gap: 16px 20px; justify-content: center; }
     .pin-key { width: 76px; height: 76px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text); font-size: 27px; cursor: pointer; }
     .bottom-sheet .pin-key { width: 68px; height: 68px; font-size: 25px; }
+    .bio-btn { border: 1px solid var(--border-strong); background: var(--accent-soft); color: var(--accent); border-radius: var(--radius-pill); padding: 10px 20px; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 14px; }
+    .bio-btn:active { transform: scale(0.95); }
 
     .toast { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) translateY(-96px) scale(0.9); opacity: 0; background: #18181B; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.14); padding: 10px 18px; border-radius: var(--radius-pill); font-size: 13.5px; font-weight: 600; z-index: 120; max-width: 92vw; display: inline-flex; align-items: center; gap: 10px; transition: transform 0.3s var(--ease-bounce), opacity 0.2s ease; }
     .toast.show { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
@@ -284,10 +286,13 @@
 
   <div class="pin-overlay" id="pinOverlay">
     <img src="./icon-192.png" alt="PayNote" style="width: 60px; height: 60px; border-radius: 16px; margin-bottom: 12px;" />
-    <h2 style="margin: 0; font-size: 21px; font-weight: 700;" data-i18n="enterPin">Enter Passcode</h2>
-    <div class="pin-dots" id="pinDots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
-    <div class="pin-pad" id="pinPad"></div>
-    <div style="margin-top: 24px;">
+    <h2 id="pinOverlayTitle" style="margin: 0; font-size: 21px; font-weight: 700;" data-i18n="enterPin">Enter Passcode</h2>
+    <div id="pinPadSection" style="display:flex; flex-direction:column; align-items:center;">
+      <div class="pin-dots" id="pinDots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
+      <div class="pin-pad" id="pinPad"></div>
+    </div>
+    <button type="button" class="bio-btn" id="bioUnlockBtn" style="display:none;" onclick="triggerBiometricUnlock()">👆 Unlock with Fingerprint / Screen Lock</button>
+    <div style="margin-top: 20px;" id="forgotPinWrap">
       <button type="button" class="sort-pill" onclick="forgotPinPrompt()" data-i18n="forgotPin">Forgot Passcode?</button>
     </div>
   </div>
@@ -368,7 +373,7 @@
         <div class="ios-group-header">Privacy &amp; Security</div>
         <div class="st-card">
           <div class="st-row" onclick="openSettingsSubpage('security')">
-            <div class="st-row-left"><div class="ios-icon-box ios-green">🔒</div><div class="st-row-text"><div class="st-row-title">Passcode Lock</div><div class="st-row-sub" id="securityRowSub">Off</div></div></div><span class="st-chevron">›</span>
+            <div class="st-row-left"><div class="ios-icon-box ios-green">🔒</div><div class="st-row-text"><div class="st-row-title">App Lock &amp; Fingerprint</div><div class="st-row-sub" id="securityRowSub">Off</div></div></div><span class="st-chevron">›</span>
           </div>
           <div class="st-row" onclick="toggleBlur()">
             <div class="st-row-left"><div class="ios-icon-box ios-red">🙈</div><div class="st-row-text"><div class="st-row-title">Hide Balances</div></div></div><button type="button" class="app-switch" id="blurToggle" onclick="event.stopPropagation(); toggleBlur()"></button>
@@ -429,10 +434,14 @@
       </div>
 
       <div class="st-subpanel" id="subpage-security">
-        <div class="ios-large-header"><h2 class="ios-large-title" style="font-size: 28px;">Passcode Lock</h2></div>
+        <div class="ios-large-header"><h2 class="ios-large-title" style="font-size: 28px;">App Lock &amp; Fingerprint</h2></div>
         <div class="st-card">
-          <div class="st-row" onclick="togglePinSetting()"><div class="st-row-left"><div class="ios-icon-box ios-green">🔢</div><div class="st-row-text"><div class="st-row-title">Passcode Lock</div><div class="st-row-sub" id="pinStatusSub">Off</div></div></div><button type="button" class="app-switch" id="pinToggle" onclick="event.stopPropagation(); togglePinSetting()"></button></div>
-          <div class="st-row" id="changePinRow" style="display:none;" onclick="openChangePinFlow()"><div class="st-row-left"><div class="ios-icon-box ios-blue">🔑</div><div class="st-row-text"><div class="st-row-title">Change Passcode</div><div class="st-row-sub">Update 4-digit PIN &amp; recovery word</div></div></div><span class="st-chevron">›</span></div>
+          <div class="st-row" onclick="toggleBiometricSetting()">
+            <div class="st-row-left"><div class="ios-icon-box ios-blue">👆</div><div class="st-row-text"><div class="st-row-title">Fingerprint / Device Lock</div><div class="st-row-sub" id="bioStatusSub">Off</div></div></div>
+            <button type="button" class="app-switch" id="biometricToggle" onclick="event.stopPropagation(); toggleBiometricSetting()"></button>
+          </div>
+          <div class="st-row" onclick="togglePinSetting()"><div class="st-row-left"><div class="ios-icon-box ios-green">🔢</div><div class="st-row-text"><div class="st-row-title">4-Digit Passcode Lock</div><div class="st-row-sub" id="pinStatusSub">Off</div></div></div><button type="button" class="app-switch" id="pinToggle" onclick="event.stopPropagation(); togglePinSetting()"></button></div>
+          <div class="st-row" id="changePinRow" style="display:none;" onclick="openChangePinFlow()"><div class="st-row-left"><div class="ios-icon-box ios-teal">🔑</div><div class="st-row-text"><div class="st-row-title">Change Passcode</div><div class="st-row-sub">Update 4-digit PIN &amp; recovery word</div></div></div><span class="st-chevron">›</span></div>
           <div class="st-row" onclick="toggleAutoLockSetting()"><div class="st-row-left"><div class="ios-icon-box ios-orange">⏱️</div><div class="st-row-text"><div class="st-row-title">Auto-Lock</div><div class="st-row-sub">After 1 minute or background</div></div></div><button type="button" class="app-switch" id="autoLockToggle" onclick="event.stopPropagation(); toggleAutoLockSetting()"></button></div>
         </div>
       </div>
@@ -603,7 +612,7 @@
     const PREFS_KEY = 'paynote_prefs_v1';
 
     let entries = [];
-    let prefs = { theme: 'auto', lang: 'en', blurred: false, pinHash: '', recoveryHash: '', autoLock: true, ghToken: '', gistId: '', lastCloudSync: '', lastBackupTs: 0, unsynced: false, phones: {} };
+    let prefs = { theme: 'auto', lang: 'en', blurred: false, pinHash: '', recoveryHash: '', biometric: false, autoLock: true, ghToken: '', gistId: '', lastCloudSync: '', lastBackupTs: 0, unsynced: false, phones: {} };
     let currentTab = 'people', currentSettingsSubpage = '', currentFilter = 'all', currentPeriod = 'all', sortMode = 'recent';
     let editingId = null, activePersonName = '', entryType = 'gave', pinInputBuffer = '', setupPinBuffer = '';
     let isChangingPin = false, lastDeletedEntry = null, tokenEditMode = false;
@@ -650,6 +659,8 @@
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
     function hasPinEnabled() { return !!prefs.pinHash; }
+    function hasBiometricEnabled() { return !!prefs.biometric; }
+    function hasLockEnabled() { return hasPinEnabled() || hasBiometricEnabled(); }
     function maskTokenString(tok) { return !tok ? '' : tok.length <= 10 ? '••••••' : tok.slice(0, 5) + '••••••' + tok.slice(-4); }
     function isBackupOverdue() {
       if (!entries.length) return false;
@@ -708,18 +719,18 @@
         const { StatusBar, Style } = window.Capacitor?.Plugins || {};
         if (!StatusBar) return;
         await StatusBar.setOverlaysWebView({ overlay: true });
+        await StatusBar.setBackgroundColor({ color: '#00000000' });
         if (document.body.classList.contains('light')) {
           await StatusBar.setStyle({ style: Style.Light });
-          await StatusBar.setBackgroundColor({ color: '#F4F4F8' });
         } else {
           await StatusBar.setStyle({ style: Style.Dark });
-          await StatusBar.setBackgroundColor({ color: '#09090B' });
         }
       } catch (_) {}
     }
 
     function applyPrefsUI() {
       const pinOn = hasPinEnabled();
+      const bioOn = hasBiometricEnabled();
       const isSystemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       const isLight = prefs.theme === 'light' || (prefs.theme === 'auto' && !isSystemDark);
       document.body.classList.toggle('light', isLight);
@@ -729,6 +740,8 @@
       document.getElementById('darkToggle').classList.toggle('on', !isLight);
       document.getElementById('blurBtn').textContent = prefs.blurred ? '🙈' : '👁️';
       document.getElementById('blurToggle').classList.toggle('on', !!prefs.blurred);
+      document.getElementById('biometricToggle').classList.toggle('on', bioOn);
+      document.getElementById('bioStatusSub').textContent = bioOn ? 'On' : 'Off';
       document.getElementById('pinToggle').classList.toggle('on', pinOn);
       document.getElementById('changePinRow').style.display = pinOn ? 'flex' : 'none';
       document.getElementById('autoLockToggle').classList.toggle('on', !!prefs.autoLock);
@@ -737,7 +750,7 @@
       document.getElementById('entriesCountPill').textContent = `${entries.length} items`;
       document.getElementById('storageSubpageInfo').textContent = `${entries.length} entries stored on device`;
       document.getElementById('pinStatusSub').textContent = pinOn ? 'On' : 'Off';
-      document.getElementById('securityRowSub').textContent = pinOn ? 'On' : 'Off';
+      document.getElementById('securityRowSub').textContent = (pinOn && bioOn) ? 'Fingerprint + PIN' : bioOn ? 'Fingerprint On' : pinOn ? 'PIN On' : 'Off';
       const overdue = isBackupOverdue(), cloudRowSub = document.getElementById('cloudRowSub');
       if (!prefs.ghToken) { cloudRowSub.className = overdue ? 'st-row-sub warn' : 'st-row-sub accent'; cloudRowSub.textContent = overdue ? 'Backup Recommended • Not Set Up' : 'Not Set Up'; }
       else if (prefs.unsynced) { cloudRowSub.className = 'st-row-sub warn'; cloudRowSub.textContent = 'Unsynced Changes'; }
@@ -760,7 +773,7 @@
       document.querySelectorAll('.st-subpanel').forEach(p => p.classList.remove('active'));
       const t = document.getElementById('subpage-' + name); if (t) t.classList.add('active');
       document.getElementById('settingsStickyBar').classList.add('subpage');
-      document.getElementById('settingsCompactTitle').textContent = ({ cloud: 'Cloud Backup', security: 'Passcode Lock', storage: 'PayNote Storage' })[name] || 'Settings';
+      document.getElementById('settingsCompactTitle').textContent = ({ cloud: 'Cloud Backup', security: 'App Lock', storage: 'PayNote Storage' })[name] || 'Settings';
       document.getElementById('iosBackLabel').textContent = 'Settings';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1193,6 +1206,63 @@
       }; r.readAsText(file);
     }
 
+    async function toggleBiometricSetting() {
+      if (prefs.biometric) {
+        prefs.biometric = false;
+        savePrefs();
+        showToast('Fingerprint Lock disabled');
+        return;
+      }
+      const NB = window.Capacitor?.Plugins?.NativeBiometric;
+      if (!NB) {
+        showToast('Fingerprint lock works in the installed Android app');
+        return;
+      }
+      try {
+        const avail = await NB.isAvailable();
+        if (!avail || !avail.isAvailable) {
+          showToast('Set up Fingerprint or Screen Lock in phone Settings first');
+          return;
+        }
+        await NB.verifyIdentity({
+          reason: 'Enable Fingerprint / Screen Lock for PayNote',
+          title: 'PayNote Security',
+          subtitle: 'Confirm your Fingerprint or Screen Lock'
+        });
+        prefs.biometric = true;
+        savePrefs();
+        showToast('Fingerprint Lock enabled ✓');
+      } catch (_) {
+        showToast('Verification cancelled');
+      }
+    }
+
+    async function triggerBiometricUnlock() {
+      try {
+        const NB = window.Capacitor?.Plugins?.NativeBiometric;
+        if (!NB) {
+          showToast('Fingerprint works in installed Android app');
+          return false;
+        }
+        const avail = await NB.isAvailable();
+        if (!avail || !avail.isAvailable) {
+          showToast('Fingerprint / Screen Lock not available');
+          return false;
+        }
+        await NB.verifyIdentity({
+          reason: 'Unlock PayNote',
+          title: 'PayNote Lock',
+          subtitle: 'Verify with Fingerprint or Screen Lock'
+        });
+        document.getElementById('pinOverlay').classList.remove('open');
+        pinInputBuffer = '';
+        resetIdleLockTimer();
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
     function openPinSetupSheet(chg = false) {
       setupPinBuffer = ''; isChangingPin = chg;
       document.getElementById('pinSetupSheetTitle').textContent = chg ? 'Change Passcode' : 'Set Passcode';
@@ -1220,10 +1290,22 @@
     }
     function togglePinSetting() { if (hasPinEnabled()) { prefs.pinHash = ''; prefs.recoveryHash = ''; savePrefs(); showToast('Passcode disabled'); } else openPinSetupSheet(false); }
     function initPinLock() {
-      if (!hasPinEnabled()) return; pinInputBuffer = '';
-      document.querySelectorAll('#pinDots .pin-dot').forEach(d => d.classList.remove('filled'));
+      if (!hasLockEnabled()) return;
+      const pinOn = hasPinEnabled();
+      const bioOn = hasBiometricEnabled();
+      pinInputBuffer = '';
+      document.getElementById('pinPadSection').style.display = pinOn ? 'flex' : 'none';
+      document.getElementById('forgotPinWrap').style.display = pinOn ? 'block' : 'none';
+      document.getElementById('bioUnlockBtn').style.display = bioOn ? 'inline-flex' : 'none';
+      document.getElementById('pinOverlayTitle').textContent = pinOn ? (I18N[prefs.lang]?.enterPin || 'Enter Passcode') : 'PayNote Locked';
+      if (pinOn) {
+        document.querySelectorAll('#pinDots .pin-dot').forEach(d => d.classList.remove('filled'));
+        document.getElementById('pinPad').innerHTML = ['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k => `<button type="button" class="pin-key" onclick="pressPin('${k}')">${k}</button>`).join('');
+      }
       document.getElementById('pinOverlay').classList.add('open');
-      document.getElementById('pinPad').innerHTML = ['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k => `<button type="button" class="pin-key" onclick="pressPin('${k}')">${k}</button>`).join('');
+      if (bioOn) {
+        setTimeout(() => { triggerBiometricUnlock(); }, 200);
+      }
     }
     async function pressPin(k) {
       if (k === 'C') pinInputBuffer = ''; else if (k === '⌫') pinInputBuffer = pinInputBuffer.slice(0, -1); else if (pinInputBuffer.length < 4) pinInputBuffer += k;
@@ -1246,12 +1328,15 @@
     function toggleAutoLockSetting() { prefs.autoLock = !prefs.autoLock; savePrefs(); showToast(prefs.autoLock ? 'Auto-Lock enabled ✓' : 'Auto-Lock off'); }
 
     let __idleLockTimer = null, __idleDebounce = null;
-    function resetIdleLockTimer() { clearTimeout(__idleLockTimer); if (!hasPinEnabled() || !prefs.autoLock) return; __idleLockTimer = setTimeout(() => { if (hasPinEnabled() && prefs.autoLock) initPinLock(); }, 60000); }
+    function resetIdleLockTimer() { clearTimeout(__idleLockTimer); if (!hasLockEnabled() || !prefs.autoLock) return; __idleLockTimer = setTimeout(() => { if (hasLockEnabled() && prefs.autoLock) initPinLock(); }, 60000); }
     function debouncedIdleReset() {
-      if (!hasPinEnabled() || !prefs.autoLock || __idleDebounce) return;
+      if (!hasLockEnabled() || !prefs.autoLock || __idleDebounce) return;
       __idleDebounce = setTimeout(() => { __idleDebounce = null; resetIdleLockTimer(); }, 2000);
     }
-    document.addEventListener('visibilitychange', () => { if (document.hidden && hasPinEnabled() && prefs.autoLock) initPinLock(); else if (!document.hidden) resetIdleLockTimer(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && hasLockEnabled() && prefs.autoLock) initPinLock();
+      else if (!document.hidden) { syncAndroidStatusBar(); resetIdleLockTimer(); }
+    });
     ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, debouncedIdleReset, { passive: true }));
 
     const APP_VERSION = 'v8.0';
