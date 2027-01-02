@@ -42,14 +42,22 @@ jobs:
           cp icon-512.png resources/icon.png
           npx @capacitor/assets generate --android
 
-      - name: Build Debug APK
+      - name: Decode Keystore
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/paynote.keystore
+
+      - name: Build Signed Release APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file=paynote.keystore \
+            -Pandroid.injected.signing.store.password=paynote123 \
+            -Pandroid.injected.signing.key.alias=paynote \
+            -Pandroid.injected.signing.key.password=paynote123
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: PayNote-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
