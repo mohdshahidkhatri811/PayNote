@@ -10,6 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
       --bg: #09090B;
@@ -996,16 +997,80 @@
       if (navigator.share) { try { await navigator.share({ title: `PayNote - ${activePersonName}`, text: msg }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
       try { await navigator.clipboard.writeText(msg); showToast('Summary copied ✓'); } catch (_) { window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'); }
     }
-    function printPersonHistoryPdf() {
-      if (!activePersonName) return; const { withBal, gave, took, bal } = getPersonChronologicalData(activePersonName); if (!withBal.length) return showToast('No entries to save as PDF');
-      const st = bal > 0 ? `To Get: ${fmt(bal)}` : bal < 0 ? `To Give: ${fmt(Math.abs(bal))}` : 'Settled (0)', sc = bal > 0 ? '#16A34A' : bal < 0 ? '#DC2626' : '#374151';
-      const rows = withBal.slice().reverse().map((x, idx) => `<tr><td>${idx + 1}</td><td style="white-space:nowrap;">${escapeHtml(x.entry.date || '')}</td><td>${escapeHtml(x.entry.mode || 'Cash')}${x.entry.note ? ' • ' + escapeHtml(x.entry.note) : ''}</td><td class="num" style="color:#16A34A;">${x.entry.type === 'gave' ? fmt(x.entry.amount) : '—'}</td><td class="num" style="color:#DC2626;">${x.entry.type !== 'gave' ? fmt(x.entry.amount) : '—'}</td><td class="num">${fmt(Math.abs(x.balAfter))} ${x.balAfter > 0 ? 'Get' : x.balAfter < 0 ? 'Give' : ''}</td></tr>`).join('');
-      const html = `<div class="stmt"><div class="stmt-head"><div><div class="stmt-brand">PAYNOTE • ACCOUNT STATEMENT</div><h1>${escapeHtml(activePersonName)}</h1><div class="stmt-meta">Generated on ${todayStr()} • ${withBal.length} Transactions</div></div><div style="text-align:right;"><div class="stmt-meta" style="font-weight:700;">NET BALANCE</div><div style="font-size:22px; font-weight:800; color:${sc};">${st}</div></div></div><div class="stmt-cards"><div class="stmt-card"><div class="stmt-label">TOTAL I GAVE</div><div class="stmt-val" style="color:#16A34A;">${fmt(gave)}</div></div><div class="stmt-card"><div class="stmt-label">TOTAL TOOK</div><div class="stmt-val" style="color:#DC2626;">${fmt(took)}</div></div><div class="stmt-card"><div class="stmt-label">CLOSING BALANCE</div><div class="stmt-val" style="color:${sc};">${st}</div></div></div><table><thead><tr><th>#</th><th>Date</th><th>Mode / Note</th><th class="num">I Gave</th><th class="num">Took</th><th class="num">Balance</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-      const css = `* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; } body { margin: 0; padding: 24px; background: #fff; color: #111827; font-variant-numeric: tabular-nums; } .stmt { max-width: 740px; margin: 0 auto; } .stmt-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111827; padding-bottom: 14px; margin-bottom: 18px; } .stmt-brand { font-size: 11px; font-weight: 800; color: #059669; } h1 { margin: 4px 0 3px; font-size: 24px; } .stmt-meta { font-size: 12px; color: #6B7280; } .stmt-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; } .stmt-card { border: 1px solid #E5E7EB; border-radius: 10px; padding: 12px; background: #F9FAFB; } .stmt-label { font-size: 11px; font-weight: 700; color: #6B7280; } .stmt-val { font-size: 17px; font-weight: 800; margin-top: 4px; } table { width: 100%; border-collapse: collapse; } th { background: #F3F4F6; border-bottom: 2px solid #111827; padding: 9px 7px; font-size: 12px; text-align: left; } td { border-bottom: 1px solid #E5E7EB; padding: 9px 7px; font-size: 12.5px; } .num { text-align: right; font-weight: 700; } @media print { body { padding: 0; } .no-print { display: none !important; } }`;
-      const title = `PayNote_${activePersonName.replace(/\s+/g, '_')}_${todayStr()}`;
-      const pw = window.open('', '_blank', 'width=820,height=900');
-      if (pw && pw.document) { pw.document.open(); pw.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(title)}</title><style>${css}</style></head><body>${html}<div class="no-print" style="text-align:center;margin-top:20px;"><button onclick="window.print()" style="padding:10px 22px;background:#059669;color:#fff;border:none;border-radius:999px;font-weight:700;">Print / Save as PDF</button></div></body></html>`); pw.document.close(); pw.focus(); setTimeout(() => { try { pw.print(); } catch (_) {} }, 350); return; }
-      const area = document.getElementById('personPdfPrintArea'); area.innerHTML = `<style>${css}</style>${html}`; const pt = document.title; document.title = title;
+
+    async function printPersonHistoryPdf() {
+      if (!activePersonName) return;
+      const { withBal, gave, took, bal } = getPersonChronologicalData(activePersonName);
+      if (!withBal.length) return showToast('No entries to save as PDF');
+
+      const st = bal > 0 ? `To Get: ${fmt(bal)}` : bal < 0 ? `To Give: ${fmt(Math.abs(bal))}` : 'Settled (0)';
+      const sc = bal > 0 ? '#16A34A' : bal < 0 ? '#DC2626' : '#374151';
+      const rows = withBal.slice().reverse().map((x, idx) =>
+        `<tr>
+          <td>${idx + 1}</td>
+          <td style="white-space:nowrap;">${escapeHtml(x.entry.date || '')}</td>
+          <td>${escapeHtml(x.entry.mode || 'Cash')}${x.entry.note ? ' • ' + escapeHtml(x.entry.note) : ''}</td>
+          <td class="num" style="color:#16A34A;">${x.entry.type === 'gave' ? fmt(x.entry.amount) : '—'}</td>
+          <td class="num" style="color:#DC2626;">${x.entry.type !== 'gave' ? fmt(x.entry.amount) : '—'}</td>
+          <td class="num">${fmt(Math.abs(x.balAfter))} ${x.balAfter > 0 ? 'Get' : x.balAfter < 0 ? 'Give' : ''}</td>
+        </tr>`
+      ).join('');
+
+      const html = `<div class="stmt">
+        <div class="stmt-head">
+          <div>
+            <div class="stmt-brand">PAYNOTE • ACCOUNT STATEMENT</div>
+            <h1>${escapeHtml(activePersonName)}</h1>
+            <div class="stmt-meta">Generated on ${todayStr()} • ${withBal.length} Transactions</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="stmt-meta" style="font-weight:700;">NET BALANCE</div>
+            <div style="font-size:22px; font-weight:800; color:${sc};">${st}</div>
+          </div>
+        </div>
+        <div class="stmt-cards">
+          <div class="stmt-card"><div class="stmt-label">TOTAL I GAVE</div><div class="stmt-val" style="color:#16A34A;">${fmt(gave)}</div></div>
+          <div class="stmt-card"><div class="stmt-label">TOTAL TOOK</div><div class="stmt-val" style="color:#DC2626;">${fmt(took)}</div></div>
+          <div class="stmt-card"><div class="stmt-label">CLOSING BALANCE</div><div class="stmt-val" style="color:${sc};">${st}</div></div>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Date</th><th>Mode / Note</th><th class="num">I Gave</th><th class="num">Took</th><th class="num">Balance</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+
+      const css = `* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; } body { margin: 0; padding: 0; background: #fff; color: #111827; } .stmt { width: 100%; padding: 18px; background: #fff; color: #111827; } .stmt-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111827; padding-bottom: 12px; margin-bottom: 16px; } .stmt-brand { font-size: 11px; font-weight: 800; color: #059669; } h1 { margin: 4px 0 3px; font-size: 22px; } .stmt-meta { font-size: 11.5px; color: #6B7280; } .stmt-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; } .stmt-card { border: 1px solid #E5E7EB; border-radius: 10px; padding: 10px; background: #F9FAFB; } .stmt-label { font-size: 10px; font-weight: 700; color: #6B7280; } .stmt-val { font-size: 15px; font-weight: 800; margin-top: 3px; } table { width: 100%; border-collapse: collapse; } th { background: #F3F4F6; border-bottom: 2px solid #111827; padding: 8px 6px; font-size: 11.5px; text-align: left; } td { border-bottom: 1px solid #E5E7EB; padding: 8px 6px; font-size: 11.5px; } .num { text-align: right; font-weight: 700; }`;
+      const filename = `PayNote_${activePersonName.replace(/\s+/g, '_')}_${todayStr()}.pdf`;
+
+      if (typeof window.html2pdf === 'function') {
+        showToast('Generating PDF...');
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = `<style>${css}</style>${html}`;
+        document.body.appendChild(wrapper);
+        try {
+          await window.html2pdf().set({
+            margin: 8,
+            filename,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+          }).from(wrapper).save();
+          showToast('PDF downloaded ✓');
+        } catch (_) {
+          showToast('PDF error, opening print view...');
+          const area = document.getElementById('personPdfPrintArea');
+          area.innerHTML = `<style>${css}</style>${html}`;
+          setTimeout(() => window.print(), 150);
+        } finally {
+          wrapper.remove();
+        }
+        return;
+      }
+
+      const area = document.getElementById('personPdfPrintArea');
+      area.innerHTML = `<style>${css}</style>${html}`;
+      const pt = document.title;
+      document.title = filename.replace(/\.pdf$/i, '');
       setTimeout(() => { window.print(); setTimeout(() => { document.title = pt; }, 1200); }, 150);
     }
 
