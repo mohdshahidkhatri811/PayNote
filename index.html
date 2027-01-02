@@ -126,7 +126,6 @@
     }
     .now-bar-pill:active { transform: scale(0.96); }
 
-    /* Compact Summary Card */
     .summary-card {
       background: linear-gradient(155deg, var(--surface) 0%, var(--surface-elevated) 140%);
       border-radius: var(--radius-xl); padding: 13px; border: 1px solid var(--border);
@@ -215,6 +214,15 @@
     .app-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22); transition: transform 0.22s var(--ease-spring); }
     .app-switch.on { background: var(--switch-on); }
     .app-switch.on::after { transform: translateX(20px); }
+
+    .made-footer {
+      text-align: center;
+      padding: 8px 12px 18px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .made-footer strong { color: var(--text); font-weight: 700; }
 
     .bottom-dock-wrap { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 62%, transparent); pointer-events: none; z-index: 30; }
     .bottom-dock { max-width: 472px; margin: 0 auto; background: var(--glass-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border-strong); border-radius: var(--radius-pill); padding: 5px; display: flex; align-items: center; justify-content: space-between; gap: 4px; box-shadow: var(--shadow); pointer-events: auto; }
@@ -392,7 +400,7 @@
             <div class="st-row-left"><div class="ios-icon-box ios-purple">🌙</div><div class="st-row-text"><div class="st-row-title">Dark Appearance</div></div></div><button type="button" class="app-switch on" id="darkToggle" onclick="event.stopPropagation(); toggleTheme()"></button>
           </div>
           <div class="st-row" onclick="toggleLang()">
-            <div class="st-row-left"><div class="ios-icon-box ios-teal">🌐</div><div class="st-row-text"><div class="st-row-title">Language / भाषा</div></div></div><div class="ios-value-right"><span id="langChip">English</span><span class="st-chevron">›</span></div>
+            <div class="st-row-left"><div class="ios-icon-box ios-teal">🌐</div><div class="st-row-text"><div class="st-row-title">Language / भाषा</div><div class="st-row-sub" id="langSub">System (Auto)</div></div></div><div class="ios-value-right"><span id="langChip">System</span><span class="st-chevron">›</span></div>
           </div>
         </div>
         <div class="ios-group-header">Data &amp; Export</div>
@@ -403,6 +411,16 @@
         </div>
         <div class="ios-group-header">App Info &amp; Updates</div>
         <div class="st-card">
+          <div class="st-row" onclick="openAppWebsite()">
+            <div class="st-row-left">
+              <div class="ios-icon-box ios-teal">🌍</div>
+              <div class="st-row-text">
+                <div class="st-row-title">PayNote Website</div>
+                <div class="st-row-sub accent">mohdshahidkhatri811.github.io/PayNote</div>
+              </div>
+            </div>
+            <span class="st-chevron">›</span>
+          </div>
           <div class="st-row" onclick="checkAppUpdate()">
             <div class="st-row-left">
               <div class="ios-icon-box ios-blue">🔄</div>
@@ -413,6 +431,19 @@
             </div>
             <span class="st-chevron">›</span>
           </div>
+          <div class="st-row" style="cursor:default;">
+            <div class="st-row-left">
+              <div class="ios-icon-box ios-green">👨‍💻</div>
+              <div class="st-row-text">
+                <div class="st-row-title">Developer</div>
+                <div class="st-row-sub">Mohammed Sahid Khatri</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="made-footer">
+          <div>PayNote <strong>v8.0</strong> • Developed by <strong>Mohammed Sahid Khatri</strong></div>
+          <div>Made in India 🇮🇳</div>
         </div>
       </div>
 
@@ -617,9 +648,10 @@
   <script>
     const STORAGE_KEY = 'paynote_entries_v1';
     const PREFS_KEY = 'paynote_prefs_v1';
+    const APP_SITE_URL = 'https://mohdshahidkhatri811.github.io/PayNote/';
 
     let entries = [];
-    let prefs = { theme: 'auto', lang: 'en', blurred: false, pinHash: '', recoveryHash: '', biometric: false, autoLock: true, ghToken: '', gistId: '', lastCloudSync: '', lastBackupTs: 0, unsynced: false, phones: {} };
+    let prefs = { theme: 'auto', lang: 'system', blurred: false, pinHash: '', recoveryHash: '', biometric: false, autoLock: true, ghToken: '', gistId: '', lastCloudSync: '', lastBackupTs: 0, unsynced: false, phones: {} };
     let currentTab = 'people', currentSettingsSubpage = '', currentFilter = 'all', currentPeriod = 'all', sortMode = 'recent';
     let editingId = null, activePersonName = '', entryType = 'gave', pinInputBuffer = '', setupPinBuffer = '';
     let isChangingPin = false, lastDeletedEntry = null, tokenEditMode = false;
@@ -628,6 +660,17 @@
       en: { headerTitle: 'Ledger & Hisaab', netBalance: 'Net Balance', iGave: 'I Gave', tookFromMe: 'Took From Me', myExpense: 'My Expense', all: 'All', allTime: 'All', thisMonth: 'Month', today: 'Today', custom: 'Custom', accounts: 'Accounts', entries: 'History', add: 'Add', calc: 'Calc', settings: 'Settings', newEntry: 'New Entry', editEntry: 'Edit Entry', personName: 'Name', amount: 'Amount', mode: 'Mode', date: 'Date', dueDate: 'Due Date (Optional Reminder)', note: 'Note / Category (Optional)', saveEntry: 'Save Entry', delete: 'Delete Entry', useInEntry: 'Use in Entry ↗', enterPin: 'Enter Passcode', forgotPin: 'Forgot Passcode?' },
       hi: { headerTitle: 'खाता और हिसाब', netBalance: 'कुल बैलेंस', iGave: 'मैंने दिए', tookFromMe: 'मुझसे लिए', myExpense: 'मेरा खर्च', all: 'सभी', allTime: 'सभी', thisMonth: 'महीना', today: 'आज', custom: 'तारीख', accounts: 'खाते', entries: 'हिस्ट्री', add: 'जोड़ें', calc: 'कैलक', settings: 'सेटिंग्स', newEntry: 'नई एंट्री', editEntry: 'एंट्री बदलें', personName: 'नाम', amount: 'रकम', mode: 'माध्यम', date: 'तारीख', dueDate: 'ड्यू डेट / रिमाइंडर (वैकल्पिक)', note: 'नोट / श्रेणी (वैकल्पिक)', saveEntry: 'सेव करें', delete: 'हटाएं', useInEntry: 'एंट्री में डालें ↗', enterPin: '4-अंकों का पासकोड डालें', forgotPin: 'पासकोड भूल गए?' }
     };
+
+    function getResolvedLang() {
+      if (prefs.lang === 'hi') return 'hi';
+      if (prefs.lang === 'en') return 'en';
+      const sysLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+      return sysLang.startsWith('hi') ? 'hi' : 'en';
+    }
+
+    function openAppWebsite() {
+      window.open(APP_SITE_URL, '_blank', 'noopener');
+    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
@@ -736,6 +779,7 @@
     }
 
     function applyPrefsUI() {
+      const activeLang = getResolvedLang();
       const pinOn = hasPinEnabled();
       const bioOn = hasBiometricEnabled();
       const isSystemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -752,7 +796,11 @@
       document.getElementById('pinToggle').classList.toggle('on', pinOn);
       document.getElementById('changePinRow').style.display = pinOn ? 'flex' : 'none';
       document.getElementById('autoLockToggle').classList.toggle('on', !!prefs.autoLock);
-      document.getElementById('langChip').textContent = prefs.lang === 'hi' ? 'हिंदी' : 'English';
+      const langChip = document.getElementById('langChip');
+      const langSub = document.getElementById('langSub');
+      if (prefs.lang === 'hi') { langChip.textContent = 'हिंदी'; if (langSub) langSub.textContent = 'Manual: हिंदी'; }
+      else if (prefs.lang === 'en') { langChip.textContent = 'English'; if (langSub) langSub.textContent = 'Manual: English'; }
+      else { langChip.textContent = 'System'; if (langSub) langSub.textContent = `Auto (${activeLang === 'hi' ? 'हिंदी' : 'English'})`; }
       updateTokenMaskUI();
       document.getElementById('entriesCountPill').textContent = `${entries.length} items`;
       document.getElementById('storageSubpageInfo').textContent = `${entries.length} entries stored on device`;
@@ -769,7 +817,7 @@
       else if (overdue) statusEl.innerHTML = '<span style="color: var(--warn);">⚠️</span><span>Backup Reminder • Tap to Back Up</span>';
       else if (prefs.lastCloudSync) statusEl.innerHTML = `<span style="color: var(--gave);">☁️</span><span>Synced ${escapeHtml(prefs.lastCloudSync)}</span>`;
       else statusEl.innerHTML = '<span style="color: var(--accent);">●</span><span>Local auto-save active</span>';
-      const dict = I18N[prefs.lang] || I18N.en;
+      const dict = I18N[activeLang] || I18N.en;
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.textContent = dict[k]; });
       syncAndroidStatusBar();
     }
@@ -790,7 +838,7 @@
         document.querySelectorAll('.st-subpanel').forEach(p => p.classList.remove('active'));
         document.getElementById('settingsMainList').style.display = 'block';
         document.getElementById('settingsStickyBar').classList.remove('subpage');
-        document.getElementById('settingsCompactTitle').textContent = I18N[prefs.lang]?.settings || 'Settings';
+        document.getElementById('settingsCompactTitle').textContent = I18N[getResolvedLang()]?.settings || 'Settings';
         document.getElementById('iosBackLabel').textContent = 'Ledger';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else switchTab('people');
@@ -813,7 +861,14 @@
       prefs.theme = isCurrentlyLight ? 'dark' : 'light';
       savePrefs();
     }
-    function toggleLang() { prefs.lang = prefs.lang === 'en' ? 'hi' : 'en'; savePrefs(); render(); }
+    function toggleLang() {
+      const order = ['system', 'en', 'hi'];
+      const idx = order.indexOf(prefs.lang);
+      prefs.lang = order[(idx + 1) % order.length];
+      savePrefs();
+      render();
+      showToast(prefs.lang === 'system' ? 'Language: System (Auto)' : prefs.lang === 'hi' ? 'भाषा: हिंदी' : 'Language: English');
+    }
     function toggleBlur() { prefs.blurred = !prefs.blurred; savePrefs(); }
     function toggleTokenVis() { const i = document.getElementById('ghTokenInput'); i.type = i.type === 'password' ? 'text' : 'password'; }
     function setPeriod(p, btn) {
@@ -827,8 +882,9 @@
     }
     function setFilter(f, btn) { currentFilter = f; document.querySelectorAll('.chip-scroll .chip').forEach(c => c.classList.remove('active')); btn.classList.add('active'); render(); }
     function cycleSort() {
+      const activeLang = getResolvedLang();
       const order = ['recent', 'highest', 'az']; sortMode = order[(order.indexOf(sortMode) + 1) % order.length];
-      document.getElementById('sortBtn').textContent = ({ recent: prefs.lang === 'hi' ? 'Sort: नया' : 'Sort: Recent', highest: prefs.lang === 'hi' ? 'Sort: ज़्यादा रकम' : 'Sort: Highest', az: 'Sort: A–Z' })[sortMode];
+      document.getElementById('sortBtn').textContent = ({ recent: activeLang === 'hi' ? 'Sort: नया' : 'Sort: Recent', highest: activeLang === 'hi' ? 'Sort: ज़्यादा रकम' : 'Sort: Highest', az: 'Sort: A–Z' })[sortMode];
       render();
     }
     function switchTab(tab) {
@@ -885,15 +941,16 @@
     }
 
     function render() {
+      const activeLang = getResolvedLang();
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase(), pe = entries.filter(matchesPeriod);
       let g = 0, t = 0, ex = 0;
       pe.forEach(e => { const a = Number(e.amount) || 0; if (e.type === 'gave') g += a; else if (e.type === 'took') t += a; else if (e.type === 'expense') ex += a; });
       const net = g - t, ne = document.getElementById('netAmount'), be = document.getElementById('netStatusBadge');
       ne.textContent = fmt(Math.abs(net)); document.getElementById('totalGave').textContent = fmt(g);
       document.getElementById('totalTook').textContent = fmt(t); document.getElementById('totalExpense').textContent = fmt(ex);
-      if (net > 0) { ne.style.color = 'var(--gave)'; be.style.color = 'var(--gave)'; be.style.background = 'var(--gave-soft)'; be.textContent = prefs.lang === 'hi' ? 'लेना है' : 'You Will Get'; }
-      else if (net < 0) { ne.style.color = 'var(--took)'; be.style.color = 'var(--took)'; be.style.background = 'var(--took-soft)'; be.textContent = prefs.lang === 'hi' ? 'देना है' : 'You Will Give'; }
-      else { ne.style.color = 'var(--text)'; be.style.color = 'var(--text-secondary)'; be.style.background = 'rgba(128,128,140,0.14)'; be.textContent = prefs.lang === 'hi' ? 'बराबर' : 'Settled'; }
+      if (net > 0) { ne.style.color = 'var(--gave)'; be.style.color = 'var(--gave)'; be.style.background = 'var(--gave-soft)'; be.textContent = activeLang === 'hi' ? 'लेना है' : 'You Will Get'; }
+      else if (net < 0) { ne.style.color = 'var(--took)'; be.style.color = 'var(--took)'; be.style.background = 'var(--took-soft)'; be.textContent = activeLang === 'hi' ? 'देना है' : 'You Will Give'; }
+      else { ne.style.color = 'var(--text)'; be.style.color = 'var(--text-secondary)'; be.style.background = 'rgba(128,128,140,0.14)'; be.textContent = activeLang === 'hi' ? 'बराबर' : 'Settled'; }
 
       const names = [...new Set(entries.filter(e => e.type !== 'expense').map(e => e.person).filter(Boolean))];
       const dlHtml = names.map(n => `<option value="${escapeHtml(n)}">`).join(''), dl = document.getElementById('peopleDatalist');
@@ -920,27 +977,28 @@
           if (e.dueDate && (!map[k].earliestDue || e.dueDate < map[k].earliestDue)) map[k].earliestDue = e.dueDate;
         });
         const people = Object.values(map).sort((a, b) => sortMode === 'highest' ? Math.abs(b.gave - b.took) - Math.abs(a.gave - a.took) : sortMode === 'az' ? a.name.localeCompare(b.name) : (b.lastDate || '').localeCompare(a.lastDate || ''));
-        document.getElementById('listTitle').textContent = prefs.lang === 'hi' ? 'खाते' : 'Accounts';
+        document.getElementById('listTitle').textContent = activeLang === 'hi' ? 'खाते' : 'Accounts';
         document.getElementById('listCount').textContent = `(${people.length})`;
-        if (!people.length) { le.innerHTML = `<div class="empty-state">${prefs.lang === 'hi' ? 'कोई रिकॉर्ड नहीं मिला।' : 'No accounts yet.'}</div>`; return; }
+        if (!people.length) { le.innerHTML = `<div class="empty-state">${activeLang === 'hi' ? 'कोई रिकॉर्ड नहीं मिला।' : 'No accounts yet.'}</div>`; return; }
         le.innerHTML = people.map(p => {
           const bal = p.gave - p.took, c = bal > 0 ? 'var(--gave)' : bal < 0 ? 'var(--took)' : 'var(--text-secondary)', bg = bal > 0 ? 'var(--gave-soft)' : bal < 0 ? 'var(--took-soft)' : 'var(--accent-soft)';
           const badge = getDueBadgeHtml(p.earliestDue, bal === 0);
-          return `<div class="list-item" data-action="person" data-person="${encodeURIComponent(p.name)}"><div class="item-left"><div class="avatar" style="background:${bg}; color:${c};">${escapeHtml(p.name.charAt(0).toUpperCase())}</div><div class="item-info"><div class="item-name-row"><span class="item-name">${escapeHtml(p.name)}</span>${badge}</div><div class="item-meta">${p.count} entries ${p.lastDate ? '• ' + p.lastDate : ''}</div></div></div><div class="item-right"><div class="item-amt sensitive-num" style="color:${c};">${fmt(Math.abs(bal))}</div><div class="item-badge">${bal > 0 ? (prefs.lang === 'hi' ? 'लेना है' : 'To Get') : bal < 0 ? (prefs.lang === 'hi' ? 'देना है' : 'To Give') : 'Settled'}</div></div></div>`;
+          return `<div class="list-item" data-action="person" data-person="${encodeURIComponent(p.name)}"><div class="item-left"><div class="avatar" style="background:${bg}; color:${c};">${escapeHtml(p.name.charAt(0).toUpperCase())}</div><div class="item-info"><div class="item-name-row"><span class="item-name">${escapeHtml(p.name)}</span>${badge}</div><div class="item-meta">${p.count} entries ${p.lastDate ? '• ' + p.lastDate : ''}</div></div></div><div class="item-right"><div class="item-amt sensitive-num" style="color:${c};">${fmt(Math.abs(bal))}</div><div class="item-badge">${bal > 0 ? (activeLang === 'hi' ? 'लेना है' : 'To Get') : bal < 0 ? (activeLang === 'hi' ? 'देना है' : 'To Give') : 'Settled'}</div></div></div>`;
         }).join('');
       } else if (currentTab === 'history') {
         const sorted = [...filtered].sort((a, b) => sortMode === 'highest' ? (Number(b.amount) || 0) - (Number(a.amount) || 0) : sortMode === 'az' ? (a.person || '').localeCompare(b.person || '') : (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id)));
-        document.getElementById('listTitle').textContent = prefs.lang === 'hi' ? 'हिस्ट्री' : 'History';
+        document.getElementById('listTitle').textContent = activeLang === 'hi' ? 'हिस्ट्री' : 'History';
         document.getElementById('listCount').textContent = `(${sorted.length})`;
-        le.innerHTML = sorted.length ? sorted.map(e => renderEntryRow(e, null)).join('') : `<div class="empty-state">${prefs.lang === 'hi' ? 'कोई एंट्री नहीं मिली।' : 'No matching entries found.'}</div>`;
+        le.innerHTML = sorted.length ? sorted.map(e => renderEntryRow(e, null)).join('') : `<div class="empty-state">${activeLang === 'hi' ? 'कोई एंट्री नहीं मिली।' : 'No matching entries found.'}</div>`;
       }
     }
 
     function renderEntryRow(e, rb) {
+      const activeLang = getResolvedLang();
       const isEx = e.type === 'expense', isG = e.type === 'gave', c = isEx ? 'var(--warn)' : isG ? 'var(--gave)' : 'var(--took)', bg = isEx ? 'var(--warn-soft)' : isG ? 'var(--gave-soft)' : 'var(--took-soft)';
       const bl = (rb !== null && rb !== undefined) ? `<div class="running-bal sensitive-num">Bal: ${fmt(Math.abs(rb))} ${rb > 0 ? 'Get' : rb < 0 ? 'Give' : ''}</div>` : '';
       const dueStr = e.dueDate ? ` • Due ${e.dueDate}` : '';
-      return `<div class="list-item" data-action="entry" data-id="${escapeHtml(String(e.id))}"><div class="item-left"><div class="avatar" style="background:${bg}; color:${c};">${isEx ? '🧾' : isG ? '↗' : '↙'}</div><div class="item-info"><div class="item-name">${escapeHtml(e.person || 'Unknown')}</div><div class="item-meta">${e.date || ''} • ${e.mode || 'Cash'}${dueStr}${e.note ? ' • ' + escapeHtml(e.note) : ''}</div></div></div><div class="item-right"><div class="item-amt sensitive-num" style="color:${c};">${fmt(e.amount)}</div><div class="item-badge">${isEx ? (prefs.lang === 'hi' ? 'मेरा खर्च' : 'Expense') : isG ? (prefs.lang === 'hi' ? 'मैंने दिए' : 'I Gave') : (prefs.lang === 'hi' ? 'मुझसे लिए' : 'Took')}</div>${bl}</div></div>`;
+      return `<div class="list-item" data-action="entry" data-id="${escapeHtml(String(e.id))}"><div class="item-left"><div class="avatar" style="background:${bg}; color:${c};">${isEx ? '🧾' : isG ? '↗' : '↙'}</div><div class="item-info"><div class="item-name">${escapeHtml(e.person || 'Unknown')}</div><div class="item-meta">${e.date || ''} • ${e.mode || 'Cash'}${dueStr}${e.note ? ' • ' + escapeHtml(e.note) : ''}</div></div></div><div class="item-right"><div class="item-amt sensitive-num" style="color:${c};">${fmt(e.amount)}</div><div class="item-badge">${isEx ? (activeLang === 'hi' ? 'मेरा खर्च' : 'Expense') : isG ? (activeLang === 'hi' ? 'मैंने दिए' : 'I Gave') : (activeLang === 'hi' ? 'मुझसे लिए' : 'Took')}</div>${bl}</div></div>`;
     }
 
     function openExpenseBreakdown() {
@@ -958,11 +1016,12 @@
       return { withBal: asc.map(e => { const a = Number(e.amount) || 0; if (e.type === 'gave') { g += a; r += a; } else { t += a; r -= a; } return { entry: e, balAfter: r }; }), gave: g, took: t, bal: g - t };
     }
     function openPersonDetail(name) {
+      const activeLang = getResolvedLang();
       activePersonName = name; const { withBal, bal } = getPersonChronologicalData(name);
       document.getElementById('personDetailName').textContent = name;
       const savedPhone = (prefs.phones && prefs.phones[name.toLowerCase()]) || '';
       const s = document.getElementById('personDetailSub'); s.style.color = bal > 0 ? 'var(--gave)' : bal < 0 ? 'var(--took)' : 'var(--text-secondary)';
-      s.textContent = `Balance: ${fmt(Math.abs(bal))} (${bal > 0 ? (prefs.lang === 'hi' ? 'लेना है' : 'To Get') : bal < 0 ? (prefs.lang === 'hi' ? 'देना है' : 'To Give') : 'Settled'})${savedPhone ? ' • ' + savedPhone : ''}`;
+      s.textContent = `Balance: ${fmt(Math.abs(bal))} (${bal > 0 ? (activeLang === 'hi' ? 'लेना है' : 'To Get') : bal < 0 ? (activeLang === 'hi' ? 'देना है' : 'To Give') : 'Settled'})${savedPhone ? ' • ' + savedPhone : ''}`;
       document.getElementById('settlePersonBtn').style.opacity = bal === 0 ? '0.45' : '1';
       document.getElementById('quickAddForPersonBtn').onclick = () => openEntrySheet(null, name);
       document.getElementById('personEntriesList').innerHTML = withBal.length ? withBal.slice().reverse().map(x => renderEntryRow(x.entry, x.balAfter)).join('') : '<div class="empty-state">No entries</div>';
@@ -996,6 +1055,19 @@
       const msg = [`PayNote Hisaab — ${activePersonName}`, bal > 0 ? `Net Balance (To Get): ${fmt(bal)}` : bal < 0 ? `Net Balance (To Give): ${fmt(Math.abs(bal))}` : 'Net Balance: Settled (0)', `Total Gave: ${fmt(gave)} | Total Took: ${fmt(took)}`, '', 'Recent Entries:', ...withBal.slice(-5).reverse().map(x => `• ${x.entry.date}: ${x.entry.type === 'gave' ? 'Gave' : 'Took'} ${fmt(x.entry.amount)} (${x.entry.mode || 'Cash'}${x.entry.note ? ' - ' + x.entry.note : ''})`)].join('\n');
       if (navigator.share) { try { await navigator.share({ title: `PayNote - ${activePersonName}`, text: msg }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
       try { await navigator.clipboard.writeText(msg); showToast('Summary copied ✓'); } catch (_) { window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'); }
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const dataUrl = String(reader.result || '');
+          const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
     }
 
     async function printPersonHistoryPdf() {
@@ -1048,15 +1120,53 @@
         wrapper.innerHTML = `<style>${css}</style>${html}`;
         document.body.appendChild(wrapper);
         try {
-          await window.html2pdf().set({
+          const pdfBlob = await window.html2pdf().set({
             margin: 8,
             filename,
             image: { type: 'jpeg', quality: 0.98 },
             html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-          }).from(wrapper).save();
-          showToast('PDF downloaded ✓');
-        } catch (_) {
+          }).from(wrapper).outputPdf('blob');
+
+          let savedDirectly = false;
+
+          const FS = window.Capacitor?.Plugins?.Filesystem;
+          if (FS) {
+            try {
+              const base64Data = await blobToBase64(pdfBlob);
+              await FS.writeFile({
+                path: filename,
+                data: base64Data,
+                directory: 'DOCUMENTS',
+                recursive: true
+              });
+              savedDirectly = true;
+              showToast(`Saved in Documents/${filename} ✓`);
+            } catch (_) {
+              savedDirectly = false;
+            }
+          }
+
+          const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
+          if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+            await navigator.share({ files: [pdfFile], title: filename });
+            if (!savedDirectly) showToast('PDF ready ✓');
+            return;
+          }
+
+          if (!savedDirectly) {
+            const url = URL.createObjectURL(pdfBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast('PDF downloaded ✓');
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
           showToast('PDF error, opening print view...');
           const area = document.getElementById('personPdfPrintArea');
           area.innerHTML = `<style>${css}</style>${html}`;
@@ -1069,9 +1179,7 @@
 
       const area = document.getElementById('personPdfPrintArea');
       area.innerHTML = `<style>${css}</style>${html}`;
-      const pt = document.title;
-      document.title = filename.replace(/\.pdf$/i, '');
-      setTimeout(() => { window.print(); setTimeout(() => { document.title = pt; }, 1200); }, 150);
+      setTimeout(() => window.print(), 150);
     }
 
     function renameActivePerson() {
@@ -1098,16 +1206,17 @@
     }
 
     function openEntrySheet(id = null, prefillPerson = '') {
+      const dict = I18N[getResolvedLang()] || I18N.en;
       editingId = id; const db = document.getElementById('deleteEntryBtn');
       if (id !== null && id !== undefined && id !== '') {
         const item = entries.find(x => String(x.id) === String(id)); if (!item) return;
-        document.getElementById('entrySheetTitle').textContent = I18N[prefs.lang].editEntry; setEntryType(item.type);
+        document.getElementById('entrySheetTitle').textContent = dict.editEntry; setEntryType(item.type);
         document.getElementById('entryPerson').value = item.person || ''; document.getElementById('entryAmount').value = item.amount;
         document.getElementById('entryMode').value = item.mode || 'Cash'; document.getElementById('entryDate').value = item.date || todayStr();
         document.getElementById('entryDueDate').value = item.dueDate || '';
         document.getElementById('entryNote').value = item.note || ''; db.style.display = 'block';
       } else {
-        document.getElementById('entrySheetTitle').textContent = I18N[prefs.lang].newEntry; setEntryType('gave');
+        document.getElementById('entrySheetTitle').textContent = dict.newEntry; setEntryType('gave');
         document.getElementById('entryPerson').value = prefillPerson || ''; document.getElementById('entryAmount').value = '';
         document.getElementById('entryMode').value = 'Cash'; document.getElementById('entryDate').value = todayStr();
         document.getElementById('entryDueDate').value = '';
@@ -1116,11 +1225,12 @@
       updateRepeatLastHint(); openSheet('entrySheet');
     }
     function setEntryType(t) {
+      const activeLang = getResolvedLang();
       entryType = t;
       document.getElementById('btnTypeGave').classList.toggle('active', t === 'gave');
       document.getElementById('btnTypeTook').classList.toggle('active', t === 'took');
       document.getElementById('btnTypeExpense').classList.toggle('active', t === 'expense');
-      document.getElementById('entryNameLabel').textContent = t === 'expense' ? (prefs.lang === 'hi' ? 'खर्च का नाम' : 'Expense Title') : I18N[prefs.lang].personName;
+      document.getElementById('entryNameLabel').textContent = t === 'expense' ? (activeLang === 'hi' ? 'खर्च का नाम' : 'Expense Title') : I18N[activeLang].personName;
       updateRepeatLastHint();
     }
     function setQuickNote(txt) {
@@ -1368,7 +1478,7 @@
       document.getElementById('pinPadSection').style.display = pinOn ? 'flex' : 'none';
       document.getElementById('forgotPinWrap').style.display = pinOn ? 'block' : 'none';
       document.getElementById('bioUnlockBtn').style.display = bioOn ? 'inline-flex' : 'none';
-      document.getElementById('pinOverlayTitle').textContent = pinOn ? (I18N[prefs.lang]?.enterPin || 'Enter Passcode') : 'PayNote Locked';
+      document.getElementById('pinOverlayTitle').textContent = pinOn ? (I18N[getResolvedLang()]?.enterPin || 'Enter Passcode') : 'PayNote Locked';
       if (pinOn) {
         document.querySelectorAll('#pinDots .pin-dot').forEach(d => d.classList.remove('filled'));
         document.getElementById('pinPad').innerHTML = ['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k => `<button type="button" class="pin-key" onclick="pressPin('${k}')">${k}</button>`).join('');
