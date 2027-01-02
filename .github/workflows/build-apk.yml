@@ -32,7 +32,7 @@ jobs:
       - name: Install Capacitor & Build Android project
         run: |
           npm install
-          npm install @capacitor/status-bar capacitor-native-biometric
+          npm install @capacitor/status-bar capacitor-native-biometric --legacy-peer-deps
           npx cap init PayNote com.paynote.app --web-dir=www
           npx cap add android
           npx cap sync android
